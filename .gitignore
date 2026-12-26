@@ -15,3 +15,4 @@ tmp/
 # Internal team docs — planning, ad operations, costs, store submissions, TODOs.
 # Useful to us, not part of the open-source release.
 /docs/
+*.tsbuildinfo
