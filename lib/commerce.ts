@@ -1,4 +1,4 @@
-import { getManagedCheckoutPath } from "./paddle";
+import { hasStripeCheckout } from "./stripe";
 
 const DEFAULT_RELEASES_URL = "https://github.com/ah8571/olite/releases";
 const DEFAULT_WAITLIST_EMAIL = "mailto:hello@olite.dev?subject=Olite%20desktop%20beta%20interest";
@@ -23,8 +23,6 @@ export type CommerceConfig = {
   desktopDownloadUrl: string;
   desktopWaitlistUrl: string;
   earlyAccessUrl: string;
-  monthlyCheckoutUrl?: string;
-  yearlyCheckoutUrl?: string;
   hasCheckout: boolean;
   hasDesktopDownload: boolean;
 };
@@ -34,17 +32,13 @@ export function getCommerceConfig(): CommerceConfig {
   const desktopDownloadUrl = normalizeUrl(process.env.NEXT_PUBLIC_OLITE_DESKTOP_DOWNLOAD_URL, releasesUrl);
   const desktopWaitlistUrl = normalizeUrl(process.env.NEXT_PUBLIC_OLITE_DESKTOP_WAITLIST_URL, DEFAULT_WAITLIST_EMAIL);
   const earlyAccessUrl = normalizeUrl(process.env.NEXT_PUBLIC_OLITE_EARLY_ACCESS_URL, DEFAULT_EARLY_ACCESS_EMAIL);
-  const monthlyCheckoutUrl = normalizeUrl(process.env.NEXT_PUBLIC_OLITE_LS_MONTHLY_URL) || getManagedCheckoutPath("monthly");
-  const yearlyCheckoutUrl = normalizeUrl(process.env.NEXT_PUBLIC_OLITE_LS_YEARLY_URL) || getManagedCheckoutPath("annual");
 
   return {
     releasesUrl,
     desktopDownloadUrl,
     desktopWaitlistUrl,
     earlyAccessUrl,
-    monthlyCheckoutUrl,
-    yearlyCheckoutUrl,
-    hasCheckout: Boolean(monthlyCheckoutUrl || yearlyCheckoutUrl),
+    hasCheckout: hasStripeCheckout(),
     hasDesktopDownload: desktopDownloadUrl !== releasesUrl || Boolean(process.env.NEXT_PUBLIC_OLITE_DESKTOP_DOWNLOAD_URL?.trim())
   };
 }

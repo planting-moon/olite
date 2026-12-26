@@ -1,0 +1,622 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "olite-legal-principles",
+  "name": "Legal Principles Catalog",
+  "description": "Machine-readable, citation-anchored catalog of the compliance checks Olite and the future Freesurf compliance agent can detect. Each rule links a machine-detectable signal to the legal or technical standard it anchors to, plus how it can be verified and where it is available. This is the single source of truth intended to drive both the scanner engines and future agent skills. It is not legal advice.",
+  "updatedAt": "2026-12-20",
+  "statusEnum": ["implemented", "documented", "planned"],
+  "frameworkAnchors": [
+    { "instrument": "WCAG 2.2", "scope": "accessibility", "role": "primary technical baseline", "levels": ["A", "AA", "AAA"] },
+    { "instrument": "ADA Title III", "scope": "accessibility", "role": "US market context" },
+    { "instrument": "Section 508", "scope": "accessibility", "role": "US public-sector context" },
+    { "instrument": "EN 301 549 / European Accessibility Act", "scope": "accessibility", "role": "EU accessibility context" },
+    { "instrument": "GDPR", "scope": "privacy", "role": "primary EU privacy foundation", "references": ["Art 5", "Art 6", "Art 7", "Art 12", "Art 13", "Art 14", "Art 15", "Art 16", "Art 17", "Art 21", "Art 25"] },
+    { "instrument": "ePrivacy Directive 2002/58/EC", "scope": "privacy", "role": "cookie and tracker consent", "references": ["Art 5(3)"] },
+    { "instrument": "PECR (UK)", "scope": "privacy", "role": "UK cookie consent" },
+    { "instrument": "CCPA / CPRA", "scope": "privacy", "role": "US notice and opt-out", "references": ["1798.100-1798.135"] },
+    { "instrument": "FTC Act", "scope": "marketing", "role": "planned", "references": ["15 U.S.C. §45"] },
+    { "instrument": "FTC Endorsement Guides", "scope": "marketing", "role": "planned", "references": ["16 CFR Part 255"] },
+    { "instrument": "CAN-SPAM Act", "scope": "marketing", "role": "planned", "references": ["15 U.S.C. §7701"] },
+    { "instrument": "Title VII (Civil Rights Act)", "scope": "employment", "role": "planned" },
+    { "instrument": "ADA (employment)", "scope": "employment", "role": "planned" },
+    { "instrument": "ADEA", "scope": "employment", "role": "planned" },
+    { "instrument": "FCRA", "scope": "employment", "role": "planned" }
+  ],
+  "domains": [
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "description": "Checks anchored primarily to WCAG 2.2 AA, with ADA Title III, Section 508, and EN 301 549 as supporting context.",
+      "rules": [
+        {
+          "id": "accessibility.page-title",
+          "title": "Missing page title",
+          "category": "document-language",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.4.2 Page Titled" }
+          ],
+          "detection": { "signal": "No non-empty <title> element in document head", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add a concise, descriptive title element so browsers and assistive technologies can identify the page correctly.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.html-lang",
+          "title": "Missing html lang attribute",
+          "category": "document-language",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "3.1.1 Language of Page" }
+          ],
+          "detection": { "signal": "No lang attribute on the html element", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add a valid language attribute to the html element so assistive technologies can interpret the page correctly.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.main-landmark",
+          "title": "Missing main landmark",
+          "category": "landmarks",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.4.1 Bypass Blocks" }
+          ],
+          "detection": { "signal": "No main element or role=main present", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add a main element or role=main landmark around the primary page content.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.multiple-h1",
+          "title": "Multiple h1 headings detected",
+          "category": "heading-structure",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" },
+            { "instrument": "WCAG 2.2", "level": "AA", "reference": "2.4.6 Headings and Labels" }
+          ],
+          "detection": { "signal": "More than one h1 element on the page", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Review whether only one primary page heading should be exposed.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.missing-alt",
+          "title": "Images missing alt text",
+          "category": "non-text-content",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.1.1 Non-text Content" }
+          ],
+          "detection": { "signal": "img elements with no alt attribute", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add meaningful alt text for informative images; use empty alt for decorative images.", "limitationNote": "Decorative vs informative distinction requires human judgment." }
+        },
+        {
+          "id": "accessibility.placeholder-only",
+          "title": "Placeholder-only form fields",
+          "category": "forms-inputs",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "3.3.2 Labels or Instructions" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" }
+          ],
+          "detection": { "signal": "Inputs relying on placeholder text with no visible or programmatic label", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Provide a real label rather than relying on placeholder text alone.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.unlabeled-inputs",
+          "title": "Inputs missing visible or programmatic labels",
+          "category": "forms-inputs",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "3.3.2 Labels or Instructions" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "4.1.2 Name, Role, Value" }
+          ],
+          "detection": { "signal": "Form controls with no label, aria-label, or aria-labelledby signal", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Ensure each control has a visible or reliable programmatic label.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.weak-headings",
+          "title": "Weak heading structure signals",
+          "category": "heading-structure",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" },
+            { "instrument": "WCAG 2.2", "level": "AA", "reference": "2.4.6 Headings and Labels" }
+          ],
+          "detection": { "signal": "No h1, or heading levels that skip", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Provide a single h1 and a logical, non-skipping heading hierarchy.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.button-name",
+          "title": "Buttons without accessible names",
+          "category": "interactive-controls",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "4.1.2 Name, Role, Value" }
+          ],
+          "detection": { "signal": "button-like controls with no accessible name", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Give each button a meaningful accessible name via text, aria-label, or another reliable pattern.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.link-name",
+          "title": "Links without accessible names",
+          "category": "interactive-controls",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "4.1.2 Name, Role, Value" }
+          ],
+          "detection": { "signal": "links with no readable accessible name", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Ensure each link exposes a readable name via link text, image alt, or aria-label.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.vague-links",
+          "title": "Repeated vague link text may not describe destinations",
+          "category": "interactive-controls",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.4.4 Link Purpose (In Context)" }
+          ],
+          "detection": { "signal": "Repeated vague link text like 'read more' reused for different destinations", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Replace vague repeated labels with destination-specific text.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.non-interactive-control",
+          "title": "Non-interactive elements appear to act like controls",
+          "category": "interactive-controls",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "4.1.2 Name, Role, Value" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.1.1 Keyboard" }
+          ],
+          "detection": { "signal": "Non-interactive tags with click handlers lacking role, focus, or keyboard support", "verificationMethod": "static-dom", "confidence": "medium", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Use a native interactive element, or add role, keyboard support, focusability, and naming.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.table-headers",
+          "title": "Tables may be missing clear headers",
+          "category": "structural-semantics",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" }
+          ],
+          "detection": { "signal": "Tabular content without th header cells", "verificationMethod": "static-dom", "confidence": "medium", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Add th cells with scope, or use non-table markup for layout.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.malformed-lists",
+          "title": "Malformed list structure detected",
+          "category": "structural-semantics",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "4.1.1 Parsing" }
+          ],
+          "detection": { "signal": "ul/ol elements with direct children that are not li", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Keep ul/ol children as li so list navigation stays predictable.", "limitationNote": "4.1.1 Parsing is deprecated in WCAG 2.2 but retained as a useful signal." }
+        },
+        {
+          "id": "accessibility.duplicate-landmarks",
+          "title": "Duplicate landmark structure detected",
+          "category": "landmarks",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.3.1 Info and Relationships" }
+          ],
+          "detection": { "signal": "Multiple main, banner, or contentinfo landmarks", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Reduce duplicate landmarks unless genuinely necessary and clearly distinguished.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.iframe-title",
+          "title": "Iframes missing title attributes",
+          "category": "non-text-content",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "4.1.2 Name, Role, Value" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.4.1 Bypass Blocks" }
+          ],
+          "detection": { "signal": "iframe elements with no descriptive title", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add a short, descriptive title attribute to each iframe.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.positive-tabindex",
+          "title": "Potential focus order override from positive tabindex",
+          "category": "keyboard-focus",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.4.3 Focus Order" }
+          ],
+          "detection": { "signal": "Elements with positive tabindex values", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Prefer natural DOM tab order; avoid positive tabindex unless necessary.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.focus-visible",
+          "title": "Focused controls may lack a clear visible focus indicator",
+          "category": "keyboard-focus",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "AA", "reference": "2.4.7 Focus Visible" }
+          ],
+          "detection": { "signal": "Interactive control lacks an obvious visible focus style after render", "verificationMethod": "rendered-browser", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Add a strong visible focus style to interactive controls.", "limitationNote": "Requires rendered-state checking." }
+        },
+        {
+          "id": "accessibility.skip-link",
+          "title": "Rendered skip link target missing",
+          "category": "keyboard-focus",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.4.1 Bypass Blocks" }
+          ],
+          "detection": { "signal": "Skip link target missing after hydration", "verificationMethod": "rendered-browser", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Keep the skip link target id stable across client-side updates.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.dialog-focus",
+          "title": "Dialog interaction may not move and return focus predictably",
+          "category": "interactive-patterns",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.1.2 No Keyboard Trap" },
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "2.4.3 Focus Order" }
+          ],
+          "detection": { "signal": "Dialog does not move focus in on open or return focus on close", "verificationMethod": "interaction-flow", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Move focus into the dialog on open and back to the trigger on close.", "limitationNote": null }
+        },
+        {
+          "id": "accessibility.contrast",
+          "title": "Low contrast text or UI controls",
+          "category": "color-presentation",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "AA", "reference": "1.4.3 Contrast (Minimum)" },
+            { "instrument": "WCAG 2.2", "level": "AA", "reference": "1.4.11 Non-text Contrast" }
+          ],
+          "detection": { "signal": "Rendered text or UI contrast below AA thresholds", "verificationMethod": "rendered-browser", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Increase contrast to meet AA thresholds.", "limitationNote": "Requires rendered-state checking; hosted scans do not compute contrast." }
+        },
+        {
+          "id": "accessibility.captions",
+          "title": "Video without captions signal",
+          "category": "media",
+          "severity": "low",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "WCAG 2.2", "level": "A", "reference": "1.2.2 Captions (Prerecorded)" }
+          ],
+          "detection": { "signal": "Video embeds with no captions or transcript clue", "verificationMethod": "static-dom", "confidence": "low", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Add captions or a transcript for embedded video.", "limitationNote": "Advisory; low confidence from public-page markup alone." }
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "description": "Checks anchored to GDPR transparency and consent expectations, ePrivacy/PECR cookie rules, and CCPA/CPRA notice and opt-out signals that are observable from public website behavior.",
+      "rules": [
+        {
+          "id": "privacy.tracking-without-cookie-wording",
+          "title": "Tracking signals without visible cookie wording",
+          "category": "consent-cookie",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 5" },
+            { "instrument": "GDPR", "reference": "Article 7" },
+            { "instrument": "ePrivacy Directive 2002/58/EC", "reference": "Article 5(3)" }
+          ],
+          "detection": { "signal": "Tracking scripts detected with no obvious cookie banner wording", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Make the cookie/consent message clearer where tracking is present.", "limitationNote": "EU-region check; framed as a transparency signal, not a definitive violation." }
+        },
+        {
+          "id": "privacy.no-cookie-policy-link",
+          "title": "No obvious cookie policy link detected",
+          "category": "transparency",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 13" },
+            { "instrument": "ePrivacy Directive 2002/58/EC", "reference": "Article 5(3)" }
+          ],
+          "detection": { "signal": "Tracking present without a cookie-policy-specific link", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add a visible cookie-policy link.", "limitationNote": null }
+        },
+        {
+          "id": "privacy.no-withdrawal-path",
+          "title": "No obvious cookie settings or withdrawal path detected",
+          "category": "consent-cookie",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7(3)" },
+            { "instrument": "ePrivacy Directive 2002/58/EC", "reference": "Article 5(3)" }
+          ],
+          "detection": { "signal": "Tracking present without a later cookie-settings or withdrawal path", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add a persistent Cookie Settings or Privacy Choices path.", "limitationNote": null }
+        },
+        {
+          "id": "privacy.banner-no-reject",
+          "title": "Cookie banner without obvious reject or manage controls",
+          "category": "consent-cookie",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7" },
+            { "instrument": "ePrivacy Directive 2002/58/EC", "reference": "Article 5(3)" }
+          ],
+          "detection": { "signal": "Cookie wording present but no reject-all or manage-preferences control", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add a reject-all option or a visible manage-preferences path.", "limitationNote": null }
+        },
+        {
+          "id": "privacy.no-rights-path",
+          "title": "No obvious privacy rights request path detected",
+          "category": "user-rights",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 15" },
+            { "instrument": "GDPR", "reference": "Article 16" },
+            { "instrument": "GDPR", "reference": "Article 17" }
+          ],
+          "detection": { "signal": "No visible access, deletion, or data-request path", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Expose an obvious privacy-rights or data-request path.", "limitationNote": null }
+        },
+        {
+          "id": "privacy.no-opt-out",
+          "title": "No obvious sale or sharing opt-out path detected",
+          "category": "user-rights",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "CCPA / CPRA", "reference": "1798.120 (right to opt out)" }
+          ],
+          "detection": { "signal": "Tracking present without a 'Do Not Sell or Share' path", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Expose a visible opt-out path where sale or sharing may apply.", "limitationNote": null }
+        },
+        {
+          "id": "privacy.us-rights-cues",
+          "title": "Limited visible US privacy rights cues",
+          "category": "user-rights",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "CCPA / CPRA", "reference": "1798.100-1798.135" }
+          ],
+          "detection": { "signal": "Access, correction, or deletion wording not clearly surfaced", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Clearly surface access, correction, and deletion options.", "limitationNote": "US-region check." }
+        },
+        {
+          "id": "privacy.no-gpc-cue",
+          "title": "No visible Global Privacy Control cue detected",
+          "category": "user-rights",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "CCPA / CPRA", "reference": "Global Privacy Control (browser opt-out signal)" }
+          ],
+          "detection": { "signal": "Tracking present with no visible GPC or browser opt-out mention", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Clarify whether and how browser opt-out signals like GPC are honored.", "limitationNote": "US-region check." }
+        },
+        {
+          "id": "privacy.no-policy-links",
+          "title": "No obvious privacy or cookie policy links detected",
+          "category": "transparency",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 13" }
+          ],
+          "detection": { "signal": "No visible privacy, cookie, or terms link in page markup", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add visible privacy and cookie policy links in the header, footer, or near capture points.", "limitationNote": null }
+        },
+        {
+          "id": "privacy.policy-link-unverifiable",
+          "title": "Privacy policy link could not be verified",
+          "category": "transparency",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 12" },
+            { "instrument": "GDPR", "reference": "Article 13" }
+          ],
+          "detection": { "signal": "Privacy-related link resolves to an invalid, unreachable, or non-HTML destination", "verificationMethod": "network-runtime", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Point the privacy link at a live, reachable policy page.", "limitationNote": "Requires fetching the destination." }
+        },
+        {
+          "id": "privacy.email-without-privacy-cues",
+          "title": "Email capture without visible privacy cues",
+          "category": "data-capture",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 5" },
+            { "instrument": "GDPR", "reference": "Article 13" }
+          ],
+          "detection": { "signal": "Email field present with no nearby privacy policy or data-use wording", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Place a privacy link or clear notice near the email form.", "limitationNote": "Lawful basis cannot always be inferred from markup alone." }
+        },
+        {
+          "id": "privacy.pre-consent-tracking",
+          "title": "Tracking requests fired before consent interaction",
+          "category": "pre-consent-behavior",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7" },
+            { "instrument": "ePrivacy Directive 2002/58/EC", "reference": "Article 5(3)" }
+          ],
+          "detection": { "signal": "Analytics or marketing requests fired before any consent interaction", "verificationMethod": "network-runtime", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Delay non-essential trackers until consent is granted.", "limitationNote": "Runtime-only check." }
+        },
+        {
+          "id": "privacy.gpc-no-change",
+          "title": "Tracking behavior did not change when GPC was simulated",
+          "category": "user-rights",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "CCPA / CPRA", "reference": "Global Privacy Control" }
+          ],
+          "detection": { "signal": "Tracker and cookie behavior unchanged when the browser opt-out signal is present", "verificationMethod": "network-runtime", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Honor GPC by changing tracker and cookie behavior when the signal is present.", "limitationNote": "Runtime-only check." }
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "name": "Communication Consent",
+      "description": "Consent-quality checks focused on email capture and cookie consent, anchored to GDPR Article 7 and ePrivacy/PECR.",
+      "rules": [
+        {
+          "id": "consent.email-without-consent",
+          "title": "Email capture without visible consent signals",
+          "category": "communication-consent",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7" },
+            { "instrument": "ePrivacy Directive 2002/58/EC", "reference": "Article 13 (marketing)" }
+          ],
+          "detection": { "signal": "Email field present with no checkbox or consent wording", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add clear consent wording or a meaningful opt-in control near the email field.", "limitationNote": null }
+        },
+        {
+          "id": "consent.no-reject-control",
+          "title": "Consent UI does not expose an obvious reject control",
+          "category": "consent-cookie",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7" }
+          ],
+          "detection": { "signal": "No visible reject-all or decline option alongside accept", "verificationMethod": "network-runtime", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Add a visible reject-all option so the choice is not effectively accept-only.", "limitationNote": null }
+        },
+        {
+          "id": "consent.reject-persisted",
+          "title": "Reject choice may not persist after page reload",
+          "category": "consent-cookie",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7" }
+          ],
+          "detection": { "signal": "Reject choice not honored on reload", "verificationMethod": "network-runtime", "confidence": "medium", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Persist the reject choice so it is applied on the next load.", "limitationNote": null }
+        },
+        {
+          "id": "consent.withdrawal-after-consent",
+          "title": "No obvious cookie settings or withdrawal path after consent interaction",
+          "category": "consent-cookie",
+          "severity": "low",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7(3)" }
+          ],
+          "detection": { "signal": "No persistent withdrawal path available after the banner closes", "verificationMethod": "interaction-flow", "confidence": "low", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Keep a persistent Cookie Settings or withdrawal path available.", "limitationNote": null }
+        },
+        {
+          "id": "consent.reject-requires-settings",
+          "title": "Reject path required opening settings first",
+          "category": "consent-cookie",
+          "severity": "medium",
+          "status": "documented",
+          "legalAnchors": [
+            { "instrument": "GDPR", "reference": "Article 7" }
+          ],
+          "detection": { "signal": "Reject choice not on the first banner step", "verificationMethod": "interaction-flow", "confidence": "low", "surfaces": ["desktop", "cli"], "manualReviewRecommended": true },
+          "guidance": { "suggestedFix": "Make reject as easy to reach as accept.", "limitationNote": null }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "description": "Basic public web configuration checks that support a broader trust and privacy posture. Not privacy compliance by themselves.",
+      "rules": [
+        {
+          "id": "security.header-coverage",
+          "title": "Limited security header coverage",
+          "category": "security-headers",
+          "severity": "low",
+          "status": "implemented",
+          "legalAnchors": [],
+          "detection": { "signal": "Fewer than 2 common security headers present", "verificationMethod": "network-runtime", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Add headers like content-security-policy, strict-transport-security, referrer-policy.", "limitationNote": "Supporting signal, not a legal requirement by itself." }
+        },
+        {
+          "id": "security.https",
+          "title": "Page is not served over HTTPS",
+          "category": "transport-security",
+          "severity": "high",
+          "status": "implemented",
+          "legalAnchors": [],
+          "detection": { "signal": "Page resolves over HTTP rather than HTTPS", "verificationMethod": "network-runtime", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Serve the page over HTTPS.", "limitationNote": "Supporting signal." }
+        },
+        {
+          "id": "security.insecure-form-action",
+          "title": "Forms submit to insecure HTTP targets",
+          "category": "transport-security",
+          "severity": "medium",
+          "status": "implemented",
+          "legalAnchors": [],
+          "detection": { "signal": "Form action resolves to HTTP from an HTTPS page", "verificationMethod": "static-dom", "confidence": "high", "surfaces": ["hosted", "desktop", "cli"], "manualReviewRecommended": false },
+          "guidance": { "suggestedFix": "Point form actions at HTTPS endpoints.", "limitationNote": "Supporting signal." }
+        }
+      ]
+    }
+  ],
+  "plannedDomains": [
+    {
+      "id": "marketing-ftc",
+      "name": "Marketing and FTC Compliance",
+      "status": "planned",
+      "description": "Natural-language review of social media posts, influencer disclosures, and marketing copy for FTC and advertising-law issues.",
+      "anchors": [
+        { "instrument": "FTC Act", "reference": "15 U.S.C. §45", "note": "Unfair or deceptive acts or practices" },
+        { "instrument": "FTC Endorsement Guides", "reference": "16 CFR Part 255", "note": "Material connection disclosure" },
+        { "instrument": "CAN-SPAM Act", "reference": "15 U.S.C. §7701", "note": "Commercial email requirements" }
+      ],
+      "initialPrinciples": [
+        { "id": "ftc.material-connection", "title": "Missing material connection disclosure", "note": "Flag posts that endorse a product without disclosing a paid or material relationship." },
+        { "id": "ftc.deceptive-claim", "title": "Potentially unsubstantiated or deceptive claim", "note": "Flag absolute or comparative claims (e.g. 'best', 'guaranteed', health/efficacy) that lack substantiation cues." },
+        { "id": "ftc.can-spam", "title": "Commercial email without opt-out or sender identification", "note": "Flag email copy missing a valid physical address or clear unsubscribe path." }
+      ]
+    },
+    {
+      "id": "employment",
+      "name": "Human Resources and Hiring Compliance",
+      "status": "planned",
+      "description": "Review of hiring questions, job descriptions, and interview scripts for discriminatory or non-compliant signals.",
+      "anchors": [
+        { "instrument": "Title VII (Civil Rights Act)", "note": "Prohibited discrimination categories in hiring" },
+        { "instrument": "ADA (employment)", "note": "Disability-related inquiry limits" },
+        { "instrument": "ADEA", "note": "Age discrimination" },
+        { "instrument": "FCRA", "note": "Background check disclosure and consent" }
+      ],
+      "initialPrinciples": [
+        { "id": "employment.protected-class-question", "title": "Interview question referencing a protected characteristic", "note": "Flag questions about age, disability, religion, marital status, or national origin unless job-related." },
+        { "id": "employment.disability-inquiry", "title": "Impermissible disability or medical inquiry", "note": "Flag pre-offer medical or disability questions prohibited by the ADA." },
+        { "id": "employment.fcra-consent", "title": "Background check without standalone disclosure", "note": "Flag background-check flows missing the standalone FCRA disclosure and authorization." }
+      ]
+    }
+  ]
+}

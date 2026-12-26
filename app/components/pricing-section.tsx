@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CheckoutButton } from "@/app/components/checkout-button";
 import type { CommerceConfig } from "@/lib/commerce";
 
 type PricingPlan = {
@@ -10,6 +11,7 @@ type PricingPlan = {
   features: string[];
   href: string;
   cta: string;
+  checkout?: boolean;
   featured?: boolean;
 };
 
@@ -29,31 +31,19 @@ function getPricingPlans(commerce: CommerceConfig): PricingPlan[] {
       cta: "Use free scans"
     },
     {
-      name: "Pro Monthly",
-      label: commerce.monthlyCheckoutUrl ? "Checkout live" : "Planned",
-      price: "$5",
-      note: "Per month for the local-first desktop workflow",
+      name: "Pro",
+      label: commerce.hasCheckout ? "Available now" : "Planned",
+      price: "$20",
+      note: "Per user, per month, for the local-first desktop workflow",
       features: [
         "Broader local scans and repeatable workflows",
         "Saved scan history and exportable reports",
-        "Simple utility pricing instead of a heavier SaaS model"
+        "Add a seat for each person on your team"
       ],
-      href: commerce.monthlyCheckoutUrl ?? commerce.earlyAccessUrl,
-      cta: commerce.monthlyCheckoutUrl ? "Buy monthly access" : "Join early access",
+      href: commerce.earlyAccessUrl,
+      cta: "Join early access",
+      checkout: commerce.hasCheckout,
       featured: true
-    },
-    {
-      name: "Pro Annual",
-      label: commerce.yearlyCheckoutUrl ? "Checkout live" : "Planned",
-      price: "$50",
-      note: "Annual option for regular individual or agency use",
-      features: [
-        "Cheaper than paying monthly for a full year",
-        "Same local scan workflow without cloud-heavy pricing",
-        "Good fit for consultants and repeat review work"
-      ],
-      href: commerce.yearlyCheckoutUrl ?? commerce.earlyAccessUrl,
-      cta: commerce.yearlyCheckoutUrl ? "Buy annual access" : "Request annual option"
     }
   ];
 }
@@ -87,9 +77,13 @@ export function PricingSection({ commerce }: { commerce: CommerceConfig }) {
                 ))}
               </ul>
               <div className="hero-actions compact pricing-card-actions">
-                <Link className={plan.featured ? "button" : "button-secondary"} href={plan.href}>
-                  {plan.cta}
-                </Link>
+                {plan.checkout ? (
+                  <CheckoutButton className="button" label="Buy Pro" />
+                ) : (
+                  <Link className={plan.featured ? "button" : "button-secondary"} href={plan.href}>
+                    {plan.cta}
+                  </Link>
+                )}
               </div>
             </article>
           ))}

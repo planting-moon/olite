@@ -1,42 +1,19 @@
 import { NextResponse } from "next/server";
 
-import { getManagedCheckoutPath, getPaddleConfig, getPriceIdForPlan, isBillingPlan, paddleApiRequest } from "@/lib/paddle";
+import { createCheckoutUrl, hasStripeCheckout } from "@/lib/stripe";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const plan = searchParams.get("plan") ?? "";
-
-  if (!isBillingPlan(plan)) {
-    return NextResponse.json({ error: "A valid billing plan is required." }, { status: 400 });
+// POST, so link previews and crawlers don't create checkout pages.
+export async function POST(request: Request) {
+  if (!hasStripeCheckout()) {
+    return NextResponse.json({ error: "Checkout is not available yet." }, { status: 503 });
   }
 
-  const config = getPaddleConfig();
-  const priceId = getPriceIdForPlan(plan, config);
-
-  if (!config.apiKey || !priceId || !getManagedCheckoutPath(plan)) {
-    return NextResponse.json({ error: "Managed Paddle checkout is not configured for this plan." }, { status: 503 });
+  try {
+    return NextResponse.redirect(await createCheckoutUrl(new URL(request.url).origin), 303);
+  } catch (error) {
+    console.error("Stripe checkout failed:", error);
+    return NextResponse.json({ error: "Checkout could not be started. Please try again." }, { status: 502 });
   }
-
-  const transaction = await paddleApiRequest<{ checkout?: { url?: string } }>("/transactions", {
-    method: "POST",
-    body: JSON.stringify({
-      items: [{ price_id: priceId, quantity: 1 }],
-      collection_mode: "automatic",
-      custom_data: {
-        plan,
-        source: "olite-website"
-      }
-    })
-  });
-
-  const checkoutUrl = transaction.checkout?.url;
-
-  if (!checkoutUrl) {
-    return NextResponse.json({ error: "Paddle did not return a checkout URL." }, { status: 502 });
-  }
-
-  return NextResponse.redirect(checkoutUrl);
 }

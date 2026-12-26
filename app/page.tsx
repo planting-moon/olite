@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CheckoutButton } from "@/app/components/checkout-button";
 import { HomeScannerSection } from "@/app/components/home-scanner-section";
 import { PricingSection } from "@/app/components/pricing-section";
 import { getCommerceConfig } from "@/lib/commerce";
@@ -149,14 +150,13 @@ export default function HomePage() {
               <Link className="button" href={commerce.desktopDownloadUrl}>
                 {commerce.hasDesktopDownload ? "Download latest desktop build" : "Open release page"}
               </Link>
-              <Link className="button-secondary" href={commerce.monthlyCheckoutUrl ?? commerce.desktopWaitlistUrl}>
-                {commerce.monthlyCheckoutUrl ? "Buy monthly access" : "Join desktop beta list"}
-              </Link>
-              {commerce.yearlyCheckoutUrl ? (
-                <Link className="button-secondary" href={commerce.yearlyCheckoutUrl}>
-                  Buy annual access
+              {commerce.hasCheckout ? (
+                <CheckoutButton className="button-secondary" label="Buy Pro" />
+              ) : (
+                <Link className="button-secondary" href={commerce.desktopWaitlistUrl}>
+                  Join desktop beta list
                 </Link>
-              ) : null}
+              )}
             </div>
           </div>
           <div className="section-panel">

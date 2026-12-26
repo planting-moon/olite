@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
       <div className="container section-panel">
         <p className="kicker">Privacy Policy</p>
         <h1 className="section-title">Privacy Policy for Olite</h1>
-        <p className="section-copy">Effective date: April 27, 2026</p>
+        <p className="section-copy">Effective date: December 26, 2026</p>
         <p className="section-copy">
           Planting Moon LLC, doing business as Olite, provides hosted website scanning tools, a local-first desktop
           application, documentation, and related support. Our mailing address is 5830 E 2nd St, Ste 7000 #35119,
@@ -65,8 +65,8 @@ export default function PrivacyPolicyPage() {
         <h2>Sharing</h2>
         <p className="section-copy">
           We may share information with service providers that support hosting, payments, releases, email, support, and
-          related operations. For example, payments and subscription billing may be processed through Paddle or another
-          authorized provider. We do not sell personal information in the ordinary sense described by this basic notice.
+          related operations. For example, payments and subscription billing are processed by Stripe and its
+          company Link. We do not sell personal information in the ordinary sense described by this basic notice.
         </p>
 
         <h2>Retention</h2>

@@ -12,7 +12,7 @@ export default function TermsPage() {
       <div className="container section-panel">
         <p className="kicker">Terms and Conditions</p>
         <h1 className="section-title">Terms and Conditions for Olite</h1>
-        <p className="section-copy">Effective date: April 27, 2026</p>
+        <p className="section-copy">Effective date: December 26, 2026</p>
         <p className="section-copy">
           These terms govern use of the Olite website, hosted tools, desktop application, documentation, and related
           services offered by Planting Moon LLC DBA Olite, 5830 E 2nd St, Ste 7000 #35119, Casper, Wyoming 82609 US.
@@ -60,17 +60,16 @@ export default function TermsPage() {
 
         <h2>Refunds and Cancellations</h2>
         <p className="section-copy">
-          Paid subscriptions or other paid access to Olite may be billed through Paddle or another authorized payment
-          provider acting as merchant of record. Subscription cancellations take effect at the end of the current billing
-          period to prevent future renewals. Refunds, withdrawals, and other buyer rights for Paddle-processed purchases
-          are governed by Paddle&apos;s published buyer terms and refund policy.
+          Paid subscriptions to Olite are sold through Link, a Stripe company, acting as merchant of record. Link
+          processes your payment, collects any sales tax that applies, sends your receipts, and handles billing
+          questions. Subscriptions are billed per user and renew each billing period until cancelled. Cancellations take
+          effect at the end of the current billing period.
         </p>
         <p className="section-copy">
-          Paddle&apos;s public policy states that, unless required by applicable law, transactions are generally
-          non-refundable, while also preserving statutory withdrawal and consumer rights where they apply. For Paddle
-          purchases, review the <a className="footer-link" href="https://www.paddle.com/legal/buyer-terms">Paddle Buyer Terms</a>
-          {" "}and <a className="footer-link" href="https://www.paddle.com/legal/refund-policy">Paddle Refund Policy</a> for the
-          governing billing, cancellation, withdrawal, and refund rules.
+          To request a refund, contact{" "}
+          <a className="footer-link" href="https://support.link.com/topics/sold-through-link">Link support</a> or write
+          to hello@olite.dev. Nothing in these terms limits refund, withdrawal, or other rights you have under applicable
+          consumer law.
         </p>
 
         <h2>Acceptable Use</h2>

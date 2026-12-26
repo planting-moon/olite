@@ -129,26 +129,13 @@ The website pricing and download calls-to-action can now be driven by environmen
 
 Useful values:
 
-- `NEXT_PUBLIC_OLITE_LS_MONTHLY_URL` for a Lemon Squeezy monthly checkout link
-- `NEXT_PUBLIC_OLITE_LS_YEARLY_URL` for a Lemon Squeezy annual checkout link
+- `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` to turn on the Stripe checkout
 - `NEXT_PUBLIC_OLITE_DESKTOP_DOWNLOAD_URL` for the current desktop beta download URL
 - `NEXT_PUBLIC_OLITE_RELEASES_URL` for the public releases page fallback
 
-## Repository Docs
-
-- [docs/Concept.md](docs/Concept.md) contains the current structured concept and MVP framing.
-- [docs/Development_roadmap.md](docs/Development_roadmap.md) captures the URL-crawling-first roadmap and later scanning phases.
-- [docs/Architecture.md](docs/Architecture.md) sketches the shared local scan engine, crawler, rule system, interfaces, and lightweight cloud model.
-- [docs/Compliance_foundations.md](docs/Compliance_foundations.md) defines the accessibility and privacy standards that should anchor rule design across the free tools, desktop app, and CLI.
-- [docs/Product_patterns.md](docs/Product_patterns.md) captures concise case study profiles for Semgrep, Sentry, Terraform, Lighthouse, and other relevant product patterns.
-- [docs/Pricing.md](docs/Pricing.md) captures early pricing model thoughts and tradeoffs.
-- [docs/Billing_and_entitlements.md](docs/Billing_and_entitlements.md) captures the recommended billing and entitlement model for a downloadable desktop app.
-
 ## License
 
-This project is licensed under the GPL-3.0 license.
-
-In general, that means people can use, study, modify, and redistribute the software, but redistributed derivative versions must remain open under the same license terms.
+This project is licensed under the [MIT License](LICENSE).
 
 ## Disclaimer
 
