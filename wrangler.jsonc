@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "olite",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "olite" }],
+  // olite.dev isn't on Cloudflare yet. Once it is, set workers_dev to false and add:
+  // "routes": [
+  //   { "pattern": "olite.dev", "custom_domain": true },
+  //   { "pattern": "www.olite.dev", "custom_domain": true }
+  // ]
+  "workers_dev": true
+}

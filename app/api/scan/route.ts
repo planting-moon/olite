@@ -52,7 +52,8 @@ function getClientIdentifier(request: Request): string {
   const realIp = request.headers.get("x-real-ip");
   const connectingIp = request.headers.get("cf-connecting-ip");
   const userAgent = request.headers.get("user-agent") ?? "unknown-agent";
-  const ip = forwardedFor?.split(",")[0]?.trim() || realIp || connectingIp || "unknown-ip";
+  // Cloudflare sets cf-connecting-ip itself; visitors can fake the other two.
+  const ip = connectingIp || realIp || forwardedFor?.split(",")[0]?.trim() || "unknown-ip";
 
   return `${ip}:${userAgent}`;
 }
