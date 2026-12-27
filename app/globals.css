@@ -1103,6 +1103,24 @@ select {
   line-height: 1.5;
 }
 
-.section-copy a:not([class]) {
+.section-copy a:not([class]),
+ol.bullet-list a:not([class]) {
   text-decoration: underline;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+/* Lets long code lines scroll inside their box instead of widening the page. */
+.split-grid > * {
+  min-width: 0;
+}
+
+.code-block-wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

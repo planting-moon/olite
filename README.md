@@ -119,7 +119,7 @@ The intended direction is:
 
 ## Use Olite with a coding agent
 
-[mcp/](mcp/) is a local MCP server, so any agent that supports MCP can run Olite's checks. Setup steps: [olite.dev/tools/app-age-signals](https://olite.dev/tools/app-age-signals).
+[mcp/](mcp/) is a local MCP server, so any agent that supports MCP can run Olite's checks. Setup steps: [olite.dev/mcp](https://olite.dev/mcp). Agents can read [olite.dev/llms.txt](https://olite.dev/llms.txt).
 
 | Tool | What it does |
 |---|---|

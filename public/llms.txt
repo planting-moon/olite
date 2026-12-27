@@ -1,0 +1,56 @@
+# Olite
+
+> Olite is a free, open source pre-flight check for compliance issues in apps, websites and social media posts. Coding agents use it through a local MCP server: one file that includes every check. It only reads files and never uploads code. It gives information, not legal advice.
+
+## Set up
+
+Ask your user before you download or connect anything.
+
+1. Check that Node 20 or newer is installed: `node --version`
+2. Download https://olite.dev/olite-mcp.cjs to a permanent folder, not a temporary one.
+3. Connect it, using the file's full path (forward slashes on Windows):
+   - Claude Code: `claude mcp add olite -- node /full/path/to/olite-mcp.cjs`
+   - Codex: `codex mcp add olite -- node /full/path/to/olite-mcp.cjs`
+   - Cursor, in `.cursor/mcp.json`: `{"mcpServers":{"olite":{"command":"node","args":["/full/path/to/olite-mcp.cjs"]}}}`
+   - VS Code, in `.vscode/mcp.json`: `{"servers":{"olite":{"command":"node","args":["/full/path/to/olite-mcp.cjs"]}}}`
+   - Other agents: a stdio MCP server with the command `node` and the file path as its argument.
+4. The tools may only appear after your user restarts the agent or starts a new session.
+
+## Tools
+
+- `list_checks`: lists the rules. Optional filters: `platform` (ios, android, web, social) and `region` (us, us-ca, us-ny, eu, uk).
+- `get_check`: returns one rule, or a full skill sheet, by `id`.
+- `check_age_signals`: searches a mobile app's code for age range requests. Needs `path`, the app folder's full path.
+- `scan_site`: scans a website, including localhost. Needs `url`. Optional: `maxPages` (1 to 50, default 5) and `region` (us or eu).
+
+## Which check to run
+
+- iOS or Android app available in California: run `check_age_signals`, read `MOBILE_AGE_SIGNALS_V1` with `get_check`, then open the files it lists and follow the code. The tool finds places to look. It can't see the order code runs in or where an age answer is sent.
+- Website: run `scan_site`. It reads the HTML the server sends, so test color contrast, keyboard use and cookie choices separately.
+- Video script, caption or ad: read `SOCIAL_NATIVE_V1` with `get_check` and compare the text with it.
+- Not sure: run `list_checks` with the project's platform and region.
+
+## How to report results
+
+- Say what pattern you found and where (file and line, or page), then quote the source and link to it.
+- Never say a project "violates" or "complies with" a law, and never estimate fines.
+- No findings does not mean the project meets a law. List what was not checked.
+- End with: "Informational rule check only. Not legal advice."
+- Ask before changing code.
+
+## Settings
+
+`check_age_signals` reads an optional `olite.config.json` in the app folder: `{"skipRules":["CA_AGE_SIGNAL_REQUEST"],"ignorePaths":["old-app"]}`
+
+## Without MCP
+
+Read these sheets directly and follow them:
+
+- [Mobile app age signals (California)](https://olite.dev/skills/mobile-app-age-signals.md)
+- [Social media and ad disclosures](https://olite.dev/skills/social-media-disclosures.md)
+
+## More
+
+- [Setup page for people](https://olite.dev/mcp)
+- [What Olite checks on websites](https://olite.dev/what-olite-checks)
+- [Source code](https://github.com/planting-moon/olite)

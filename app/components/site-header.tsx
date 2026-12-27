@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 const navItems = [
   { href: "/", label: "Product" },
   { href: "/tools/cookie-scanner", label: "Cookie Scanner" },
+  { href: "/mcp", label: "For Agents" },
   { href: "/tools/app-age-signals", label: "App Age Check" },
   { href: "/blog", label: "Blog" }
 ];

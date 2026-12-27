@@ -29,23 +29,19 @@ export default function HomePage() {
         <div className="container hero-grid">
           <div>
             <p className="eyebrow">Open source, local-first verification</p>
-            <h1 className="display">Verification scans for accessibility and privacy.</h1>
+            <h1 className="display">Compliance checks your coding agent can run.</h1>
             <p className="lede">
-              Olite is an open source scanner for teams that want a practical first pass on whether public
-              pages appear to implement core accessibility and privacy signals correctly. Start with a free
-              scan, inspect the findings, and then move into deeper local verification when needed.
+              Connect Olite to the agent you already use, like Claude Code, Codex or Cursor. It checks your code
+              and website against accessibility, privacy and app rules, and shows you where to look and why.
             </p>
             <div className="hero-actions">
-              <Link className="button" href="/#scanner">
-                Try homepage scanner
+              <Link className="button" href="/mcp">
+                Connect your agent
               </Link>
-              <Link className="button-secondary" href="/tools/cookie-scanner">
-                Open cookie scanner
+              <Link className="button-secondary" href="/#scanner">
+                Scan a website
               </Link>
-              <Link className="button-secondary" href="/tools/app-age-signals">
-                Check a mobile app
-              </Link>
-              <Link className="button-secondary" href="https://github.com/ah8571/olite">
+              <Link className="button-secondary" href="https://github.com/planting-moon/olite">
                 View on GitHub
               </Link>
             </div>
@@ -54,11 +50,56 @@ export default function HomePage() {
             <p className="kicker">Why Teams Use It</p>
             <h2>Open source and inspectable from day one.</h2>
             <ul className="bullet-list">
-              <li>Free hosted scans for a quick first pass</li>
+              <li>Free website scans, with nothing to install</li>
               <li>A local version that runs inside your coding agent</li>
               <li>Open source codebase so the rule set and roadmap stay inspectable</li>
             </ul>
           </aside>
+        </div>
+      </section>
+
+      <section className="page-section" id="how-it-works">
+        <div className="container">
+          <p className="kicker">How it works</p>
+          <h2 className="section-title">Your agent does the checking. Olite gives it the rules.</h2>
+          <div className="steps-grid">
+            <article className="feature-card">
+              <p className="kicker">Step 1</p>
+              <h3>Connect Olite once</h3>
+              <p className="muted">
+                Download one file and add it to your agent. It includes every check we&apos;ve built, and it runs on
+                your computer.
+              </p>
+            </article>
+            <article className="feature-card">
+              <p className="kicker">Step 2</p>
+              <h3>Ask for a check</h3>
+              <p className="muted">
+                Open your project and say &ldquo;Use Olite to check this app.&rdquo; Your agent runs our scans and
+                reads your code against our rules.
+              </p>
+            </article>
+            <article className="feature-card">
+              <p className="kicker">Step 3</p>
+              <h3>Review what it found</h3>
+              <p className="muted">
+                You get the file or page, the source&apos;s own words with a link, and what wasn&apos;t checked. Then
+                you decide what to fix.
+              </p>
+            </article>
+          </div>
+          <p className="section-copy">
+            Olite never uploads your code. Your agent&apos;s own privacy terms still apply. If you don&apos;t use a
+            coding agent, start with the free website scan below.
+          </p>
+          <div className="hero-actions">
+            <Link className="button" href="/mcp">
+              Set up Olite
+            </Link>
+            <a className="button-secondary" href="/llms.txt">
+              Instructions for agents (llms.txt)
+            </a>
+          </div>
         </div>
       </section>
 
@@ -132,32 +173,6 @@ export default function HomePage() {
 
       <PricingSection commerce={commerce} />
 
-      <section className="page-section" id="download">
-        <div className="container split-grid">
-          <div>
-            <p className="kicker">For developers</p>
-            <h2 className="section-title">Use Olite inside your coding agent.</h2>
-            <p className="section-copy">
-              Download one file and connect it to Claude Code, Codex, Cursor, VS Code or another agent that
-              supports MCP. It runs on your computer, so Olite never uploads your code.
-            </p>
-            <div className="hero-actions">
-              <Link className="button" href="/tools/app-age-signals">
-                Set up Olite
-              </Link>
-            </div>
-          </div>
-          <div className="section-panel">
-            <p className="kicker">What it can do</p>
-            <h2>Checks your agent can run</h2>
-            <ul className="bullet-list">
-              <li>Review an iOS or Android app for California&apos;s new age signal law</li>
-              <li>Scan several pages of a website, including one running on your computer</li>
-              <li>Look up social media disclosure rules, with quotes and sources</li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

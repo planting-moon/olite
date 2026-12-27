@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     "",
+    "/mcp",
     "/blog",
     "/what-olite-checks",
     "/tools/accessibility",

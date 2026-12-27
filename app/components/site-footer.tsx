@@ -28,6 +28,9 @@ export function SiteFooter() {
         <div className="footer-column">
           <h3 className="footer-heading">Product</h3>
           <div className="footer-link-list">
+            <Link className="footer-link" href="/mcp">
+              Olite for Coding Agents
+            </Link>
             <Link className="footer-link" href="/tools/app-age-signals">
               Free App Age Signal Check
             </Link>

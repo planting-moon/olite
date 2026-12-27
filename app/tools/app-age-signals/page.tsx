@@ -12,35 +12,6 @@ export const metadata: Metadata = {
   openGraph: { title: `${title} | Olite`, description, url: "https://olite.dev/tools/app-age-signals" }
 };
 
-const agents = [
-  { name: "Claude Code", where: "Run in a terminal", code: "claude mcp add olite -- node /full/path/to/olite-mcp.cjs" },
-  { name: "Codex", where: "Run in a terminal", code: "codex mcp add olite -- node /full/path/to/olite-mcp.cjs" },
-  {
-    name: "Cursor",
-    where: "Add to .cursor/mcp.json",
-    code: `{
-  "mcpServers": {
-    "olite": {
-      "command": "node",
-      "args": ["/full/path/to/olite-mcp.cjs"]
-    }
-  }
-}`
-  },
-  {
-    name: "VS Code",
-    where: "Add to .vscode/mcp.json",
-    code: `{
-  "servers": {
-    "olite": {
-      "command": "node",
-      "args": ["/full/path/to/olite-mcp.cjs"]
-    }
-  }
-}`
-  }
-];
-
 export default function AppAgeSignalsPage() {
   return (
     <>
@@ -55,9 +26,9 @@ export default function AppAgeSignalsPage() {
               app does that, and what to review.
             </p>
             <div className="hero-actions">
-              <a className="button" download href="/olite-mcp.cjs">
-                Download Olite for agents
-              </a>
+              <Link className="button" href="/mcp">
+                Connect Olite to your agent
+              </Link>
               <a className="button-secondary" href="/skills/mobile-app-age-signals.md">
                 Read the rules
               </a>
@@ -79,29 +50,16 @@ export default function AppAgeSignalsPage() {
 
       <section className="page-section">
         <div className="container section-panel">
-          <p className="kicker">Setup</p>
-          <h2>Works with the agent you already use</h2>
-          <p className="section-copy">
-            Olite is one file that runs on your computer with Node 20 or newer. It uses MCP, an open standard
-            that many coding agents support. Download the file, then add it to your agent using its full path.
-          </p>
-          {agents.map((agent) => (
-            <div key={agent.name}>
-              <h3>{agent.name}</h3>
-              <p className="muted">{agent.where}</p>
-              <pre className="code-block" tabIndex={0}>
-                <code>{agent.code}</code>
-              </pre>
-            </div>
-          ))}
-          <h3>Then ask your agent</h3>
-          <pre className="code-block" tabIndex={0}>
-            <code>Use Olite to check this app for age signal issues.</code>
-          </pre>
-          <p className="section-copy">
-            On Windows, write the path with forward slashes, like C:/Tools/olite-mcp.cjs. No MCP support? Give
-            your agent <a href="/skills/mobile-app-age-signals.md">the rules as a text file</a> instead.
-          </p>
+          <p className="kicker">How to run it</p>
+          <h2>This check comes with Olite for coding agents</h2>
+          <ol className="bullet-list">
+            <li>
+              <Link href="/mcp">Connect Olite to your agent</Link>. It&apos;s one free download, and it includes all
+              of our other checks too.
+            </li>
+            <li>Open your app&apos;s project and ask: &ldquo;Use Olite to check this app for age signal issues.&rdquo;</li>
+            <li>Your agent lists what it found, with file names, line numbers and sources.</li>
+          </ol>
         </div>
       </section>
 
