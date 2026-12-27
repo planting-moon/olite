@@ -5,7 +5,7 @@
 **Scope:** Short videos, carousels, captions, influencer and affiliate posts, AI avatars, and pages a brand runs itself. US federal guidance, and AI ad laws in New York, California and Pennsylvania.
 **Agent Philosophy:** Olite is a pre-flight check, not a lawyer. It reports a pattern it saw, passes along what the regulator says in its own words, and suggests who should look. It never says a post "violates" or "complies with" a law, and never estimates anyone's fines.
 
-**Quotes:** quotes from 16 CFR and New York law were compared with those sources on 2026-12-27. California quotes were compared with GovBuddy's copy of the signed bill. Pennsylvania quotes come from a law firm's summary, because the state's site blocks automated reading. Policy Statement quotes were compared with the Federal Register's copy of the same statement. Quotes from the FTC's guides (Native Advertising Guide, Disclosures 101, What People Are Asking, Reviews and Testimonials Q&A) were copied by hand, and the FTC's site blocks automated checking, so open the link before relying on exact wording.
+**Quotes:** quotes from 16 CFR and New York law were compared with those sources on 2026-12-27. California quotes were compared with GovBuddy's copy of the signed bill. Pennsylvania quotes come from two law firms' summaries, because the state's site blocks automated reading. Policy Statement quotes were compared with the Federal Register's copy of the same statement. Quotes from the FTC's guides (Native Advertising Guide, Disclosures 101, What People Are Asking, Reviews and Testimonials Q&A) were copied by hand, and the FTC's site blocks automated checking, so open the link before relying on exact wording.
 
 ---
 
@@ -201,6 +201,10 @@ You are usually working from a script or caption. Say what you couldn't see, suc
 * **Verbatim Quotes:**
   * [NY General Business Law § 396-b](https://www.nysenate.gov/legislation/laws/GBS/396-B):
     > "shall conspicuously disclose in such advertisement that a synthetic performer is in such advertisement"
+  * [NY General Business Law § 396-b(1)(c)](https://www.nysenate.gov/legislation/laws/GBS/396-B), on what a synthetic performer is:
+    > "a digitally created asset created, reproduced, or modified by computer, using generative artificial intelligence or a software algorithm, that is intended to create the impression that the asset is engaging in an audiovisual and/or visual performance of a human performer who is not recognizable as any identifiable natural performer."
+  * [NY General Business Law § 396-b(7)](https://www.nysenate.gov/legislation/laws/GBS/396-B), on AI translation, which the law leaves out:
+    > "Where the use of artificial intelligence solely involves the language translation of a human performer."
 * **When Olite Surfaces This:**
   * A video ad that may be shown in New York uses an AI-generated person, with no clear on-screen label such as "AI-generated".
 * **Do not surface:** audio-only ads, AI used only to translate a real person's speech, or promotion for films, shows and games where the AI performer is used the same way in the work itself.
@@ -218,6 +222,10 @@ You are usually working from a script or caption. Say what you couldn't see, suc
     > "A disclosure required by this section shall use wording substantially similar to “this performance features a synthetic performer” or “no human performer is depicted.”"
   * [Business and Professions Code § 17610(a)(5)(B)](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050), one of the things that counts as prominent:
     > "Providing or voicing the on- or off-camera narration or commercial message."
+  * [Business and Professions Code § 17610(a)(6)](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050), on what a synthetic performer is:
+    > "a digital figure, voice, or representation created in whole or in part using generative artificial intelligence that creates the realistic impression of the audio, audiovisual, or visual performance of a human performer who is not recognizable as any identifiable natural person."
+  * [Business and Professions Code § 17610(a)(3)](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050), on what a clear disclosure is:
+    > "a disclosure that is difficult to miss, easily understandable, and presented in a manner that a reasonable consumer would notice, read, and comprehend, taking into account the medium, format, and context in which the advertisement appears."
 * **When Olite Surfaces This:**
   * An ad that may be shown in California has a realistic AI person demonstrating the product or giving the message, with no disclosure.
   * An ad uses a realistic AI voice for its narration, even with no AI person on screen, with no disclosure.
@@ -236,8 +244,13 @@ You are usually working from a script or caption. Say what you couldn't see, suc
     > "in a manner that creates a false consumer perception about the nature, origin or authenticity of the goods or services being advertised"
   * [Pennsylvania Act 99 of 2026](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?ActNum=0099.&SessInd=0&SessYr=2026&txtType=PDF), on what the disclosure says, as quoted by [Davis+Gilbert](https://www.dglaw.com/pennsylvanias-ai-advertising-disclosure-law-takes-effect-december-21-2026/):
     > "contains content that was modified or generated using artificial intelligence."
+  * [Pennsylvania Act 99 of 2026](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?ActNum=0099.&SessInd=0&SessYr=2026&txtType=PDF), on what synthetic content is, as quoted by the law firm [Ashurst Perkins Coie](https://www.ashurstperkinscoie.com/en/insights/pennsylvania-requires-disclosures-for-ads-whose-synthetic-content-creates-false-consumer-perceptions/):
+    > "[i]nformation, including an image, video, audio clip or text, that has been significantly modified or generated by artificial intelligence."
+  * [Pennsylvania Act 99 of 2026](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?ActNum=0099.&SessInd=0&SessYr=2026&txtType=PDF), on when to show the disclosure, as quoted by [Ashurst Perkins Coie](https://www.ashurstperkinscoie.com/en/insights/pennsylvania-requires-disclosures-for-ads-whose-synthetic-content-creates-false-consumer-perceptions/):
+    > "[d]isplayed in the first instance whenever the synthetic content is presented to the consumer"
 * **When Olite Surfaces This:**
   * AI images or video show a product doing or looking like something it may not, with no disclosure when that content first appears.
+* **Do not surface:** text-only content, parody, satire, commentary or criticism, or content that is clearly fictional. Law firm summaries say the act leaves these out.
 * **Ask, don't surface:** you can't tell whether the AI content matches the real product. The act doesn't define "false consumer perception".
 
 ---

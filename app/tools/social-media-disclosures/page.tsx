@@ -19,7 +19,39 @@ export const metadata: Metadata = {
   openGraph: { title: `${title} | Olite`, description, url: "https://olite.dev/tools/social-media-disclosures" }
 };
 
+const aiRules = [
+  {
+    where: "FTC, all states",
+    href: "#ftc-ai-testimonial-truth",
+    covers: "Made-up experience, people passed off as real customers, and undisclosed paid relationships",
+    asks: "We found no FTC rule that every AI influencer must be labeled as AI",
+    starts: "In effect"
+  },
+  {
+    where: "New York",
+    href: "#ny-gbl-396b-synthetic-performer",
+    covers: "AI-generated people in visual ads. Audio-only ads are left out",
+    asks: "A conspicuous disclosure in the ad",
+    starts: "June 9, 2026"
+  },
+  {
+    where: "California",
+    href: "#ca-sb1050-synthetic-performer",
+    covers: "Realistic AI people and voices that are prominent in an ad, including voiceovers",
+    asks: "A clear disclosure, close to the wording in the law",
+    starts: "January 1, 2027"
+  },
+  {
+    where: "Pennsylvania",
+    href: "#pa-act99-synthetic-content",
+    covers: "AI images, video or audio that give a false impression of the product",
+    asks: "A disclosure when the AI content first appears",
+    starts: "December 21, 2026"
+  }
+];
+
 const contents = [
+  { id: "ai-influencers", label: "Do AI influencers have to say they're AI?" },
   { id: "rules", label: "What Olite looks for in a post", children: ruleToc(rules) },
   { id: "example", label: "What a finding looks like" },
   { id: "limits", label: "Limits" }
@@ -53,6 +85,42 @@ export default function SocialMediaDisclosuresPage() {
       <div className="container doc-layout">
         <PageToc items={contents} />
         <div className="doc-content">
+          <section id="ai-influencers">
+            <h2>Do AI influencers have to say they&apos;re AI?</h2>
+            <p>
+              It depends on where the ad is shown and what the AI person says. The FTC looks at whether viewers are
+              misled. New York, California and Pennsylvania now have their own laws about AI in ads.
+            </p>
+            <div className="table-scroll" role="region" aria-label="AI ad rules compared" tabIndex={0}>
+              <table className="rule-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Where</th>
+                    <th scope="col">What it covers</th>
+                    <th scope="col">What it asks for</th>
+                    <th scope="col">Starts</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {aiRules.map((rule) => (
+                    <tr key={rule.where}>
+                      <th scope="row">
+                        <a href={rule.href}>{rule.where}</a>
+                      </th>
+                      <td>{rule.covers}</td>
+                      <td>{rule.asks}</td>
+                      <td>{rule.starts}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              This is a summary, and each law has exceptions. Follow a link for the law&apos;s own words. Other states may
+              have rules we haven&apos;t added yet.
+            </p>
+          </section>
+
           <section id="rules">
             <h2>What Olite looks for in a post</h2>
             <p>
@@ -63,7 +131,7 @@ export default function SocialMediaDisclosuresPage() {
             <p>
               We compared the quotes from federal rules, the FTC Policy Statement, New York law and California law with
               published copies of their text on December 27, 2026. Quotes from the FTC&apos;s own guides were copied by
-              hand, and Pennsylvania&apos;s come from a law firm&apos;s summary, so open the linked page for exact wording.
+              hand, and Pennsylvania&apos;s come from law firm summaries, so open the linked page for exact wording.
             </p>
           </section>
 

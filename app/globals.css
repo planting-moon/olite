@@ -1356,3 +1356,23 @@ section[id] {
     display: none;
   }
 }
+
+.table-scroll {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.rule-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rule-table th,
+.rule-table td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+  vertical-align: top;
+}
