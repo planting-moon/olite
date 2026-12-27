@@ -59,7 +59,7 @@ You are usually working from a script or caption. Say what you couldn't see, suc
 * **Summary:** The FTC says an ad should be identifiable as an ad before people arrive at the main advertising page. Its guide is about links people click. Olite looks for the same thing in videos: is the paid relationship disclosed before the viewer gets to the advertised product?
 * **Verbatim Quotes:**
   * [FTC Native Advertising Guide](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses), about what people see before they click:
-    > "Under FTC law, advertisers cannot use 'deceptive door openers' to induce consumers to view advertising content. Thus, advertisers are responsible for ensuring that native ads are identifiable as advertising before consumers arrive at the main advertising page."
+    > "When a native ad appears on the main page of a publisher site or is republished in other media, it commonly consists of a headline, often combined with a thumbnail image and a short description, which, if clicked or tapped, leads to additional advertising content. Under FTC law, advertisers cannot use “deceptive door openers” to induce consumers to view advertising content. Thus, advertisers are responsible for ensuring that native ads are identifiable as advertising before consumers arrive at the main advertising page. In addition, no matter how consumers arrive at advertising content, it must not mislead them about its commercial nature."
   * [FTC Policy Statement](https://www.ftc.gov/system/files/documents/public_statements/896923/151222deceptiveenforcement.pdf), on telling people after they click:
     > "disclosures that subsequently inform consumers of a natively formatted ad's commercial nature after they have clicked on and arrived at another page will not cure any misleading impression created when the ad is presented in the stream of a publisher site."
   * [FTC Policy Statement](https://www.ftc.gov/system/files/documents/public_statements/896923/151222deceptiveenforcement.pdf), quoting its earlier Deception Policy Statement:
@@ -286,5 +286,5 @@ Words to avoid: violates, illegal, compliant, non-compliant, guaranteed, you mus
 
 # Before release
 
-- [ ] Compare the FTC guide quotes with the FTC's pages by hand. Six of them were credited to the Enforcement Policy Statement until 2026-12-27, but they aren't in it. They are now credited to the Native Advertising Guide.
+- [ ] Compare the FTC guide quotes with the FTC's pages by hand. Done so far: the door opener quote (2026-12-27). Six of them were credited to the Enforcement Policy Statement until 2026-12-27, but they aren't in it. They are now credited to the Native Advertising Guide.
 - [ ] Have a lawyer read it before it is sold.
