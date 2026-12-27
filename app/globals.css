@@ -739,21 +739,24 @@ select {
 }
 
 .footer-disclosure {
-  margin-top: 18px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--line);
   background: rgba(255, 249, 240, 0.72);
 }
 
 .footer-disclosure-title {
   margin: 0 0 8px;
   color: var(--brand-dark);
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .footer-disclosure-copy {
   margin: 0;
+}
+
+.footer-disclosure-copy + .footer-disclosure-copy {
+  margin-top: 8px;
 }
 
 .footer-link-list {
@@ -1143,4 +1146,45 @@ ol.bullet-list a:not([class]) {
 .result-panel a:not([class]) {
   text-decoration: underline;
   overflow-wrap: anywhere;
+}
+
+.sheet-rule h4 {
+  margin: 16px 0 6px;
+}
+
+.sheet-rule details {
+  margin-top: 18px;
+}
+
+.sheet-rule summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sheet-rule a,
+.source-links a {
+  text-decoration: underline;
+}
+
+.finding-example dt {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.finding-example dd {
+  margin: 4px 0 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Keeps headings clear of the fixed header when a link jumps to them. */
+section[id] {
+  scroll-margin-top: 64px;
 }

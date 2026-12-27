@@ -34,6 +34,7 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 ## Age Signal at Launch
 * **Rule ID:** `CA_AGE_SIGNAL_REQUEST`
 * **Priority:** High
+* **Summary:** This is the starting point. When someone downloads and opens an app, the app asks the phone or the app store for an age range. The answer is a group, like 13 to 15, and never a birthday.
 * **Verbatim Quotes:**
   * Civil Code § 1798.501(d)(1)(A):
     > "A developer shall request a signal with respect to a particular user from an operating system provider or a covered application store when the application is downloaded onto, and launched from, a particular device."
@@ -52,14 +53,14 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
   * No age range call was found in the app.
   * The call only runs on a settings page, after sign-up, or on one platform.
   * The iOS call was found but the entitlement was not.
-* **Do not surface:** an app that asks and gets no answer. Older phones, older accounts and people who decline can all return nothing. Also don't surface an app for not asking again at every sign-in.
+* **Do not surface:** an app that asks and gets no answer. Older phones, older accounts and people who decline can all return nothing. Not asking again at every sign-in isn't surfaced either.
 
 ---
 
 ## Who Gets Asked
 * **Rule ID:** `CA_AGE_SIGNAL_COVERAGE`
 * **Priority:** Medium-High
-* **Summary:** Apps often use the phone's region setting to decide who to ask. That can skip people who are in California with a phone set to another country. Asking people with no legal reason is a problem too.
+* **Summary:** Apps often use the phone's region setting to decide who to ask. That can skip people who are in California with a phone set to another country. The law also limits asking when it isn't required.
 * **Verbatim Quotes:**
   * Civil Code § 1798.501(e):
     > "A person shall not request a signal with respect to a particular user from an operating system provider or a covered application store if not required to do so by this title or any other applicable law."
@@ -109,6 +110,7 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 ## Asking People to Change Their Age
 * **Rule ID:** `CA_AGE_NO_CHANGE_PROMPT`
 * **Priority:** Medium-High
+* **Summary:** When a younger answer blocks a feature, it can be tempting to show a button that says "wrong age? update it here". The law speaks to that directly.
 * **Verbatim Quotes:**
   * Civil Code § 1798.501(d)(1)(B):
     > "An entity subject to this title shall not prompt the user to change the user's age information."
@@ -123,6 +125,7 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 ## Using the Age Answer for Something Else
 * **Rule ID:** `AGE_SIGNAL_MISUSE`
 * **Priority:** High
+* **Summary:** An age range is useful to ad networks and analytics tools, which is why the law and Google both limit where it can go. A single line that adds it to a tracking event is easy to miss in a code review.
 * **Verbatim Quotes:**
   * Google, Play Age Signals terms:
     > "You may only use information from the Play Age Signals API to provide age-appropriate content and experiences in compliance with laws. You may not use the Play Age Signals API for any other purpose including, but not limited to, advertising, marketing, user profiling, or analytics."
@@ -145,6 +148,7 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 ## Store Forms and Privacy Policy
 * **Rule ID:** `AGE_SIGNAL_DISCLOSURE_MATCH`
 * **Priority:** Medium
+* **Summary:** Policies are often written before the code changes. An app that now asks for an age range may still have a policy saying it doesn't know anyone's age.
 * **Verbatim Quotes:**
   * Apple:
     > "Developers are responsible for their own age restrictions."
@@ -160,13 +164,15 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 ## Testing and Good Faith
 * **Rule ID:** `CA_AGE_GOOD_FAITH`
 * **Priority:** Info
+* **Summary:** Signals can be wrong or missing. The law talks about developers who make a good faith effort, and Apple has a way to test different ages and places before release.
 * **Verbatim Quotes:**
   * Civil Code § 1798.503(c):
     > "A developer that makes a good faith effort to comply with this title, taking into consideration available technology and any reasonable technical limitations or outages, shall not be liable for an erroneous signal indicating a user's age range or any conduct by an operating system that sent a signal indicating a user's age range."
   * Apple, on testing:
     > "Starting in iOS 26.2 and iPadOS 26.2, you can use the Sandbox environment to test how your app responds to various age range scenarios, location-based restrictions, approval state changes, and consent revocation."
 * **Primary Sources:** [Civil Code § 1798.503 as amended by AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856), [Apple age assurance](https://developer.apple.com/support/age-assurance/)
-* **Use this to:** suggest keeping a short record of what was tested, on which system versions, and what the app does when no answer comes back. Don't tell anyone that they are protected.
+* **Use this to:** keep a short record of what was tested, on which system versions, and what the app does when no answer comes back.
+* **For the agent:** never tell anyone that they are protected.
 
 ---
 

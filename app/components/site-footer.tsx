@@ -15,15 +15,8 @@ export function SiteFooter() {
             <span>Olite</span>
           </Link>
           <p className="muted">
-            A lightweight verification scanner for accessibility and privacy signals on public websites.
+            Free compliance checks for apps, websites and social posts, run by you or your coding agent.
           </p>
-          <div className="footer-disclosure">
-            <p className="kicker footer-heading-kicker">Disclosure</p>
-            <p className="footer-disclosure-title">Automation-oriented verification for public websites.</p>
-            <p className="muted footer-disclosure-copy">
-              Website scans check one public page. The version for coding agents can follow links to more pages on the same site. Current checks focus on markup, public-page signals, and lightweight crawl evidence. Authenticated flows, richer JavaScript interaction automation, network-level consent verification, and source-aware rules are not fully covered in this first pass.
-            </p>
-          </div>
         </div>
         <div className="footer-column">
           <h3 className="footer-heading">Product</h3>
@@ -91,6 +84,24 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+      <section aria-labelledby="fine-print" className="footer-disclosure">
+        <div className="container">
+          <h2 className="footer-disclosure-title" id="fine-print">
+            Fine print
+          </h2>
+          <p className="muted footer-disclosure-copy">
+            Olite is an automated scanning tool. It isn&apos;t a lawyer or a law firm, and nothing here is legal advice.
+            It points out patterns that may be worth a look and links to public sources, so you can decide what to
+            review. It can miss issues or flag things that are fine, and a result with no findings doesn&apos;t mean you
+            meet any law or standard. Using Olite doesn&apos;t create an attorney-client relationship. If you need to
+            confirm what a rule means for your situation, speak with a lawyer.
+          </p>
+          <p className="muted footer-disclosure-copy">
+            Website scans read what a public page sends. They can&apos;t see pages behind a sign-in, most content that
+            loads with JavaScript, or what cookies do after someone makes a choice.
+          </p>
+        </div>
+      </section>
     </footer>
   );
 }

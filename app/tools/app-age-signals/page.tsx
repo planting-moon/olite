@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { SheetRules } from "@/app/components/sheet-rules";
+import { sheets } from "@/mcp/src/sheets";
+
 const title = "Free Age Verification Law Checker for Mobile Apps";
 const description =
   "Free tool for iOS and Android developers. Find where your app asks for a person's age range, and what to review for California's Digital Age Assurance Act (AB 1043).";
@@ -14,6 +17,8 @@ export const metadata: Metadata = {
 
 const LAW = "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856";
 const APPLE = "https://developer.apple.com/support/age-assurance/";
+
+const rules = sheets.find((sheet) => sheet.id === "MOBILE_AGE_SIGNALS_V1")!.rules;
 
 const questions = [
   {
@@ -61,8 +66,8 @@ const questions = [
     ]
   },
   {
-    question: "Can I ignore the answer, or use it for ads?",
-    answer: "Ignoring it doesn't help, because the law treats you as knowing the age range. Google's terms rule out advertising, marketing, profiling and analytics.",
+    question: "What happens if an app ignores the answer, or uses it for ads?",
+    answer: "Under the law, a developer that receives the answer is treated as knowing the age range, even if the app ignores it. Google's terms rule out advertising, marketing, profiling and analytics.",
     quotes: [
       {
         text: "a developer that receives a signal pursuant to this title shall be deemed to have actual knowledge of the age range of the user to whom that signal pertains across both of the following even if the developer willfully disregards the signal",
@@ -77,8 +82,8 @@ const questions = [
     ]
   },
   {
-    question: "Should I just ask everyone?",
-    answer: "Be careful. The law also limits asking when you don't have to. On iOS 26.4 and later, Apple can tell your app which rules apply to a person.",
+    question: "Can an app ask everyone?",
+    answer: "The law also limits asking when it isn't required. On iOS 26.4 and later, Apple can tell your app which rules apply to a person.",
     quotes: [
       {
         text: "A person shall not request a signal with respect to a particular user from an operating system provider or a covered application store if not required to do so by this title or any other applicable law.",
@@ -112,8 +117,8 @@ export default function AppAgeSignalsPage() {
               <Link className="button" href="/mcp">
                 Connect Olite to your agent
               </Link>
-              <a className="button-secondary" href="/skills/mobile-app-age-signals.md">
-                Read the rules
+              <a className="button-secondary" href="#rules">
+                See what it checks
               </a>
             </div>
           </div>
@@ -168,9 +173,52 @@ export default function AppAgeSignalsPage() {
             Civil Code quotes are the text of AB 1856 (Chapter 184, Statutes of 2026), which amended AB 1043. We last
             checked every quote on December 27, 2026, reading the law from a{" "}
             <a href="https://www.govbuddy.com/california/bills/ab-1856/">public copy of the signed bill</a>. Use the
-            official text linked above for exact wording. The{" "}
-            <a href="/skills/mobile-app-age-signals.md">full rules</a> have more quotes and what to look for in code.
+            official text linked above for exact wording.
           </p>
+        </div>
+      </section>
+
+      <section className="page-section" id="rules">
+        <div className="container">
+          <h2 className="section-title">What Olite checks in your app</h2>
+          <p className="section-copy">
+            These are the rules your agent gets from Olite. It looks for each pattern in your code, then shows you the
+            file, the line and the source.
+          </p>
+          <SheetRules rules={rules} />
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="container split-grid">
+          <div className="section-panel">
+            <p className="kicker">Example</p>
+            <h2>What a finding looks like</h2>
+            <dl className="finding-example">
+              <dt>Pattern detected</dt>
+              <dd>
+                <code>Sentry.init</code> runs at app start (<code>App.tsx:8</code>). The age range is requested later (
+                <code>App.tsx:93</code>).
+              </dd>
+              <dt>Why it may matter</dt>
+              <dd>Crash data could be collected before the app knows whether someone is under 13.</dd>
+              <dt>Suggested next step</dt>
+              <dd>Start it after the age answer, or review it with your legal counsel.</dd>
+            </dl>
+          </div>
+          <div className="section-panel">
+            <p className="kicker">Ready to try it?</p>
+            <h2>Run it on your app</h2>
+            <p className="section-copy">
+              Works with Swift, Kotlin, Java, Expo and React Native. Connect Olite once, and your agent gets this check
+              and all the others.
+            </p>
+            <div className="hero-actions compact">
+              <Link className="button" href="/mcp">
+                Connect Olite to your agent
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

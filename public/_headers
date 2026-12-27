@@ -1,0 +1,3 @@
+# The skill sheets are for agents. People find the same rules on the tool pages.
+/skills/*
+  X-Robots-Tag: noindex
