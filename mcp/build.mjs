@@ -14,6 +14,8 @@ await build({
   platform: "node",
   target: "node20",
   format: "cjs",
+  // Lets npm run the file as a command.
+  banner: { js: "#!/usr/bin/env node" },
   loader: { ".md": "text" },
   legalComments: "inline",
   logLevel: "warning"

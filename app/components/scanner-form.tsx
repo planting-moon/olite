@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { getIssueSuggestedFix } from "@/lib/issue-guidance";
-import { toolConfig, type ToolType } from "@/lib/scanner-config";
+import { DAILY_SCAN_LIMIT, toolConfig, type ToolType } from "@/lib/scanner-config";
 
 type Severity = "low" | "medium" | "high";
 type PrivacyRegion = "us" | "eu";
@@ -343,11 +343,11 @@ export function ScannerForm({
           ) : null}
           <p className="form-note">
             {overrides?.formNote ?? (tool === "accessibility"
-              ? "Enter a public page to check for visible accessibility warning signs. You can use a full URL or just a domain. This hosted pass is intentionally lightweight, capped at 2 free scans per day, and does not replace manual WCAG testing."
+              ? `Enter a public page to check for visible accessibility warning signs. You can use a full URL or just a domain. This hosted pass is intentionally lightweight, capped at ${DAILY_SCAN_LIMIT} free scans per day, and does not replace manual WCAG testing.`
               : tool === "cookie"
-                ? "Enter a public page to check for cookie-policy visibility, cookie-banner cues, reject and manage-preferences options, later settings access, and obvious tracking signals. Choose whether to evaluate only US-facing privacy expectations or to include EU-style consent expectations as well. This hosted pass is capped at 2 free scans per day. This is not legal advice."
+                ? `Enter a public page to check for cookie-policy visibility, cookie-banner cues, reject and manage-preferences options, later settings access, and obvious tracking signals. Choose whether to evaluate only US-facing privacy expectations or to include EU-style consent expectations as well. This hosted pass is capped at ${DAILY_SCAN_LIMIT} free scans per day. This is not legal advice.`
                 : tool === "privacy"
-                ? "Enter a public page to check for policy visibility, rights-request paths, tracking signals, and baseline privacy-facing signals. Choose whether to evaluate only US-facing privacy expectations or to include EU-style consent expectations as well. This hosted pass is capped at 2 free scans per day. This is not legal advice."
+                ? `Enter a public page to check for policy visibility, rights-request paths, tracking signals, and baseline privacy-facing signals. Choose whether to evaluate only US-facing privacy expectations or to include EU-style consent expectations as well. This hosted pass is capped at ${DAILY_SCAN_LIMIT} free scans per day. This is not legal advice.`
                 : "Enter a public page to check for visible form and opt-in signals. Deeper flow validation belongs in a broader review.")}
           </p>
           {tool === "cookie" ? (
@@ -361,7 +361,7 @@ export function ScannerForm({
             </div>
           ) : null}
           <div className="inline-row">
-            <span className="limit-badge">2 free scans/day</span>
+            <span className="limit-badge">{DAILY_SCAN_LIMIT} free scans/day</span>
             <button className="button" type="submit" disabled={pending}>
               {pending ? "Scanning..." : ctaLabel}
             </button>

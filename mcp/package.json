@@ -1,12 +1,38 @@
 {
   "name": "olite-mcp",
   "version": "0.1.0",
-  "private": true,
   "license": "MIT",
-  "description": "Olite's compliance checks as a local MCP server",
+  "description": "Compliance checks your coding agent can run: California's app age law, privacy policies, accessibility, and FTC ad disclosures. Local MCP server.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "compliance",
+    "accessibility",
+    "privacy-policy",
+    "age-verification",
+    "ftc",
+    "ai-agent"
+  ],
+  "homepage": "https://olite.dev/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/planting-moon/olite.git",
+    "directory": "mcp"
+  },
+  "bugs": "https://github.com/planting-moon/olite/issues",
+  "bin": {
+    "olite-mcp": "dist/olite-mcp.cjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node build.mjs dist"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

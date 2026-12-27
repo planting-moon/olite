@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { CheckoutButton } from "@/app/components/checkout-button";
 import type { CommerceConfig } from "@/lib/commerce";
+import { DAILY_SCAN_LIMIT } from "@/lib/scanner-config";
 
 type PricingPlan = {
   name: string;
@@ -21,7 +22,7 @@ function getPricingPlans(commerce: CommerceConfig): PricingPlan[] {
       name: "Free",
       label: "Live now",
       price: "$0",
-      note: "2 hosted scans per day across accessibility and privacy",
+      note: `${DAILY_SCAN_LIMIT} hosted scans per day across accessibility and privacy`,
       features: [
         "Fast public-page checks with no setup required",
         "Useful for quick triage before a deeper pass",
@@ -84,7 +85,7 @@ export function PricingSection({ commerce }: { commerce: CommerceConfig }) {
           <h2 className="section-title">Start free. Pay only when the workflow is worth it.</h2>
           <p className="section-copy pricing-section-copy">
             The hosted scanners are the fast way to test fit. The paid path only starts when you need more
-            than 2 free scans per day{commerce.hasCheckout ? "." : ", broader local scans, or repeatable desktop workflows."}
+            than {DAILY_SCAN_LIMIT} free scans per day{commerce.hasCheckout ? "." : ", broader local scans, or repeatable desktop workflows."}
           </p>
         </div>
         <div className="pricing-grid">

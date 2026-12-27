@@ -20,3 +20,4 @@ tmp/
 # Useful to us, not part of the open-source release.
 /docs/
 *.tsbuildinfo
+/mcp/dist/

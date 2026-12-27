@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { getIssueSuggestedFix } from "@/lib/issue-guidance";
-import { toolConfig, toolOrder, type ToolType } from "@/lib/scanner-config";
+import { DAILY_SCAN_LIMIT, toolConfig, toolOrder, type ToolType } from "@/lib/scanner-config";
 
 type Severity = "low" | "medium" | "high";
 type PrivacyRegion = "us" | "eu";
@@ -253,10 +253,10 @@ export function HomeIntegratedScanner() {
                 </details>
               </div>
               <p className="form-note">
-                Enter a public page to run the three hosted categories together. This integrated homepage pass is capped at 2 free scans per day, counts as one scan request, and is meant to show how Olite surfaces accessibility, cookie, and privacy signals side by side.
+                Enter a public page to run the three hosted categories together. This integrated homepage pass is capped at {DAILY_SCAN_LIMIT} free scans per day, counts as one scan request, and is meant to show how Olite surfaces accessibility, cookie, and privacy signals side by side.
               </p>
               <div className="inline-row">
-                <span className="limit-badge">2 free scans/day</span>
+                <span className="limit-badge">{DAILY_SCAN_LIMIT} free scans/day</span>
                 <button className="button" type="submit" disabled={pending}>
                   {pending ? "Scanning..." : "Run full homepage scan"}
                 </button>

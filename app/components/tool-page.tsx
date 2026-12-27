@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { PolicyCheckForm } from "@/components/policy-check-form";
 import { ScannerForm } from "@/components/scanner-form";
-import { toolConfig, toolOrder, type ToolType } from "@/lib/scanner-config";
+import { DAILY_SCAN_LIMIT, toolConfig, toolOrder, type ToolType } from "@/lib/scanner-config";
 
 const toolPageSections: Record<
   ToolType,
@@ -19,7 +19,7 @@ const toolPageSections: Record<
     scopeCopy:
       "This hosted scanner focuses on what can be detected quickly from a single public page: document language, image alt coverage, basic form labeling, accessible names, and similar machine-detectable issues.",
     scopePoints: [
-      "2 free hosted scans per day",
+      `${DAILY_SCAN_LIMIT} free hosted scans per day`,
       "Single public URL scan each time",
       "Useful before launch, proposal reviews, or remediation triage",
       "No keyboard-flow, screen-reader, or contrast auditing in this hosted pass"
@@ -33,7 +33,7 @@ const toolPageSections: Record<
     scopeCopy:
       "This hosted cookie scan checks what a visitor can see from the outside: the cookie policy path, the banner wording, whether reject and settings are easy to spot, and whether known tracker tags are present on the page.",
     scopePoints: [
-      "2 free hosted scans per day",
+      `${DAILY_SCAN_LIMIT} free hosted scans per day`,
       "Focused on visible cookie-policy and banner checks",
       "Useful for quick pre-launch cookie reviews and prospect audits",
       "Does not prove whether the site waits for your choice before tracking"
@@ -47,7 +47,7 @@ const toolPageSections: Record<
     scopeCopy:
       "The policy checker reads your privacy policy and looks for up to 15 topics, like how long data is kept and how to delete it. The page check looks for policy links, cookie controls, tracking tags and email forms.",
     scopePoints: [
-      "2 free hosted scans per day",
+      `${DAILY_SCAN_LIMIT} free hosted scans per day`,
       "Focused on public GDPR-facing website signals",
       "Useful for quick prospect reviews and pre-launch checks",
       "Does not inspect consent platform logic, data storage, or back-office practices"
@@ -133,7 +133,7 @@ export function ToolPage({ tool }: { tool: ToolType }) {
           <p className="section-copy">
             Olite is leading with free public-page checks so the product stays concrete: accessibility,
             cookie, and privacy standards. The website tools are
-            capped at 2 free scans per day. The version for coding agents has no limit.
+            capped at {DAILY_SCAN_LIMIT} free scans per day. The version for coding agents has no limit.
           </p>
           <div className="tool-link-row">
             <ul className="mini-list">

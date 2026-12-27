@@ -1,3 +1,6 @@
+/** Free website checks per visitor per day. Each one reads one page. */
+export const DAILY_SCAN_LIMIT = 10;
+
 export type ToolType = "accessibility" | "cookie" | "privacy";
 
 export const toolConfig: Record<

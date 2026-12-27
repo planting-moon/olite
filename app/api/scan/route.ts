@@ -5,6 +5,7 @@ import { checkPrivacyPolicy } from "@/lib/privacy-policy";
 import { runBasicScan, runHomepageScan } from "@/lib/scanner";
 import type { PrivacyRegion } from "@/lib/scan/types";
 import type { ToolType } from "@/lib/scanner-config";
+import { DAILY_SCAN_LIMIT } from "@/lib/scanner-config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,7 +22,6 @@ type RateLimitEntry = {
   count: number;
 };
 
-const DAILY_SCAN_LIMIT = 2;
 // Far above normal use. Stops one subscription from being used to scan in bulk.
 const PRO_DAILY_SCAN_LIMIT = 500;
 
