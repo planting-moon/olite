@@ -53,6 +53,15 @@ function Inline({ text }: { text: string }) {
   });
 }
 
+/** The same link target for a rule and its line in the table of contents. */
+export function ruleToc(rules: SheetRule[]) {
+  return rules.map((rule) => ({ id: ruleAnchor(rule), label: rule.title }));
+}
+
+function ruleAnchor(rule: SheetRule): string {
+  return rule.id.toLowerCase().replaceAll("_", "-");
+}
+
 export function SheetRules({ rules }: { rules: SheetRule[] }) {
   return rules.map((rule) => {
     const fields = readFields(rule);
@@ -62,7 +71,7 @@ export function SheetRules({ rules }: { rules: SheetRule[] }) {
     const notes = fields.filter((field) => field.label in LABELS);
 
     return (
-      <article className="section-panel source-panel sheet-rule" id={rule.id.toLowerCase().replaceAll("_", "-")} key={rule.id}>
+      <article className="doc-entry sheet-rule" id={ruleAnchor(rule)} key={rule.id}>
         <h3>{rule.title}</h3>
         {summary ? (
           <p>

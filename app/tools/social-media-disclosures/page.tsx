@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AgentPrompt } from "@/app/components/agent-prompt";
-import { SheetRules } from "@/app/components/sheet-rules";
+import { PageToc } from "@/app/components/page-toc";
+import { SheetRules, ruleToc } from "@/app/components/sheet-rules";
 import { sheets } from "@/mcp/src/sheets";
 
 const rules = sheets.find((sheet) => sheet.id === "SOCIAL_NATIVE_V1")!.rules;
@@ -17,6 +18,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://olite.dev/tools/social-media-disclosures" },
   openGraph: { title: `${title} | Olite`, description, url: "https://olite.dev/tools/social-media-disclosures" }
 };
+
+const contents = [
+  { id: "rules", label: "What Olite looks for in a post", children: ruleToc(rules) },
+  { id: "example", label: "What a finding looks like" },
+  { id: "limits", label: "Limits" }
+];
 
 export default function SocialMediaDisclosuresPage() {
   return (
@@ -43,26 +50,24 @@ export default function SocialMediaDisclosuresPage() {
         </div>
       </section>
 
-      <section className="page-section" id="rules">
-        <div className="container">
-          <h2 className="section-title">What Olite looks for in a post</h2>
-          <p className="section-copy">
-            These are the rules your agent gets from Olite. Give it a script, a caption or a folder of posts, and it
-            shows you the line, the reason and the source.
-          </p>
-          <SheetRules rules={rules} />
-          <p className="section-copy">
-            We compared the quotes from federal rules, the Federal Register and New York law with their sources on
-            December 27, 2026. Quotes from the FTC&apos;s own guides were copied by hand, so open the linked page for
-            exact wording.
-          </p>
-        </div>
-      </section>
+      <div className="container doc-layout">
+        <PageToc items={contents} />
+        <div className="doc-content">
+          <section id="rules">
+            <h2>What Olite looks for in a post</h2>
+            <p>
+              These are the rules your agent gets from Olite. Give it a script, a caption or a folder of posts, and it
+              shows you the line, the reason and the source.
+            </p>
+            <SheetRules rules={rules} />
+            <p>
+              We compared the quotes from federal rules, the Federal Register and New York law with their sources on
+              December 27, 2026. Quotes from the FTC&apos;s own guides were copied by hand, so open the linked page for
+              exact wording.
+            </p>
+          </section>
 
-      <section className="page-section">
-        <div className="container split-grid">
-          <div className="section-panel">
-            <p className="kicker">Example</p>
+          <section id="example">
             <h2>What a finding looks like</h2>
             <dl className="finding-example">
               <dt>Pattern detected</dt>
@@ -74,11 +79,7 @@ export default function SocialMediaDisclosuresPage() {
               <dt>Suggested next step</dt>
               <dd>Add a disclosure on screen and in the audio before 0:12, or review it with your legal counsel.</dd>
             </dl>
-          </div>
-          <div className="section-panel">
-            <p className="kicker">Ready to try it?</p>
-            <h2>Check posts before they go out</h2>
-            <p className="section-copy">
+            <p>
               Keep your scripts and captions in a folder or a codebase? Connect Olite once, and your agent can review
               them all, along with your apps and websites.
             </p>
@@ -87,21 +88,18 @@ export default function SocialMediaDisclosuresPage() {
                 Connect Olite to your agent
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section className="page-section">
-        <div className="container section-panel">
-          <p className="kicker">Limits</p>
-          <h2>A first check, not legal advice</h2>
-          <p className="section-copy">
-            Your AI agent does the review, so it can miss things or get them wrong. It works from text, so it only knows
-            what&apos;s on screen if you describe it. The rules cover US federal guidance and one New York law, not other
-            countries. Ask a lawyer about anything important.
-          </p>
+          <section id="limits">
+            <h2>Limits</h2>
+            <p>
+              Your AI agent does the review, so it can miss things or get them wrong. It works from text, so it only knows
+              what&apos;s on screen if you describe it. The rules cover US federal guidance and one New York law, not other
+              countries. Ask a lawyer about anything important.
+            </p>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 }

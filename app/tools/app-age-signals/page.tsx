@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AgentPrompt } from "@/app/components/agent-prompt";
-import { SheetRules } from "@/app/components/sheet-rules";
+import { PageToc } from "@/app/components/page-toc";
+import { SheetRules, ruleToc } from "@/app/components/sheet-rules";
 import { sheets } from "@/mcp/src/sheets";
 
 const title = "Free Age Verification Law Checker for Mobile Apps";
@@ -100,6 +101,14 @@ const questions = [
   }
 ];
 
+const contents = [
+  { id: "how-to-run", label: "How to run it" },
+  { id: "sources", label: "What the law, Apple and Google say" },
+  { id: "rules", label: "What Olite checks in your app", children: ruleToc(rules) },
+  { id: "example", label: "What a finding looks like" },
+  { id: "limits", label: "Your code and our limits" }
+];
+
 export default function AppAgeSignalsPage() {
   return (
     <>
@@ -123,80 +132,59 @@ export default function AppAgeSignalsPage() {
               </a>
             </div>
           </div>
-          <aside className="section-panel">
-            <p className="kicker">What it looks for</p>
-            <h2>Six things to review</h2>
-            <ul className="bullet-list">
-              <li>Whether the app asks for an age range at launch</li>
-              <li>Who gets asked, and who is missed</li>
-              <li>Analytics, ads or crash reports that start before the answer</li>
-              <li>The age answer being sent somewhere it shouldn&apos;t go</li>
-              <li>Screens that push people to change their age</li>
-              <li>Whether your privacy policy matches what the code does</li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="container split-grid">
-          <div className="section-panel">
-          <p className="kicker">How to run it</p>
-          <h2>This check comes with Olite for coding agents</h2>
-          <ol className="bullet-list">
-            <li>
-              <Link href="/mcp">Connect Olite to your agent</Link>. It&apos;s one free download, and it includes all
-              of our other checks too.
-            </li>
-            <li>Open your app&apos;s project and ask: &ldquo;Use Olite to check this app for age signal issues.&rdquo;</li>
-            <li>Your agent lists what it found, with file names, line numbers and sources.</li>
-          </ol>
-          </div>
           <AgentPrompt />
         </div>
       </section>
 
-      <section className="page-section">
-        <div className="container">
-          <h2 className="section-title">What the law, Apple and Google say</h2>
-          {questions.map((item) => (
-            <article className="section-panel source-panel" key={item.question}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-              {item.quotes.map((quote) => (
-                <figure className="source-quote" key={quote.text}>
-                  <blockquote cite={quote.url}>&ldquo;{quote.text}&rdquo;</blockquote>
-                  <figcaption>
-                    <a href={quote.url}>{quote.source}</a>
-                  </figcaption>
-                </figure>
-              ))}
-            </article>
-          ))}
-          <p className="section-copy">
-            Civil Code quotes are the text of AB 1856 (Chapter 184, Statutes of 2026), which amended AB 1043. We last
-            checked every quote on December 27, 2026, reading the law from a{" "}
-            <a href="https://www.govbuddy.com/california/bills/ab-1856/">public copy of the signed bill</a>. Use the
-            official text linked above for exact wording.
-          </p>
-        </div>
-      </section>
+      <div className="container doc-layout">
+        <PageToc items={contents} />
+        <div className="doc-content">
+          <section id="how-to-run">
+            <h2>How to run it</h2>
+            <ol className="bullet-list">
+              <li>
+                <Link href="/mcp">Connect Olite to your agent</Link>. It&apos;s one free download, and it includes all
+                of our other checks too.
+              </li>
+              <li>Open your app&apos;s project and ask: &ldquo;Use Olite to check this app for age signal issues.&rdquo;</li>
+              <li>Your agent lists what it found, with file names, line numbers and sources.</li>
+            </ol>
+          </section>
 
-      <section className="page-section" id="rules">
-        <div className="container">
-          <h2 className="section-title">What Olite checks in your app</h2>
-          <p className="section-copy">
-            These are the rules your agent gets from Olite. It looks for each pattern in your code, then shows you the
-            file, the line and the source.
-          </p>
-          <SheetRules rules={rules} />
-        </div>
-      </section>
+          <section id="sources">
+            <h2>What the law, Apple and Google say</h2>
+            {questions.map((item) => (
+              <article className="doc-entry" key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+                {item.quotes.map((quote) => (
+                  <figure className="source-quote" key={quote.text}>
+                    <blockquote cite={quote.url}>&ldquo;{quote.text}&rdquo;</blockquote>
+                    <figcaption>
+                      <a href={quote.url}>{quote.source}</a>
+                    </figcaption>
+                  </figure>
+                ))}
+              </article>
+            ))}
+            <p>
+              Civil Code quotes are the text of AB 1856 (Chapter 184, Statutes of 2026), which amended AB 1043. We last
+              checked every quote on December 27, 2026, reading the law from a{" "}
+              <a href="https://www.govbuddy.com/california/bills/ab-1856/">public copy of the signed bill</a>. Use the
+              official text linked above for exact wording.
+            </p>
+          </section>
 
-      <section className="page-section">
-        <div className="container split-grid">
-          <div className="section-panel">
-            <p className="kicker">Example</p>
+          <section id="rules">
+            <h2>What Olite checks in your app</h2>
+            <p>
+              These are the rules your agent gets from Olite. It looks for each pattern in your code, then shows you the
+              file, the line and the source.
+            </p>
+            <SheetRules rules={rules} />
+          </section>
+
+          <section id="example">
             <h2>What a finding looks like</h2>
             <dl className="finding-example">
               <dt>Pattern detected</dt>
@@ -209,11 +197,7 @@ export default function AppAgeSignalsPage() {
               <dt>Suggested next step</dt>
               <dd>Start it after the age answer, or review it with your legal counsel.</dd>
             </dl>
-          </div>
-          <div className="section-panel">
-            <p className="kicker">Ready to try it?</p>
-            <h2>Run it on your app</h2>
-            <p className="section-copy">
+            <p>
               Works with Swift, Kotlin, Java, Expo and React Native. Connect Olite once, and your agent gets this check
               and all the others.
             </p>
@@ -222,32 +206,23 @@ export default function AppAgeSignalsPage() {
                 Connect Olite to your agent
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section className="page-section">
-        <div className="container split-grid">
-          <div className="section-panel">
-            <p className="kicker">Your code</p>
-            <h2>Olite never uploads it</h2>
-            <p className="section-copy">
+          <section id="limits">
+            <h2>Your code and our limits</h2>
+            <p>
               The check runs on your computer and only reads files. Your agent sees the results and any files it
               opens, so its own privacy terms apply to those. The code is{" "}
               <Link href="https://github.com/planting-moon/olite/tree/main/mcp">open source</Link>.
             </p>
-          </div>
-          <div className="section-panel">
-            <p className="kicker">Limits</p>
-            <h2>A first check, not legal advice</h2>
-            <p className="section-copy">
+            <p>
               Olite points to patterns and quotes its sources. It can miss things, and a result with no findings
               doesn&apos;t mean your app meets the law. The rules are a draft that a lawyer hasn&apos;t reviewed. It
               doesn&apos;t cover other states&apos; age laws, your store forms, or where your app is sold.
             </p>
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 }
