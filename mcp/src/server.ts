@@ -94,7 +94,7 @@ server.registerTool(
     description: "List the rules Olite knows, optionally only those for one platform or region. California (us-ca) includes US-wide rules.",
     inputSchema: {
       platform: z.enum(["ios", "android", "web", "social"]).optional(),
-      region: z.enum(["us", "us-ca", "us-ny", "eu", "uk"]).optional()
+      region: z.enum(["us", "us-ca", "us-ny", "us-pa", "eu", "uk"]).optional()
     },
     annotations: { ...readOnly, openWorldHint: false }
   },

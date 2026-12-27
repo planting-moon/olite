@@ -2,10 +2,10 @@
 **Skill ID:** `SOCIAL_NATIVE_V1`
 **Status:** Draft. See "Before release" at the bottom.
 **Researched:** 2026-12-27
-**Scope:** Short videos, carousels, captions, influencer and affiliate posts, AI avatars, and pages a brand runs itself. US federal guidance and one New York law.
+**Scope:** Short videos, carousels, captions, influencer and affiliate posts, AI avatars, and pages a brand runs itself. US federal guidance, and AI ad laws in New York, California and Pennsylvania.
 **Agent Philosophy:** Olite is a pre-flight check, not a lawyer. It reports a pattern it saw, passes along what the regulator says in its own words, and suggests who should look. It never says a post "violates" or "complies with" a law, and never estimates anyone's fines.
 
-**Quotes:** quotes from 16 CFR and New York law were compared with those sources on 2026-12-27. Policy Statement quotes were compared with the Federal Register's copy of the same statement. Quotes from the FTC's guides (Native Advertising Guide, Disclosures 101, What People Are Asking, Reviews and Testimonials Q&A) were copied by hand, and the FTC's site blocks automated checking, so open the link before relying on exact wording.
+**Quotes:** quotes from 16 CFR and New York law were compared with those sources on 2026-12-27. California quotes were compared with GovBuddy's copy of the signed bill. Pennsylvania quotes come from a law firm's summary, because the state's site blocks automated reading. Policy Statement quotes were compared with the Federal Register's copy of the same statement. Quotes from the FTC's guides (Native Advertising Guide, Disclosures 101, What People Are Asking, Reviews and Testimonials Q&A) were copied by hand, and the FTC's site blocks automated checking, so open the link before relying on exact wording.
 
 ---
 
@@ -14,7 +14,7 @@
 1. "Does the post promote a product?" -> If there is no mention, hint, link or pitch, see `FTC_NON_PROMOTIONAL_EXEMPTION` and stop.
 2. "Who made it, and were they paid, given something, or connected to the brand?" -> If that isn't clear, ask.
 3. "Can a viewer tell it's an ad before the pitch, from the video itself?" -> If no, look at the timing and placement rules.
-4. "Is there an AI-generated person in it?" -> See `FTC_AI_TESTIMONIAL_TRUTH` and `NY_GBL_396B_SYNTHETIC_PERFORMER`.
+4. "Is there an AI-generated person, voice or product image in it?" -> See `FTC_AI_TESTIMONIAL_TRUTH`, `NY_GBL_396B_SYNTHETIC_PERFORMER`, `CA_SB1050_SYNTHETIC_PERFORMER` and `PA_ACT99_SYNTHETIC_CONTENT`.
 
 You are usually working from a script or caption. Say what you couldn't see, such as text size, how long a label stays up, and what is said out loud.
 
@@ -169,19 +169,28 @@ You are usually working from a script or caption. Say what you couldn't see, suc
 ## AI People and Made-Up Experience
 * **Rule ID:** `FTC_AI_TESTIMONIAL_TRUTH`
 * **Priority:** High
-* **Summary:** AI presenters aren't banned. The trouble starts when one says "I used this for two weeks", because nobody did.
+* **Summary:** The FTC doesn't ban AI presenters, and we found no FTC rule that says every one must be labeled. Its rules look at what the AI person claims and whether viewers would take them for a real customer. Paid partnership rules can apply to AI influencers too.
 * **Verbatim Quotes:**
   * [16 CFR § 465.2(a)](https://www.law.cornell.edu/cfr/text/16/465.2), on testimonials a business creates that misrepresent:
     > "That the reviewer or testimonialist used or otherwise had experience with the product, service, or business that is the subject of the review or testimonial"
   * [16 CFR § 255.1(c)](https://www.law.cornell.edu/cfr/text/16/255.1):
     > "When the advertisement represents that the endorser uses the endorsed product, the endorser must have been a bona fide user of it at the time the endorsement was given."
+  * [16 CFR § 255.2(c)](https://www.law.cornell.edu/cfr/text/16/255.2), on people presented as real customers:
+    > "Advertisements presenting endorsements by what are represented, expressly or by implication, to be “actual consumers” should utilize actual consumers in both the audio and video, or clearly and conspicuously disclose that the persons in such advertisements are not actual consumers of the advertised product."
+  * [16 CFR § 255.0(b)](https://www.law.cornell.edu/cfr/text/16/255.0), on who counts as an endorser:
+    > "The party whose opinions, beliefs, findings, or experience the message appears to reflect will be called the “endorser” and could be or appear to be an individual, group, or institution."
+  * [FTC notice on its 2024 reviews rule](https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials), on why it narrowed an early draft:
+    > "the provision could be interpreted to prohibit other potentially non-deceptive speech, such as the use of virtual influencers."
   * [FTC Disclosures 101](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers):
     > "You can't talk about your experience with a product you haven't tried."
   * [FTC Reviews and Testimonials Q&A](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers):
     > "The rule has no blanket prohibition on the use of AI-generated avatars in marketing. As discussed in our Federal Register notice, Section 465.2 of the rule is drafted specifically so as to not prohibit companies from using virtual influencers... That would be prohibited under the rule only if the underlying testimonials were fake or false. The use of avatars could also be deceptive in violation of the FTC Act. See, e.g., Endorsement Guides 16 C.F.R 255.1(g) and 255.2(c)."
 * **When Olite Surfaces This:**
   * An AI-generated person makes a first-hand claim, like "I saved $400 with this app".
+  * An AI-generated person is presented as a real customer, and nothing says they aren't one.
+  * An AI influencer promotes the brand that runs or pays for it, and the connection isn't disclosed.
   * A script has a creator describe results with a product they haven't used.
+* **Do not surface:** an AI presenter who describes the product without claiming to have used it, under this rule. Check the state rules below as well.
 
 ---
 
@@ -195,6 +204,41 @@ You are usually working from a script or caption. Say what you couldn't see, suc
 * **When Olite Surfaces This:**
   * A video ad that may be shown in New York uses an AI-generated person, with no clear on-screen label such as "AI-generated".
 * **Do not surface:** audio-only ads, AI used only to translate a real person's speech, or promotion for films, shows and games where the AI performer is used the same way in the work itself.
+
+---
+
+## AI Performers in California Ads
+* **Rule ID:** `CA_SB1050_SYNTHETIC_PERFORMER`
+* **Priority:** High
+* **Summary:** California's law (SB 1050) starts on January 1, 2027. It covers realistic AI people and AI voices, including a voiceover, when they play a prominent part in an ad.
+* **Verbatim Quotes:**
+  * [Business and Professions Code § 17610(b)](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050):
+    > "It is unlawful for any person to create and cause to be published in an advertising medium an advertisement that prominently includes a synthetic performer without a clear and conspicuous disclosure that the advertisement includes a synthetic performer."
+  * [Business and Professions Code § 17610(c)](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050), on what to say:
+    > "A disclosure required by this section shall use wording substantially similar to “this performance features a synthetic performer” or “no human performer is depicted.”"
+  * [Business and Professions Code § 17610(a)(5)(B)](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050), one of the things that counts as prominent:
+    > "Providing or voicing the on- or off-camera narration or commercial message."
+* **When Olite Surfaces This:**
+  * An ad that may be shown in California has a realistic AI person demonstrating the product or giving the message, with no disclosure.
+  * An ad uses a realistic AI voice for its narration, even with no AI person on screen, with no disclosure.
+  * The only label is something short like `#AI`, which is far from the wording the law gives.
+* **Do not surface:** AI used only to translate a real person or for accessibility, or ads for films, shows and games where the AI performer is used the same way in the work itself.
+* **Ask, don't surface:** you can't tell whether the voice or person is AI, or whether the post promotes goods or services.
+
+---
+
+## AI Content in Pennsylvania Ads
+* **Rule ID:** `PA_ACT99_SYNTHETIC_CONTENT`
+* **Priority:** Medium-High
+* **Summary:** Pennsylvania's law (Act 99 of 2026) took effect on December 21, 2026. It isn't limited to AI people. It asks whether AI content gives a false impression of the product.
+* **Verbatim Quotes:**
+  * [Pennsylvania Act 99 of 2026](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?ActNum=0099.&SessInd=0&SessYr=2026&txtType=PDF), as quoted by the law firm [Davis+Gilbert](https://www.dglaw.com/pennsylvanias-ai-advertising-disclosure-law-takes-effect-december-21-2026/):
+    > "in a manner that creates a false consumer perception about the nature, origin or authenticity of the goods or services being advertised"
+  * [Pennsylvania Act 99 of 2026](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?ActNum=0099.&SessInd=0&SessYr=2026&txtType=PDF), on what the disclosure says, as quoted by [Davis+Gilbert](https://www.dglaw.com/pennsylvanias-ai-advertising-disclosure-law-takes-effect-december-21-2026/):
+    > "contains content that was modified or generated using artificial intelligence."
+* **When Olite Surfaces This:**
+  * AI images or video show a product doing or looking like something it may not, with no disclosure when that content first appears.
+* **Ask, don't surface:** you can't tell whether the AI content matches the real product. The act doesn't define "false consumer perception".
 
 ---
 
@@ -287,4 +331,6 @@ Words to avoid: violates, illegal, compliant, non-compliant, guaranteed, you mus
 # Before release
 
 - [ ] Compare the FTC guide quotes with the FTC's pages by hand. Done so far: the door opener quote (2026-12-27). Six of them were credited to the Enforcement Policy Statement until 2026-12-27, but they aren't in it. They are now credited to the Native Advertising Guide.
+- [ ] Compare the Pennsylvania and California quotes with the states' own sites by hand.
+- [ ] Check whether Hawaii's HB 2137 was signed, and whether it still covers AI performers in ads.
 - [ ] Have a lawyer read it before it is sold.

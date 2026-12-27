@@ -18,7 +18,7 @@ Ask your user before you download or connect anything.
 
 ## Tools
 
-- `list_checks`: lists the rules. Optional filters: `platform` (ios, android, web, social) and `region` (us, us-ca, us-ny, eu, uk).
+- `list_checks`: lists the rules. Optional filters: `platform` (ios, android, web, social) and `region` (us, us-ca, us-ny, us-pa, eu, uk).
 - `get_check`: returns one rule, or a full skill sheet, by `id`.
 - `check_age_signals`: searches a mobile app's code for age range requests. Needs `path`, the app folder's full path.
 - `check_privacy_policy`: lists the topics a privacy policy covers and which weren't found. Needs `url` (the policy, or a page that links to it) or `file` (a full path). Optional: `region` (us or eu, default eu).

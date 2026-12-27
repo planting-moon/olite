@@ -17,6 +17,8 @@ const REGIONS_BY_LAW: Array<[RegExp, Region]> = [
   [/CCPA|CPRA/, "us-ca"]
 ];
 
+const STATE_PREFIXES: Record<string, Region> = { CA: "us-ca", NY: "us-ny", PA: "us-pa" };
+
 const catalogRules = catalog.domains.flatMap((domain) => domain.rules);
 
 function regionsFor(laws: string[]): Region[] | "any" {
@@ -30,7 +32,7 @@ export const allChecks: CheckSummary[] = [
       id: rule.id,
       title: rule.title,
       platforms: sheet.platforms,
-      regions: [rule.id.startsWith("NY_") ? "us-ny" : sheet.region],
+      regions: [STATE_PREFIXES[rule.id.split("_")[0]] ?? sheet.region],
       priority: rule.priority,
       runBy: sheet.id === "MOBILE_AGE_SIGNALS_V1" ? "check_age_signals + agent" : "agent"
     }))

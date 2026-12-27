@@ -10,7 +10,7 @@ const rules = sheets.find((sheet) => sheet.id === "SOCIAL_NATIVE_V1")!.rules;
 
 const title = "Free Social Media Ad Disclosure Checker";
 const description =
-  "Free tool to review TikTok, Reels and Shorts scripts and captions for missing #ad and AI disclosures, using the FTC's own guidance and New York's AI performer law.";
+  "Free tool to review TikTok, Reels and Shorts scripts and captions for missing #ad and AI disclosures, using FTC guidance and AI ad laws in New York, California and Pennsylvania.";
 
 export const metadata: Metadata = {
   title,
@@ -61,9 +61,9 @@ export default function SocialMediaDisclosuresPage() {
             </p>
             <SheetRules rules={rules} />
             <p>
-              We compared the quotes from federal rules, the FTC Policy Statement and New York law with official text on
-              December 27, 2026. Quotes from the FTC&apos;s own guides were copied by hand, so open the linked page for
-              exact wording.
+              We compared the quotes from federal rules, the FTC Policy Statement, New York law and California law with
+              published copies of their text on December 27, 2026. Quotes from the FTC&apos;s own guides were copied by
+              hand, and Pennsylvania&apos;s come from a law firm&apos;s summary, so open the linked page for exact wording.
             </p>
           </section>
 
@@ -94,8 +94,7 @@ export default function SocialMediaDisclosuresPage() {
             <h2>Limits</h2>
             <p>
               Your AI agent does the review, so it can miss things or get them wrong. It works from text, so it only knows
-              what&apos;s on screen if you describe it. The rules cover US federal guidance and one New York law, not other
-              countries. Ask a lawyer about anything important.
+              what&apos;s on screen if you describe it. The rules cover US federal guidance and AI ad laws in New York, California and Pennsylvania, not other states or countries. Ask a lawyer about anything important.
             </p>
           </section>
         </div>

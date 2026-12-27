@@ -65,6 +65,8 @@ describe("the rules", () => {
     expect(california).not.toContain("privacy.no-cookie-policy-link");
     expect(await ids({ platform: "ios", region: "eu" })).toEqual([]);
     expect(await ids({ platform: "social", region: "us-ny" })).toContain("NY_GBL_396B_SYNTHETIC_PERFORMER");
+    expect(await ids({ platform: "social", region: "us-ca" })).toContain("CA_SB1050_SYNTHETIC_PERFORMER");
+    expect(await ids({ platform: "social", region: "us-pa" })).toContain("PA_ACT99_SYNTHETIC_CONTENT");
     expect(await ids({ platform: "social", region: "us-ca" })).not.toContain("NY_GBL_396B_SYNTHETIC_PERFORMER");
   });
 

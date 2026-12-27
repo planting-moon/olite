@@ -2,7 +2,7 @@ import ageSignals from "../../skills/MOBILE_APP_AGE_SIGNALS.md";
 import socialMedia from "../../skills/SOCIAL_MEDIA_COMPLIANCE.md";
 
 export type Platform = "ios" | "android" | "web" | "social";
-export type Region = "us" | "us-ca" | "us-ny" | "eu" | "uk";
+export type Region = "us" | "us-ca" | "us-ny" | "us-pa" | "eu" | "uk";
 
 export type SheetRule = { id: string; title: string; priority: string; text: string };
 export type Sheet = {

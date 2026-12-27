@@ -66,7 +66,7 @@ const checks = [
   {
     title: "Ad and AI disclosures",
     href: "/tools/social-media-disclosures",
-    copy: "Gives your agent the FTC and New York disclosure rules, with quotes, to review a script or caption.",
+    copy: "Gives your agent FTC and state disclosure rules, with quotes, to review a script or caption.",
     ask: "Use Olite to review this video script for missing disclosures."
   }
 ];

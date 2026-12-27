@@ -97,9 +97,9 @@ export function SheetRules({ rules }: { rules: SheetRule[] }) {
           </div>
         ))}
         {quotes.length > 0 ? (
-          <details>
+          <details open>
             <summary>
-              Read the source quotes ({quotes.length})<span className="sr-only"> for {rule.title}</span>
+              Source quotes ({quotes.length})<span className="sr-only"> for {rule.title}</span>
             </summary>
             {quotes.map((entry) => (
               <figure className="source-quote" key={entry.quote}>
