@@ -9,10 +9,9 @@
     "binding": "ASSETS"
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "olite" }],
-  // olite.dev isn't on Cloudflare yet. Once it is, set workers_dev to false and add:
-  // "routes": [
-  //   { "pattern": "olite.dev", "custom_domain": true },
-  //   { "pattern": "www.olite.dev", "custom_domain": true }
-  // ]
-  "workers_dev": true
+  "routes": [
+    { "pattern": "olite.dev", "custom_domain": true },
+    { "pattern": "www.olite.dev", "custom_domain": true }
+  ],
+  "workers_dev": false
 }
