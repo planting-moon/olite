@@ -265,7 +265,7 @@ export function ScannerForm({
 
       if (!response.ok) {
         if (response.status === 429) {
-          throw new Error("Free checks used for today. Try again tomorrow or download the desktop app.");
+          throw new Error("Free checks used for today. Try again tomorrow.");
         }
 
         throw new Error(payload.error ?? "The scan could not be completed.");
@@ -277,7 +277,7 @@ export function ScannerForm({
       const message =
         scanError instanceof Error
           ? scanError.message === "Failed to fetch" || scanError.message === "fetch failed"
-            ? "The scan could not be completed. If you already used today's free checks, try again tomorrow or download the desktop app."
+            ? "The scan could not be completed. If you already used today's free checks, try again tomorrow."
             : scanError.message
           : "The scan could not be completed.";
 
@@ -356,7 +356,7 @@ export function ScannerForm({
                 This hosted scan is a surface check. It can spot tracker tags and cookie controls that are visible on the page, but it cannot prove from the website alone whether the site truly waits for your choice before tracking.
               </p>
               <p className="form-note">
-                The stronger browser check lives in the desktop app, where Olite can click reject, reload the page, and watch what requests or cookies appear next.
+                This scan can&apos;t click reject, reload the page, and watch what requests or cookies appear next. Test that part by hand in your browser.
               </p>
             </div>
           ) : null}

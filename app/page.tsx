@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { CheckoutButton } from "@/app/components/checkout-button";
 import { HomeScannerSection } from "@/app/components/home-scanner-section";
 import { PricingSection } from "@/app/components/pricing-section";
 import { getCommerceConfig } from "@/lib/commerce";
@@ -23,16 +22,6 @@ export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const commerce = getCommerceConfig();
-  const downloadTitle = commerce.hasDesktopDownload
-    ? "Desktop beta downloads are live."
-    : commerce.hasCheckout
-      ? "Checkout is ready. Desktop delivery can start from the release flow."
-      : "Use the free scans first. The desktop app is not available yet.";
-  const downloadCopy = commerce.hasDesktopDownload
-    ? "The first local desktop build can now be offered as a beta download while the deeper workflow keeps evolving."
-    : commerce.hasCheckout
-      ? "The hosted tools still make the product easy to try first, and the paid desktop path can now be routed through checkout while downloads stay tied to releases."
-      : "The hosted tools are for quick testing and are capped at 2 free scans per day. The desktop app is still in development and there is not a public download available yet.";
 
   return (
     <>
@@ -53,8 +42,8 @@ export default function HomePage() {
               <Link className="button-secondary" href="/tools/cookie-scanner">
                 Open cookie scanner
               </Link>
-              <Link className="button-secondary" href="/#pricing">
-                View pricing
+              <Link className="button-secondary" href="/tools/app-age-signals">
+                Check a mobile app
               </Link>
               <Link className="button-secondary" href="https://github.com/ah8571/olite">
                 View on GitHub
@@ -66,7 +55,7 @@ export default function HomePage() {
             <h2>Open source and inspectable from day one.</h2>
             <ul className="bullet-list">
               <li>Free hosted scans for a quick first pass</li>
-              <li>Local-first desktop workflow for broader crawls and exports</li>
+              <li>A local version that runs inside your coding agent</li>
               <li>Open source codebase so the rule set and roadmap stay inspectable</li>
             </ul>
           </aside>
@@ -83,7 +72,7 @@ export default function HomePage() {
             <p className="section-copy">
               Olite is built to answer a straightforward question: does this site appear to have the basics in
               place, or are there obvious accessibility and privacy gaps that need attention? The hosted tools
-              stay lightweight on purpose, while the desktop path stays local-first and inspectable.
+              stay lightweight on purpose, while the version for coding agents runs on your own computer.
             </p>
             <p className="section-copy">
               The open source direction matters because teams can inspect how checks are written, understand the
@@ -146,38 +135,26 @@ export default function HomePage() {
       <section className="page-section" id="download">
         <div className="container split-grid">
           <div>
-            <p className="kicker">Download</p>
-            <h2 className="section-title">{downloadTitle}</h2>
-            <p className="section-copy">{downloadCopy}</p>
+            <p className="kicker">For developers</p>
+            <h2 className="section-title">Use Olite inside your coding agent.</h2>
+            <p className="section-copy">
+              Download one file and connect it to Claude Code, Codex, Cursor, VS Code or another agent that
+              supports MCP. It runs on your computer, so Olite never uploads your code.
+            </p>
             <div className="hero-actions">
-              <Link className="button" href={commerce.desktopDownloadUrl}>
-                {commerce.hasDesktopDownload ? "Download latest desktop build" : "Open release page"}
+              <Link className="button" href="/tools/app-age-signals">
+                Set up Olite
               </Link>
-              {commerce.hasCheckout ? (
-                <CheckoutButton className="button-secondary" label="Buy Pro" />
-              ) : (
-                <Link className="button-secondary" href={commerce.desktopWaitlistUrl}>
-                  Join desktop beta list
-                </Link>
-              )}
             </div>
           </div>
           <div className="section-panel">
-            <p className="kicker">Current Status</p>
-            <h2>What to expect from the first desktop MVP</h2>
+            <p className="kicker">What it can do</p>
+            <h2>Checks your agent can run</h2>
             <ul className="bullet-list">
-              <li>{commerce.hasDesktopDownload ? "Desktop beta can be shared as a downloadable build" : "Desktop app remains in active MVP development"}</li>
-              <li>Step beyond the 2 free hosted scans per day</li>
-              <li>Local crawl of a simple public website starting from one URL</li>
-              <li>Grouped findings for accessibility, privacy, consent, and basic security signals</li>
-              <li>Website checkout plus app activation is the intended paid path</li>
-              <li>Open source foundation with auditable scanner logic</li>
-              <li>Exportable results for early remediation and client review workflows</li>
+              <li>Review an iOS or Android app for California&apos;s new age signal law</li>
+              <li>Scan several pages of a website, including one running on your computer</li>
+              <li>Look up social media disclosure rules, with quotes and sources</li>
             </ul>
-            <p className="section-copy">
-              Start with the hosted scanners to test the site today. Then move into the local workflow when
-              you need repeatable scans, exportable reports, and a broader crawl.
-            </p>
           </div>
         </div>
       </section>

@@ -113,7 +113,7 @@ async function handleScan(request: NextRequest, pass: ProPass | null): Promise<N
     if (!rateLimit.allowed) {
       return NextResponse.json(
         {
-          error: "Free checks used for today. Try again tomorrow or download the desktop app."
+          error: "Free checks used for today. Try again tomorrow."
         },
         {
           status: 429,

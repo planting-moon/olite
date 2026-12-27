@@ -58,6 +58,22 @@ function getPricingPlans(commerce: CommerceConfig): PricingPlan[] {
 }
 
 export function PricingSection({ commerce }: { commerce: CommerceConfig }) {
+  // Everything is free until checkout is turned on.
+  if (!commerce.hasCheckout) {
+    return (
+      <section className="page-section" id="pricing">
+        <div className="container pricing-section-head">
+          <p className="kicker">Pricing</p>
+          <h2 className="section-title">Olite is free to use.</h2>
+          <p className="section-copy pricing-section-copy">
+            The website checks have a small daily limit to keep them running for everyone. The version for coding
+            agents runs on your own computer and has no limit.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   const plans = getPricingPlans(commerce);
 
   return (

@@ -1091,3 +1091,18 @@ select {
     transform: none;
   }
 }
+
+.code-block {
+  margin: 8px 0 20px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #17211d;
+  color: #f4f7f5;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.section-copy a:not([class]) {
+  text-decoration: underline;
+}

@@ -25,7 +25,7 @@ const toolPageSections: Record<
     ],
     nextStepTitle: "How to use the result",
     nextStepCopy:
-      "If the scanner flags issues, use the output to identify the template, component, or form pattern behind them. Then move into the desktop app when you need broader local scans and more than the hosted daily limit."
+      "If the scanner flags issues, use the output to identify the template, component, or form pattern behind them. To scan more pages, or more often, run Olite inside your coding agent."
   },
   cookie: {
     scopeTitle: "Plain-English cookie checks from the outside",
@@ -39,7 +39,7 @@ const toolPageSections: Record<
     ],
     nextStepTitle: "What this can and cannot confirm",
     nextStepCopy:
-      "Use this page for an honest first pass. If you need proof about whether tracking starts before consent, whether reject sticks after reload, or whether a consent platform behaves properly after clicks, that stronger browser check belongs in the desktop app."
+      "Use this page for an honest first pass. If you need proof about whether tracking starts before consent, whether reject sticks after reload, or whether a consent platform behaves properly after clicks, test that by hand in your browser. This scan does not cover it."
   },
   privacy: {
     scopeTitle: "Public privacy signals, not legal theater",
@@ -53,7 +53,7 @@ const toolPageSections: Record<
     ],
     nextStepTitle: "How to use the result",
     nextStepCopy:
-      "Use the findings to review your cookie messaging, privacy-link visibility, and tracking setup. Then move into the desktop app when you need broader local scans and more than the hosted daily limit."
+      "Use the findings to review your cookie messaging, privacy-link visibility, and tracking setup. To scan more pages, or more often, run Olite inside your coding agent."
   }
 };
 
@@ -120,14 +120,17 @@ export function ToolPage({ tool }: { tool: ToolType }) {
       <section className="page-section">
         <div className="container section-panel">
           <p className="kicker">Other Free Tools</p>
-          <h2>Use the free scans to test the site. Then download the app.</h2>
+          <h2>More free checks</h2>
           <p className="section-copy">
             Olite is leading with free public-page checks so the product stays concrete: accessibility,
-            cookie, and privacy standards. The hosted tools are capped at 2 free scans per day, and the
-            desktop app is the path to broader local-first scanning after that.
+            cookie, and privacy standards. The website tools are
+            capped at 2 free scans per day. The version for coding agents has no limit.
           </p>
           <div className="tool-link-row">
             <ul className="mini-list">
+              <li>
+                <Link href="/tools/app-age-signals">California App Age Signal Checker</Link>
+              </li>
               {toolOrder
                 .filter((value) => value !== tool)
                 .map((value) => (

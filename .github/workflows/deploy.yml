@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - run: npm ci --prefix mcp
       # The tests open pages in a real browser.
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm test

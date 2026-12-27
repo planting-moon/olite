@@ -117,6 +117,25 @@ The intended direction is:
 - codebase engine for local repo and framework-aware analysis
 - browser runtime engine later for hydrated UI states and click-through interaction checks
 
+## Use Olite with a coding agent
+
+[mcp/](mcp/) is a local MCP server, so any agent that supports MCP can run Olite's checks. Setup steps: [olite.dev/tools/app-age-signals](https://olite.dev/tools/app-age-signals).
+
+| Tool | What it does |
+|---|---|
+| `check_age_signals` | Finds where a mobile app asks Apple or Google for an age range, and what to review |
+| `scan_site` | Scans a website, including one on localhost |
+| `list_checks` | Lists the rules, by platform and region |
+| `get_check` | Returns one rule or a full skill sheet |
+
+Optional settings for `check_age_signals` go in `olite.config.json` in the app's folder:
+
+```json
+{ "skipRules": ["CA_AGE_SIGNAL_REQUEST"], "ignorePaths": ["old-app"] }
+```
+
+To build it from source: `npm ci`, `npm ci --prefix mcp`, then `npm run mcp:build`. The file is written to `public/olite-mcp.cjs`.
+
 ## Local Development
 
 - `npm install`

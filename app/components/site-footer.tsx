@@ -21,15 +21,15 @@ export function SiteFooter() {
             <p className="kicker footer-heading-kicker">Disclosure</p>
             <p className="footer-disclosure-title">Automation-oriented verification for public websites.</p>
             <p className="muted footer-disclosure-copy">
-              Starts from one public URL and can discover same-domain pages automatically in the desktop app. Current checks focus on markup, public-page signals, and lightweight crawl evidence. Authenticated flows, richer JavaScript interaction automation, network-level consent verification, and source-aware rules are not fully covered in this first pass.
+              Website scans check one public page. The version for coding agents can follow links to more pages on the same site. Current checks focus on markup, public-page signals, and lightweight crawl evidence. Authenticated flows, richer JavaScript interaction automation, network-level consent verification, and source-aware rules are not fully covered in this first pass.
             </p>
           </div>
         </div>
         <div className="footer-column">
           <h3 className="footer-heading">Product</h3>
           <div className="footer-link-list">
-            <Link className="footer-link" href="/#pricing">
-              Pricing
+            <Link className="footer-link" href="/tools/app-age-signals">
+              Free App Age Signal Check
             </Link>
             <Link className="footer-link" href="/tools/accessibility">
               Free Accessibility Scanner

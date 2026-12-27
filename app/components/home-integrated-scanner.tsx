@@ -152,7 +152,7 @@ export function HomeIntegratedScanner() {
 
       if (!response.ok) {
         if (response.status === 429) {
-          throw new Error("Free checks used for today. Try again tomorrow or download the desktop app.");
+          throw new Error("Free checks used for today. Try again tomorrow.");
         }
 
         throw new Error(payload.error ?? "The scan could not be completed.");
@@ -164,7 +164,7 @@ export function HomeIntegratedScanner() {
       const message =
         scanError instanceof Error
           ? scanError.message === "Failed to fetch" || scanError.message === "fetch failed"
-            ? "The scan could not be completed. If you already used today's free checks, try again tomorrow or download the desktop app."
+            ? "The scan could not be completed. If you already used today's free checks, try again tomorrow."
             : scanError.message
           : "The scan could not be completed.";
 

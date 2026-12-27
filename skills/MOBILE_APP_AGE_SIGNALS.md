@@ -1,8 +1,8 @@
 # Olite Skill Sheet: Mobile App Age Signals (California)
 **Skill ID:** `MOBILE_AGE_SIGNALS_V1`
 **Status:** Draft. See "Before release" at the bottom.
-**Researched:** 2026-12-26
-**Scope:** iOS and Android apps available to people in California. Main source: the Digital Age Assurance Act (AB 1043, Civil Code § 1798.500 and following), operative January 1, 2027. AB 1856 (2026) amends it.
+**Researched:** 2026-12-27
+**Scope:** iOS and Android apps available to people in California. Main source: the Digital Age Assurance Act (AB 1043, Civil Code § 1798.500 and following), operative January 1, 2027. AB 1856 (2026) amends it. Its last Senate amendments removed browser providers and website operators from the Act, so a website on its own is out of scope. They also apply the rules for developers who have received a signal across every platform of the same app, including its website.
 **Agent Philosophy:** Olite is a pre-flight check, not a lawyer. It reports a pattern it saw, passes along what the regulator or platform says in its own words, and suggests who should look. It never says an app "violates" or "complies with" a law, and never estimates someone's fines.
 
 **Quotes:** every quote below is copied from a government or platform source. Lines marked *Summary* are our wording and must never be shown to a customer as a quote. The California quotes come from the Legislature's own committee analysis, which describes the law; they are not the statute text. Always name them as "California Legislature, committee analysis".
@@ -14,7 +14,8 @@
 1. "Can people in California download the app?" -> If no, stop.
 2. "Does the app ask Apple or Google for an age range when it is launched?" -> If no, surface `CA_AGE_SIGNAL_REQUEST`.
 3. "What does the app do differently for each age group?" -> The groups are under 13, 13 to 15, 16 to 17, and 18 and over.
-4. "Where does the age answer go after the app receives it?" -> Anything other than age-appropriate features is worth surfacing.
+4. "Is the app asking people it has no legal reason to ask?" -> See `CA_AGE_SIGNAL_COVERAGE`.
+5. "Where does the age answer go after the app receives it?" -> Anything other than age-appropriate features is worth surfacing.
 
 # What to look for in the code
 
@@ -56,15 +57,18 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 * **Priority:** Medium-High
 * **Summary:** Apps often use the phone's region setting to decide who to ask. That can skip people who are in California with a phone set to another country.
 * **Verbatim Quotes:**
+  * California Legislature, final concurrence analysis of AB 1856 (Senate amendment 3):
+    > "Prohibit a person from requesting an age signal if the person is not required to do so under the Act."
   * Apple:
     > "The API requires iOS, iPadOS, or macOS 27.3 or later."
   * Google, on `VERIFICATION_REQUIRED`:
     > "To obtain an age signal from Google Play in these regions, ask the user to visit the Play Store to resolve their status."
-* **Primary Sources:** [Apple age assurance](https://developer.apple.com/support/age-assurance/), [Google: request age signals](https://developer.android.com/google/play/age-signals/request-age-signals)
+* **Primary Sources:** [Final concurrence analysis of AB 1856](https://billtexts.s3.amazonaws.com/ca/ca-analysishttps-leginfo-legislature-ca-gov-faces-billAnalysisClient-xhtml-bill-id-202520260AB1856-ca-analysis-405548.pdf), [Apple age assurance](https://developer.apple.com/support/age-assurance/), [Google: request age signals](https://developer.android.com/google/play/age-signals/request-age-signals)
 * **When Olite Surfaces This:**
   * The region setting is the only thing deciding who is asked.
   * "No answer" is saved for a long time even though the person was never asked, for example because the phone's software was too old.
   * `VERIFICATION_REQUIRED` is handled the same as "declined".
+* **Ask, don't surface:** the app asks everyone, everywhere. Other states and countries have their own age rules, so ask which one is the reason.
 * **Case study:** FreeSurf Invoices 1.1 had all three patterns before release. Changed in `mobile/lib/age.ts` on 2026-12-26.
 
 ---
@@ -143,7 +147,8 @@ Words to avoid: violates, illegal, compliant, non-compliant, guaranteed, you mus
 # Before release
 
 - [ ] Add the exact statute text beside the committee quotes, copied by hand from [AB 1043](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043) and [AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856). The site blocks automated reading.
-- [ ] Check what the final AB 1856 changed. The analysis we quote is from April 21, 2026, before the bill was finished. That draft also added websites that have to verify age, and barred prompting people to change their age.
+- [x] Check what the final AB 1856 changed. Done 2026-12-27 from the [final concurrence analysis](https://billtexts.s3.amazonaws.com/ca/ca-analysishttps-leginfo-legislature-ca-gov-faces-billAnalysisClient-xhtml-bill-id-202520260AB1856-ca-analysis-405548.pdf) (bill as amended August 21, 2026).
+- [ ] Confirm on leginfo that AB 1856 was chaptered on September 10, 2026 (ch. 184). Only a third-party tracker says so. Also re-check the older quotes here, which come from the April 21 analysis, against the final text.
 - [ ] Compare the two COPPA quotes with the current rule. The FTC amended it in 2025, and Cornell's copy shows no date.
 - [ ] Test this sheet on FreeSurf Invoices and on an app with no age request.
 - [ ] Have a lawyer read it before it is sold.
