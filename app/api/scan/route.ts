@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { openPass, PRO_COOKIE, proCookieOptions, refreshPass, sealPass, type ProPass } from "@/lib/pro-access";
+import { checkPrivacyPolicy } from "@/lib/privacy-policy";
 import { runBasicScan, runHomepageScan } from "@/lib/scanner";
 import type { PrivacyRegion } from "@/lib/scan/types";
 import type { ToolType } from "@/lib/scanner-config";
@@ -9,7 +10,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type RequestBody = {
-  mode?: "integrated";
+  mode?: "integrated" | "policy";
   tool?: ToolType;
   url?: string;
   privacyRegion?: PrivacyRegion;
@@ -132,6 +133,11 @@ async function handleScan(request: NextRequest, pass: ProPass | null): Promise<N
     }
 
     const privacyRegion = isPrivacyRegion(body.privacyRegion ?? "") ? body.privacyRegion : undefined;
+
+    if (body.mode === "policy") {
+      const result = await checkPrivacyPolicy(body.url, privacyRegion);
+      return NextResponse.json(result, { headers: buildRateLimitHeaders(rateLimit) });
+    }
 
     if (body.mode === "integrated") {
       const result = await runHomepageScan(body.url, privacyRegion);

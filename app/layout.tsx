@@ -12,15 +12,15 @@ export const metadata: Metadata = {
     apple: "/icon.svg"
   },
   title: {
-    default: "Accessibility and Privacy Website Scanner | Olite",
+    default: "Compliance Scanner AI Agent for Apps and Websites | Olite",
     template: "%s | Olite"
   },
   description:
-    "Accessibility and privacy standards scanning for public websites, with free tools for quick verification and a local-first roadmap for deeper checks.",
+    "Olite turns your AI coding agent into a compliance scanner. Free checks for privacy policies, cookies, accessibility, app age verification laws and social media ad disclosures.",
   openGraph: {
     title: "Olite",
     description:
-      "Free accessibility and privacy standards checks for public websites, with deeper local-first workflows planned later.",
+      "Olite turns your AI coding agent into a compliance scanner. Free checks for privacy policies, cookies, accessibility, app age verification laws and social media ad disclosures.",
     url: "https://olite.dev",
     siteName: "Olite",
     type: "website"

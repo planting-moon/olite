@@ -2,10 +2,10 @@
 **Skill ID:** `MOBILE_AGE_SIGNALS_V1`
 **Status:** Draft. See "Before release" at the bottom.
 **Researched:** 2026-12-27
-**Scope:** iOS and Android apps available to people in California. Main source: the Digital Age Assurance Act (AB 1043, Civil Code § 1798.500 and following), operative January 1, 2027. AB 1856 (2026) amends it. Its last Senate amendments removed browser providers and website operators from the Act, so a website on its own is out of scope. They also apply the rules for developers who have received a signal across every platform of the same app, including its website.
+**Scope:** iOS and Android apps available to people in California. Main source: the Digital Age Assurance Act, Civil Code §§ 1798.500 to 1798.504, created by AB 1043 (2025) and amended by AB 1856 (Chapter 184, Statutes of 2026, approved September 10, 2026). Operative January 1, 2027. A website on its own is out of scope, but a website that shares accounts with the app is not: see `CA_AGE_ACTUAL_KNOWLEDGE`.
 **Agent Philosophy:** Olite is a pre-flight check, not a lawyer. It reports a pattern it saw, passes along what the regulator or platform says in its own words, and suggests who should look. It never says an app "violates" or "complies with" a law, and never estimates someone's fines.
 
-**Quotes:** every quote below is copied from a government or platform source. Lines marked *Summary* are our wording and must never be shown to a customer as a quote. The California quotes come from the Legislature's own committee analysis, which describes the law; they are not the statute text. Always name them as "California Legislature, committee analysis".
+**Quotes:** every quote below is copied from the source named beside it, and was last compared with that source on 2026-12-27. Lines marked *Summary* are our wording and must never be shown to a customer as a quote. Quotes from the Civil Code are the text of AB 1856 as chaptered, read from [GovBuddy's copy](https://www.govbuddy.com/california/bills/ab-1856/). The [official text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856) is on the Legislature's site, which blocks automated reading, so check there before relying on exact wording.
 
 ---
 
@@ -35,35 +35,41 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 * **Rule ID:** `CA_AGE_SIGNAL_REQUEST`
 * **Priority:** High
 * **Verbatim Quotes:**
-  * California Legislature, committee analysis (item 4, citing § 1798.501(b)):
-    > "Requires developers to request a signal with respect to a particular user from an operating system provider or a covered application store when the application is downloaded and launched."
-  * California Legislature, committee analysis (item 6, citing § 1798.502(b)), on existing apps:
-    > "Requires a developer, if the application is updated on or after January 1, 2026, or downloaded before January 1, 2027, to request a signal from a covered application store with respect to a user of the device before July 1, 2027."
+  * Civil Code § 1798.501(d)(1)(A):
+    > "A developer shall request a signal with respect to a particular user from an operating system provider or a covered application store when the application is downloaded onto, and launched from, a particular device."
+  * Civil Code § 1798.502(b), on apps people already have:
+    > "If an application last updated with updates on or after January 1, 2026, was downloaded to a device before January 1, 2027, and a developer has not requested a signal with respect to the user of the device on which the application was downloaded, the developer shall request a signal from a covered application store or an operating system provider with respect to that user before July 1, 2027."
+  * Civil Code § 1798.504(h), on asking again:
+    > "This title does not require a developer that is in compliance with this title to request an age signal at every account log in after the initial creation of an account."
   * Apple:
     > "Developers who distribute apps in California can use the Declared Age Range API to obtain a user's age category."
+  * Apple, on which accounts share automatically:
+    > "As of January 1, 2027, developers receive age categories automatically when requested for all Apple Accounts created on or after that date."
   * Google, for California:
     > "[Starting January 2027] The Play Age Signals API returns age range information for users on a mandatory basis."
-* **Primary Sources:** [Assembly Privacy Committee analysis of AB 1856](https://apcp.assembly.ca.gov/system/files/2026-04/ab-1856-wicks-apcp-analysis.pdf), [Apple age assurance](https://developer.apple.com/support/age-assurance/), [Google regional protections](https://developer.android.com/distribute/age-appropriate-experiences/regional-protections)
+* **Primary Sources:** [Civil Code § 1798.501 as amended by AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856), [Apple age assurance](https://developer.apple.com/support/age-assurance/), [Google regional protections](https://developer.android.com/distribute/age-appropriate-experiences/regional-protections)
 * **When Olite Surfaces This:**
   * No age range call was found in the app.
   * The call only runs on a settings page, after sign-up, or on one platform.
   * The iOS call was found but the entitlement was not.
-* **Do not surface:** an app that asks and gets no answer. Older phones, older accounts and people who decline can all return nothing.
+* **Do not surface:** an app that asks and gets no answer. Older phones, older accounts and people who decline can all return nothing. Also don't surface an app for not asking again at every sign-in.
 
 ---
 
 ## Who Gets Asked
 * **Rule ID:** `CA_AGE_SIGNAL_COVERAGE`
 * **Priority:** Medium-High
-* **Summary:** Apps often use the phone's region setting to decide who to ask. That can skip people who are in California with a phone set to another country.
+* **Summary:** Apps often use the phone's region setting to decide who to ask. That can skip people who are in California with a phone set to another country. Asking people with no legal reason is a problem too.
 * **Verbatim Quotes:**
-  * California Legislature, final concurrence analysis of AB 1856 (Senate amendment 3):
-    > "Prohibit a person from requesting an age signal if the person is not required to do so under the Act."
-  * Apple:
+  * Civil Code § 1798.501(e):
+    > "A person shall not request a signal with respect to a particular user from an operating system provider or a covered application store if not required to do so by this title or any other applicable law."
+  * Apple, on letting the phone decide who is covered (`requiredRegulatoryFeatures`, iOS 26.4 and later):
+    > "These values are based on the person's location and account settings, so your app doesn't need to maintain its own list of regions."
+  * Apple, for California:
     > "The API requires iOS, iPadOS, or macOS 27.3 or later."
   * Google, on `VERIFICATION_REQUIRED`:
     > "To obtain an age signal from Google Play in these regions, ask the user to visit the Play Store to resolve their status."
-* **Primary Sources:** [Final concurrence analysis of AB 1856](https://billtexts.s3.amazonaws.com/ca/ca-analysishttps-leginfo-legislature-ca-gov-faces-billAnalysisClient-xhtml-bill-id-202520260AB1856-ca-analysis-405548.pdf), [Apple age assurance](https://developer.apple.com/support/age-assurance/), [Google: request age signals](https://developer.android.com/google/play/age-signals/request-age-signals)
+* **Primary Sources:** [Civil Code § 1798.501 as amended by AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856), [Apple age assurance](https://developer.apple.com/support/age-assurance/), [Google: request age signals](https://developer.android.com/google/play/age-signals/request-age-signals)
 * **When Olite Surfaces This:**
   * The region setting is the only thing deciding who is asked.
   * "No answer" is saved for a long time even though the person was never asked, for example because the phone's software was too old.
@@ -76,22 +82,41 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 ## What the App Does Once It Knows
 * **Rule ID:** `CA_AGE_ACTUAL_KNOWLEDGE`
 * **Priority:** High
-* **Summary:** Receiving the age range can bring other children's privacy rules into play, even for an app that isn't aimed at children.
+* **Summary:** Receiving the age range can bring other children's privacy rules into play, even for an app that isn't aimed at children, and ignoring the answer doesn't avoid that. The app's own website counts when people use the same account there.
 * **Verbatim Quotes:**
-  * California Legislature, committee analysis (comment 2):
-    > "Developers who receive signals are deemed to have actual knowledge of the user's age range and must treat the signal as the primary indicator of age, unless they have clear and convincing internal information showing the signal is inaccurate."
+  * Civil Code § 1798.501(d)(2)(A):
+    > "a developer that receives a signal pursuant to this title shall be deemed to have actual knowledge of the age range of the user to whom that signal pertains across both of the following even if the developer willfully disregards the signal"
+  * The first of those two, § 1798.501(d)(2)(A)(i):
+    > "Any platform of an application, including an internet website owned, maintained, or controlled by a developer, through which the user may create an account for the platform accessed by that same application."
+  * Civil Code § 1798.501(d)(3)(B)(i), when the app knows better:
+    > "If a developer has internal clear and convincing information that a user's age is different than the age indicated by a signal received pursuant to this title, the developer shall use that information as the primary indicator of the user's age"
   * Federal COPPA Rule, 16 CFR § 312.5(a)(1):
     > "An operator is required to obtain verifiable parental consent before any collection, use, or disclosure of personal information"
   * Federal COPPA Rule, 16 CFR § 312.2, one of the things that counts as personal information:
     > "A persistent identifier that can be used to recognize a user over time and across different websites or online services."
   * California Attorney General, on selling data:
     > "For children under the age of 13, that opt-in must come from the child's parent or guardian."
-* **Primary Sources:** [Assembly Privacy Committee analysis of AB 1856](https://apcp.assembly.ca.gov/system/files/2026-04/ab-1856-wicks-apcp-analysis.pdf), [16 CFR § 312.5](https://www.law.cornell.edu/cfr/text/16/312.5), [16 CFR § 312.2](https://www.law.cornell.edu/cfr/text/16/312.2), [California Attorney General, CCPA](https://oag.ca.gov/privacy/ccpa)
+* **Primary Sources:** [Civil Code § 1798.501 as amended by AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856), [16 CFR § 312.5](https://www.law.cornell.edu/cfr/text/16/312.5), [16 CFR § 312.2](https://www.law.cornell.edu/cfr/text/16/312.2), [California Attorney General, CCPA](https://oag.ca.gov/privacy/ccpa)
 * **When Olite Surfaces This:**
   * The app asks for the age range, does nothing with it, and collects accounts, analytics, ad identifiers or location.
   * An "under 13" answer still leads to account creation or a newsletter, with no parental consent step found.
   * Analytics, ads or crash reporting start before the age answer arrives.
+  * The app already stores a birthday or a child profile that disagrees with the signal, and only the signal is used.
 * **Case study:** FreeSurf Invoices 1.1 started crash reporting (Sentry) at launch, before the answer. Changed in `mobile/App.tsx` on 2026-12-26 to start only after it.
+
+---
+
+## Asking People to Change Their Age
+* **Rule ID:** `CA_AGE_NO_CHANGE_PROMPT`
+* **Priority:** Medium-High
+* **Verbatim Quotes:**
+  * Civil Code § 1798.501(d)(1)(B):
+    > "An entity subject to this title shall not prompt the user to change the user's age information."
+* **Primary Sources:** [Civil Code § 1798.501 as amended by AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)
+* **When Olite Surfaces This:**
+  * A blocked screen tells the person to update their age, or links to the phone's age settings.
+  * The app offers a "that's not my age" button after a younger answer.
+* **Ask, don't surface:** a help page that explains where the answer comes from without suggesting a change.
 
 ---
 
@@ -103,9 +128,11 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
     > "You may only use information from the Play Age Signals API to provide age-appropriate content and experiences in compliance with laws. You may not use the Play Age Signals API for any other purpose including, but not limited to, advertising, marketing, user profiling, or analytics."
   * Google, same terms, on what can happen:
     > "Use of the Play Age Signals API for a prohibited purpose may result in termination of your API access and suspension or takedown of your apps from Google Play."
-  * California Legislature, committee analysis (item 4d, citing § 1798.501(b)):
-    > "Prohibits a developer that receives an age signal from requesting more information from an operating system provider or a covered application store than the minimum amount of information necessary to comply with the Act, and from sharing the signal with a third party not required by the Act."
-* **Primary Sources:** [Google Play Age Signals terms](https://developer.android.com/google/play/age-signals/overview#terms-service), [Assembly Privacy Committee analysis of AB 1856](https://apcp.assembly.ca.gov/system/files/2026-04/ab-1856-wicks-apcp-analysis.pdf)
+  * Civil Code § 1798.501(d)(4), on what a developer that receives a signal may not do:
+    > "Request more information from an operating system provider or covered application store than the minimum amount of information necessary to comply with this title."
+  * The same list, second item:
+    > "Share the signal with a third party for a purpose not required by this title."
+* **Primary Sources:** [Google Play Age Signals terms](https://developer.android.com/google/play/age-signals/overview#terms-service), [Civil Code § 1798.501 as amended by AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)
 * **How we read Google's terms (Summary, not Google's words):** The line is about where the answer goes. Turning ads, tracking or a newsletter **off** for a minor looks like an age-appropriate experience. Passing the age **to** an ad network, analytics tool or marketing list looks like the prohibited use, even if the goal is to protect minors. Google's terms don't spell out the first case, so suggest a human check it.
 * **When Olite Surfaces This:**
   * The age range is added to an ad request, analytics event, crash report tag or marketing profile.
@@ -130,6 +157,19 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
 
 ---
 
+## Testing and Good Faith
+* **Rule ID:** `CA_AGE_GOOD_FAITH`
+* **Priority:** Info
+* **Verbatim Quotes:**
+  * Civil Code § 1798.503(c):
+    > "A developer that makes a good faith effort to comply with this title, taking into consideration available technology and any reasonable technical limitations or outages, shall not be liable for an erroneous signal indicating a user's age range or any conduct by an operating system that sent a signal indicating a user's age range."
+  * Apple, on testing:
+    > "Starting in iOS 26.2 and iPadOS 26.2, you can use the Sandbox environment to test how your app responds to various age range scenarios, location-based restrictions, approval state changes, and consent revocation."
+* **Primary Sources:** [Civil Code § 1798.503 as amended by AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856), [Apple age assurance](https://developer.apple.com/support/age-assurance/)
+* **Use this to:** suggest keeping a short record of what was tested, on which system versions, and what the app does when no answer comes back. Don't tell anyone that they are protected.
+
+---
+
 # How to word a finding
 
 > **Pattern detected:** `Sentry.init` runs at app start (`App.tsx:8`). The age range is requested later (`App.tsx:93`).
@@ -146,9 +186,8 @@ Words to avoid: violates, illegal, compliant, non-compliant, guaranteed, you mus
 
 # Before release
 
-- [ ] Add the exact statute text beside the committee quotes, copied by hand from [AB 1043](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043) and [AB 1856](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856). The site blocks automated reading.
-- [x] Check what the final AB 1856 changed. Done 2026-12-27 from the [final concurrence analysis](https://billtexts.s3.amazonaws.com/ca/ca-analysishttps-leginfo-legislature-ca-gov-faces-billAnalysisClient-xhtml-bill-id-202520260AB1856-ca-analysis-405548.pdf) (bill as amended August 21, 2026).
-- [ ] Confirm on leginfo that AB 1856 was chaptered on September 10, 2026 (ch. 184). Only a third-party tracker says so. Also re-check the older quotes here, which come from the April 21 analysis, against the final text.
+- [x] Use the statute text. Done 2026-12-27 from GovBuddy's copy of the chaptered bill.
+- [ ] Compare the Civil Code quotes by hand with [the official text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856). The site blocks automated reading.
 - [ ] Compare the two COPPA quotes with the current rule. The FTC amended it in 2025, and Cornell's copy shows no date.
 - [ ] Test this sheet on FreeSurf Invoices and on an app with no age request.
 - [ ] Have a lawyer read it before it is sold.

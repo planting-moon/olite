@@ -65,15 +65,15 @@ export const toolConfig: Record<
     ]
   },
   privacy: {
-    title: "Free Privacy Checker",
+    title: "Free Privacy Policy Checker",
     description:
-      "Check a public page for GDPR and privacy-facing signals like policy links, cookie controls, tracking scripts, email capture transparency, and basic security headers.",
+      "Enter a website and see what its privacy policy covers and what it may be missing, with links to the GDPR and California sources. Then check the page for cookie controls and tracking tags.",
     slug: "privacy",
     eyebrow: "Free Privacy Checker",
     ctaLabel: "Run privacy check",
     scoreLabel: "Privacy standards score",
     sampleChecks: [
-      "Privacy policy link detection",
+      "Privacy policy topics",
       "Cookie banner control detection",
       "Modern tracking script detection",
       "Email capture without privacy cues"

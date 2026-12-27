@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PolicyCheckForm } from "@/components/policy-check-form";
 import { ScannerForm } from "@/components/scanner-form";
 import { toolConfig, toolOrder, type ToolType } from "@/lib/scanner-config";
 
@@ -42,9 +43,9 @@ const toolPageSections: Record<
       "Use this page for an honest first pass. If you need proof about whether tracking starts before consent, whether reject sticks after reload, or whether a consent platform behaves properly after clicks, test that by hand in your browser. This scan does not cover it."
   },
   privacy: {
-    scopeTitle: "Public privacy signals, not legal theater",
+    scopeTitle: "What the policy says, and what visitors can see",
     scopeCopy:
-      "The privacy checker is designed to catch obvious public-page gaps around policy visibility, cookie controls, tracking signals, email capture transparency, and baseline security-header presence.",
+      "The policy checker reads your privacy policy and looks for up to 15 topics, like how long data is kept and how to delete it. The page check looks for policy links, cookie controls, tracking tags and email forms.",
     scopePoints: [
       "2 free hosted scans per day",
       "Focused on public GDPR-facing website signals",
@@ -88,8 +89,16 @@ export function ToolPage({ tool }: { tool: ToolType }) {
           </aside>
         </div>
       </section>
+      {tool === "privacy" ? (
+        <section className="page-section">
+          <div className="container">
+            <PolicyCheckForm />
+          </div>
+        </section>
+      ) : null}
       <section className="page-section">
         <div className="container">
+          {tool === "privacy" ? <h2 className="section-title">Check the rest of the page</h2> : null}
           <ScannerForm tool={tool} />
         </div>
       </section>

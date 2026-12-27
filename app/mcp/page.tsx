@@ -50,6 +50,13 @@ const checks = [
     ask: "Use Olite to check this app for age signal issues."
   },
   {
+    kicker: "Privacy policies",
+    title: "Privacy policy review",
+    href: "/tools/privacy",
+    copy: "Lists what a policy covers and what may be missing. Your agent can then compare it with what your code collects.",
+    ask: "Use Olite to check our privacy policy against this code."
+  },
+  {
     kicker: "Websites",
     title: "Accessibility, privacy and security",
     href: "/what-olite-checks",

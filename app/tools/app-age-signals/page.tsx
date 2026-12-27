@@ -12,6 +12,88 @@ export const metadata: Metadata = {
   openGraph: { title: `${title} | Olite`, description, url: "https://olite.dev/tools/app-age-signals" }
 };
 
+const LAW = "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856";
+const APPLE = "https://developer.apple.com/support/age-assurance/";
+
+const questions = [
+  {
+    question: "What does the law ask app developers to do?",
+    answer: "Ask Apple or Google for a person's age range when they download and open the app.",
+    quotes: [
+      {
+        text: "A developer shall request a signal with respect to a particular user from an operating system provider or a covered application store when the application is downloaded onto, and launched from, a particular device.",
+        source: "California Civil Code § 1798.501(d)(1)(A)",
+        url: LAW
+      }
+    ]
+  },
+  {
+    question: "What about apps people already have?",
+    answer: "Apps updated since January 1, 2026 and downloaded before 2027 have until July 1, 2027.",
+    quotes: [
+      {
+        text: "the developer shall request a signal from a covered application store or an operating system provider with respect to that user before July 1, 2027.",
+        source: "California Civil Code § 1798.502(b)",
+        url: LAW
+      }
+    ]
+  },
+  {
+    question: "How does it work on iPhone?",
+    answer: "Through Apple's Declared Age Range API. You get an age range, never a birthday.",
+    quotes: [
+      {
+        text: "As of January 1, 2027, developers receive age categories automatically when requested for all Apple Accounts created on or after that date.",
+        source: "Apple, age assurance",
+        url: APPLE
+      }
+    ]
+  },
+  {
+    question: "How does it work on Android?",
+    answer: "Through Google's Play Age Signals API.",
+    quotes: [
+      {
+        text: "[Starting January 2027] The Play Age Signals API returns age range information for users on a mandatory basis.",
+        source: "Google Play, regional protections (California)",
+        url: "https://developer.android.com/distribute/age-appropriate-experiences/regional-protections"
+      }
+    ]
+  },
+  {
+    question: "Can I ignore the answer, or use it for ads?",
+    answer: "Ignoring it doesn't help, because the law treats you as knowing the age range. Google's terms rule out advertising, marketing, profiling and analytics.",
+    quotes: [
+      {
+        text: "a developer that receives a signal pursuant to this title shall be deemed to have actual knowledge of the age range of the user to whom that signal pertains across both of the following even if the developer willfully disregards the signal",
+        source: "California Civil Code § 1798.501(d)(2)(A)",
+        url: LAW
+      },
+      {
+        text: "You may only use information from the Play Age Signals API to provide age-appropriate content and experiences in compliance with laws.",
+        source: "Google Play Age Signals terms",
+        url: "https://developer.android.com/google/play/age-signals/overview#terms-service"
+      }
+    ]
+  },
+  {
+    question: "Should I just ask everyone?",
+    answer: "Be careful. The law also limits asking when you don't have to. On iOS 26.4 and later, Apple can tell your app which rules apply to a person.",
+    quotes: [
+      {
+        text: "A person shall not request a signal with respect to a particular user from an operating system provider or a covered application store if not required to do so by this title or any other applicable law.",
+        source: "California Civil Code § 1798.501(e)",
+        url: LAW
+      },
+      {
+        text: "These values are based on the person’s location and account settings, so your app doesn’t need to maintain its own list of regions.",
+        source: "Apple, age assurance",
+        url: APPLE
+      }
+    ]
+  }
+];
+
 export default function AppAgeSignalsPage() {
   return (
     <>
@@ -37,12 +119,13 @@ export default function AppAgeSignalsPage() {
           </div>
           <aside className="section-panel">
             <p className="kicker">What it looks for</p>
-            <h2>Five things to review</h2>
+            <h2>Six things to review</h2>
             <ul className="bullet-list">
               <li>Whether the app asks for an age range at launch</li>
               <li>Who gets asked, and who is missed</li>
               <li>Analytics, ads or crash reports that start before the answer</li>
               <li>The age answer being sent somewhere it shouldn&apos;t go</li>
+              <li>Screens that push people to change their age</li>
               <li>Whether your privacy policy matches what the code does</li>
             </ul>
           </aside>
@@ -61,6 +144,33 @@ export default function AppAgeSignalsPage() {
             <li>Open your app&apos;s project and ask: &ldquo;Use Olite to check this app for age signal issues.&rdquo;</li>
             <li>Your agent lists what it found, with file names, line numbers and sources.</li>
           </ol>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="container">
+          <h2 className="section-title">What the law, Apple and Google say</h2>
+          {questions.map((item) => (
+            <article className="section-panel source-panel" key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+              {item.quotes.map((quote) => (
+                <figure className="source-quote" key={quote.text}>
+                  <blockquote cite={quote.url}>&ldquo;{quote.text}&rdquo;</blockquote>
+                  <figcaption>
+                    <a href={quote.url}>{quote.source}</a>
+                  </figcaption>
+                </figure>
+              ))}
+            </article>
+          ))}
+          <p className="section-copy">
+            Civil Code quotes are the text of AB 1856 (Chapter 184, Statutes of 2026), which amended AB 1043. We last
+            checked every quote on December 27, 2026, reading the law from a{" "}
+            <a href="https://www.govbuddy.com/california/bills/ab-1856/">public copy of the signed bill</a>. Use the
+            official text linked above for exact wording. The{" "}
+            <a href="/skills/mobile-app-age-signals.md">full rules</a> have more quotes and what to look for in code.
+          </p>
         </div>
       </section>
 

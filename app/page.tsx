@@ -6,13 +6,13 @@ import { PricingSection } from "@/app/components/pricing-section";
 import { getCommerceConfig } from "@/lib/commerce";
 
 export const metadata: Metadata = {
-  title: "Free Compliance Checker for Apps and Websites",
+  title: { absolute: "Compliance Scanner AI Agent for Apps and Websites | Olite" },
   description:
-    "Free, open source checks for accessibility, privacy, app age laws and ad disclosures. Scan a website here, or connect Olite to your coding agent.",
+    "Olite turns your AI coding agent into a compliance scanner. Free checks for privacy policies, cookies, accessibility, app age verification laws and social media ad disclosures.",
   openGraph: {
-    title: "Free Compliance Checker for Apps and Websites | Olite",
+    title: "Compliance Scanner AI Agent for Apps and Websites | Olite",
     description:
-      "Free, open source checks for accessibility, privacy, app age laws and ad disclosures. Scan a website here, or connect Olite to your coding agent.",
+      "Olite turns your AI coding agent into a compliance scanner. Free checks for privacy policies, cookies, accessibility, app age verification laws and social media ad disclosures.",
     url: "https://olite.dev"
   }
 };

@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { ToolPage } from "@/components/tool-page";
 
 export const metadata: Metadata = {
-  title: "Free Website Privacy Checker",
+  title: "Free Privacy Policy Checker for Websites",
   description:
-    "Run a free GDPR-facing privacy standards check for policy links, cookie controls, tracking signals, email capture transparency, and baseline security headers.",
+    "Free privacy policy checker. Enter a website to see which GDPR and CCPA topics its policy covers and what may be missing. No sign-up.",
   alternates: { canonical: "https://olite.dev/tools/privacy" },
   openGraph: {
-    title: "Free Website Privacy Checker | Olite",
+    title: "Free Privacy Policy Checker for Websites | Olite",
     description:
-      "Check a public page for privacy-facing signals like policy visibility, cookie controls, tracking scripts, email capture cues, and basic headers.",
+      "Enter a website to see which GDPR and CCPA topics its privacy policy covers and what may be missing.",
     url: "https://olite.dev/tools/privacy"
   }
 };

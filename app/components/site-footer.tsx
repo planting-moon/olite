@@ -44,7 +44,7 @@ export function SiteFooter() {
               Free Cookie Scanner
             </Link>
             <Link className="footer-link" href="/tools/privacy">
-              Free Privacy Checker
+              Free Privacy Policy Checker
             </Link>
             <Link className="footer-link" href="https://github.com/ah8571/olite">
               Open source on GitHub

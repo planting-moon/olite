@@ -3,6 +3,9 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 import { version } from "../package.json";
+import { readFile } from "node:fs/promises";
+
+import { checkPolicyText, checkPrivacyPolicy } from "../../lib/privacy-policy";
 import { checkAgeSignals } from "./age-signals";
 import { getCheck, listChecks } from "./checks";
 import { scanSite } from "./site";
@@ -15,6 +18,7 @@ const server = new McpServer(
     instructions: [
       "Olite is a pre-flight check for compliance issues. It runs on this computer and only reads files.",
       "For a mobile app and California's age signal law: run check_age_signals, read MOBILE_AGE_SIGNALS_V1 with get_check, then follow the code yourself.",
+      "For a privacy policy: run check_privacy_policy, then compare the policy with what the code really does.",
       "For a website: run scan_site. To see everything available: list_checks.",
       "Report the pattern you saw, where it is, and the source's own words with a link. Never say a project violates or complies with a law, and never estimate fines.",
       "End every report with what was not checked and that it is not legal advice."
@@ -54,6 +58,33 @@ server.registerTool(
     annotations: { ...readOnly, openWorldHint: true }
   },
   async ({ url, maxPages, region }) => reply(await scanSite(url, maxPages, region))
+);
+
+server.registerTool(
+  "check_privacy_policy",
+  {
+    title: "Check a privacy policy",
+    description:
+      "Read a privacy policy and list which topics it covers and which weren't found, with GDPR, CCPA and COPPA sources. Give a website or policy URL, or a policy file in the project. English only.",
+    inputSchema: {
+      url: z.string().optional().describe("The policy's address, or any page that links to it"),
+      file: z.string().optional().describe("Full path to a policy saved as text, Markdown or HTML"),
+      region: z.enum(["us", "eu"]).default("eu").describe("eu includes the US topics too")
+    },
+    annotations: { ...readOnly, openWorldHint: true }
+  },
+  async ({ url, file, region }) => {
+    if (Boolean(url) === Boolean(file)) {
+      throw new Error("Give either a url or a file.");
+    }
+    const nextStep =
+      "Matching is by wording. Read the policy yourself, confirm each topic, and compare it with what the code really collects and sends.";
+    if (url) {
+      return reply({ ...(await checkPrivacyPolicy(url, region)), nextStep });
+    }
+    const text = (await readFile(file!, "utf8")).replace(/<[^>]+>/g, " ");
+    return reply({ file, topics: checkPolicyText(text, region), nextStep });
+  }
 );
 
 server.registerTool(

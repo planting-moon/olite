@@ -128,7 +128,7 @@ function getAttributeMap(node: AnyNode): Record<string, string> {
     : {};
 }
 
-async function fetchHtmlPage(url: URL) {
+export async function fetchHtmlPage(url: URL) {
   const { response, body } = await fetchTextResponse(url);
 
   const contentType = response.headers.get("content-type") ?? "";

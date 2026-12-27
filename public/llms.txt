@@ -21,12 +21,14 @@ Ask your user before you download or connect anything.
 - `list_checks`: lists the rules. Optional filters: `platform` (ios, android, web, social) and `region` (us, us-ca, us-ny, eu, uk).
 - `get_check`: returns one rule, or a full skill sheet, by `id`.
 - `check_age_signals`: searches a mobile app's code for age range requests. Needs `path`, the app folder's full path.
+- `check_privacy_policy`: lists the topics a privacy policy covers and which weren't found. Needs `url` (the policy, or a page that links to it) or `file` (a full path). Optional: `region` (us or eu, default eu).
 - `scan_site`: scans a website, including localhost. Needs `url`. Optional: `maxPages` (1 to 50, default 5) and `region` (us or eu).
 
 ## Which check to run
 
 - iOS or Android app available in California: run `check_age_signals`, read `MOBILE_AGE_SIGNALS_V1` with `get_check`, then open the files it lists and follow the code. The tool finds places to look. It can't see the order code runs in or where an age answer is sent.
 - Website: run `scan_site`. It reads the HTML the server sends, so test color contrast, keyboard use and cookie choices separately.
+- Privacy policy: run `check_privacy_policy`. It matches wording, so read the policy yourself and compare it with what the code really collects and sends.
 - Video script, caption or ad: read `SOCIAL_NATIVE_V1` with `get_check` and compare the text with it.
 - Not sure: run `list_checks` with the project's platform and region.
 

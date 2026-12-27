@@ -124,6 +124,7 @@ The intended direction is:
 | Tool | What it does |
 |---|---|
 | `check_age_signals` | Finds where a mobile app asks Apple or Google for an age range, and what to review |
+| `check_privacy_policy` | Lists the topics a privacy policy covers and which weren't found, with sources |
 | `scan_site` | Scans a website, including one on localhost |
 | `list_checks` | Lists the rules, by platform and region |
 | `get_check` | Returns one rule or a full skill sheet |

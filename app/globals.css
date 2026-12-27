@@ -1124,3 +1124,23 @@ ol.bullet-list a:not([class]) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.source-panel {
+  margin-top: 18px;
+}
+
+.source-quote {
+  margin: 14px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid currentColor;
+}
+
+.source-quote blockquote {
+  margin: 0 0 6px;
+}
+
+.source-quote a,
+.result-panel a:not([class]) {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}

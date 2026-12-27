@@ -130,6 +130,17 @@ describe("check_age_signals", () => {
   });
 });
 
+describe("check_privacy_policy", () => {
+  it("reads a policy file, and asks for one input only", async () => {
+    const file = path.join(project("policy", { "privacy.md": "We use cookies. We keep data for 30 days after you leave." }), "privacy.md");
+    const { topics } = JSON.parse((await call("check_privacy_policy", { file })).text);
+    const found = topics.filter((topic: { found: boolean }) => topic.found).map((topic: { id: string }) => topic.id);
+    expect(found).toEqual(expect.arrayContaining(["policy.cookies", "policy.retention"]));
+    expect(found).not.toContain("policy.complaint");
+    expect((await call("check_privacy_policy", {})).isError).toBe(true);
+  });
+});
+
 describe("scan_site", () => {
   it("scans a local site", async () => {
     const { port } = site.address() as AddressInfo;
