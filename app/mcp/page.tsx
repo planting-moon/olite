@@ -16,16 +16,16 @@ export const metadata: Metadata = {
 };
 
 const agents = [
-  { name: "Claude Code", where: "Run in a terminal", code: "claude mcp add olite -- node /full/path/to/olite-mcp.cjs" },
-  { name: "Codex", where: "Run in a terminal", code: "codex mcp add olite -- node /full/path/to/olite-mcp.cjs" },
+  { name: "Claude Code", where: "Run in a terminal", code: 'claude mcp add olite "--" npx -y olite-mcp@latest' },
+  { name: "Codex", where: "Run in a terminal", code: 'codex mcp add olite "--" npx -y olite-mcp@latest' },
   {
     name: "Cursor",
     where: "Add to .cursor/mcp.json",
     code: `{
   "mcpServers": {
     "olite": {
-      "command": "node",
-      "args": ["/full/path/to/olite-mcp.cjs"]
+      "command": "npx",
+      "args": ["-y", "olite-mcp@latest"]
     }
   }
 }`
@@ -36,8 +36,8 @@ const agents = [
     code: `{
   "servers": {
     "olite": {
-      "command": "node",
-      "args": ["/full/path/to/olite-mcp.cjs"]
+      "command": "npx",
+      "args": ["-y", "olite-mcp@latest"]
     }
   }
 }`
@@ -90,15 +90,15 @@ export default function McpPage() {
             <p className="eyebrow">Free and open source</p>
             <h1 className="tool-title">Give your coding agent every Olite check</h1>
             <p className="tool-copy">
-              Olite is one file that runs on your computer. Connect it once, and your agent can use all of our
+              Olite runs on your computer. Connect it once with one command, and your agent can use all of our
               checks on your code, your website and your posts.
             </p>
             <div className="hero-actions">
-              <a className="button" download href="/olite-mcp.cjs">
-                Download Olite
-              </a>
-              <a className="button-secondary" href="#setup">
+              <a className="button" href="#setup">
                 See setup steps
+              </a>
+              <a className="button-secondary" href="https://www.npmjs.com/package/olite-mcp">
+                View on npm
               </a>
             </div>
           </div>
@@ -127,8 +127,8 @@ export default function McpPage() {
           <section id="setup">
             <h2>Setup</h2>
             <p>
-              You need Node 20 or newer. Download the file, then add it to your agent using its full path. Olite uses
-              MCP, an open standard, so other agents that support it work too.
+              You need Node 20 or newer. Pick your agent below, and it will get Olite from npm. Olite uses MCP, an open
+              standard, so other agents that support it work too.
             </p>
             {agents.map((agent) => (
               <div className="doc-entry" id={agent.name.toLowerCase().replaceAll(" ", "-")} key={agent.name}>
@@ -140,8 +140,9 @@ export default function McpPage() {
               </div>
             ))}
             <p>
-              On Windows, write the path with forward slashes, like C:/Tools/olite-mcp.cjs. To get new checks later,
-              download the file again and replace the old one.
+              You get new checks when your agent restarts. On Windows, if your agent can&apos;t start Olite, use{" "}
+              <code>cmd</code> as the command and <code>/c npx -y olite-mcp@latest</code> as its arguments. Rather not
+              use npm? <a download href="/olite-mcp.cjs">Download the file</a> and run it with <code>node</code>.
             </p>
           </section>
 

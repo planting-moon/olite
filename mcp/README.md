@@ -9,28 +9,28 @@ You need Node 20 or newer.
 **Claude Code**
 
 ```
-claude mcp add olite -- npx -y olite-mcp
+claude mcp add olite "--" npx -y olite-mcp@latest
 ```
 
 **Codex**
 
 ```
-codex mcp add olite -- npx -y olite-mcp
+codex mcp add olite "--" npx -y olite-mcp@latest
 ```
 
 **Cursor**, in `.cursor/mcp.json`
 
 ```json
-{ "mcpServers": { "olite": { "command": "npx", "args": ["-y", "olite-mcp"] } } }
+{ "mcpServers": { "olite": { "command": "npx", "args": ["-y", "olite-mcp@latest"] } } }
 ```
 
 **VS Code**, in `.vscode/mcp.json`
 
 ```json
-{ "servers": { "olite": { "command": "npx", "args": ["-y", "olite-mcp"] } } }
+{ "servers": { "olite": { "command": "npx", "args": ["-y", "olite-mcp@latest"] } } }
 ```
 
-On Windows, if your agent can't start it, use `cmd` as the command and `/c npx -y olite-mcp` as the arguments.
+On Windows, if your agent can't start it, use `cmd` as the command and `/c npx -y olite-mcp@latest` as the arguments.
 
 Then open your project and ask: "Use Olite to check this app."
 

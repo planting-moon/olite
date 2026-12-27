@@ -68,8 +68,8 @@ export default function HomePage() {
               <p className="kicker">Step 1</p>
               <h3>Connect Olite once</h3>
               <p className="muted">
-                Download one file and add it to your agent. It includes every check we&apos;ve built, and it runs on
-                your computer.
+                Add it to your agent with one command. It includes every check we&apos;ve built, and it runs on your
+                computer.
               </p>
             </article>
             <article className="feature-card">

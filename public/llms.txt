@@ -1,19 +1,20 @@
 # Olite
 
-> Olite is a free, open source pre-flight check for compliance issues in apps, websites and social media posts. Coding agents use it through a local MCP server: one file that includes every check. It only reads files and never uploads code. It gives information, not legal advice.
+> Olite is a free, open source pre-flight check for compliance issues in apps, websites and social media posts. Coding agents use it through a local MCP server that includes every check. It only reads files and never uploads code. It gives information, not legal advice.
 
 ## Set up
 
 Ask your user before you download or connect anything.
 
 1. Check that Node 20 or newer is installed: `node --version`
-2. Download https://olite.dev/olite-mcp.cjs to a permanent folder, not a temporary one.
-3. Connect it, using the file's full path (forward slashes on Windows):
-   - Claude Code: `claude mcp add olite -- node /full/path/to/olite-mcp.cjs`
-   - Codex: `codex mcp add olite -- node /full/path/to/olite-mcp.cjs`
-   - Cursor, in `.cursor/mcp.json`: `{"mcpServers":{"olite":{"command":"node","args":["/full/path/to/olite-mcp.cjs"]}}}`
-   - VS Code, in `.vscode/mcp.json`: `{"servers":{"olite":{"command":"node","args":["/full/path/to/olite-mcp.cjs"]}}}`
-   - Other agents: a stdio MCP server with the command `node` and the file path as its argument.
+2. Connect the `olite-mcp` package from npm:
+   - Claude Code: `claude mcp add olite "--" npx -y olite-mcp@latest` (keep the quotes, PowerShell needs them)
+   - Codex: `codex mcp add olite "--" npx -y olite-mcp@latest`
+   - Cursor, in `.cursor/mcp.json`: `{"mcpServers":{"olite":{"command":"npx","args":["-y","olite-mcp@latest"]}}}`
+   - VS Code, in `.vscode/mcp.json`: `{"servers":{"olite":{"command":"npx","args":["-y","olite-mcp@latest"]}}}`
+   - Other agents: a stdio MCP server with the command `npx` and the arguments `-y olite-mcp@latest`.
+   - If it can't start on Windows, use the command `cmd` and the arguments `/c npx -y olite-mcp@latest`.
+3. Without npm: download https://olite.dev/olite-mcp.cjs to a permanent folder and use the command `node` with the file's full path.
 4. The tools may only appear after your user restarts the agent or starts a new session.
 
 ## Tools

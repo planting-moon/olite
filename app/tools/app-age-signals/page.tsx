@@ -143,7 +143,7 @@ export default function AppAgeSignalsPage() {
             <h2>How to run it</h2>
             <ol className="bullet-list">
               <li>
-                <Link href="/mcp">Connect Olite to your agent</Link>. It&apos;s one free download, and it includes all
+                <Link href="/mcp">Connect Olite to your agent</Link>. It&apos;s one free setup, and it includes all
                 of our other checks too.
               </li>
               <li>Open your app&apos;s project and ask: &ldquo;Use Olite to check this app for age signal issues.&rdquo;</li>
