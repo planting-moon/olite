@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      # The tests open pages in a real browser.
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: npm test
       - run: npm run deploy
         env:
