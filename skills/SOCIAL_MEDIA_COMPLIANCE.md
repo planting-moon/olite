@@ -58,7 +58,7 @@ You are usually working from a script or caption. Say what you couldn't see, suc
 ## Deceptive Door Opener
 * **Rule ID:** `FTC_MISLEADING_DOOR_OPENER`
 * **Priority:** Medium-High
-* **Summary:** The FTC's concern is people being led into an ad without knowing it's one, like clicking a link that looks like an ordinary article. For video, our reading is that a paid partnership is best disclosed up front, not saved for the end.
+* **Summary:** The FTC says an ad should be identifiable as an ad before people arrive at the main advertising page. Its guide is about links people click. Olite looks for the same thing in videos: is the paid relationship disclosed before the viewer gets to the advertised product?
 * **Verbatim Quotes:**
   * FTC Native Advertising Guide, about what people see before they click:
     > "Under FTC law, advertisers cannot use 'deceptive door openers' to induce consumers to view advertising content. Thus, advertisers are responsible for ensuring that native ads are identifiable as advertising before consumers arrive at the main advertising page."
@@ -66,9 +66,9 @@ You are usually working from a script or caption. Say what you couldn't see, suc
     > "when the first contact between the seller and a buyer occurs through a deceptive practice, the law may be violated, even if the truth is subsequently made known to the purchaser."
 * **Primary Sources:** [FTC Policy Statement, Federal Register](https://www.federalregister.gov/documents/2016/04/18/2016-08813/enforcement-policy-statement-on-deceptively-formatted-advertisements), [FTC Native Advertising Guide](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses)
 * **When Olite Surfaces This:**
-  * The creator was paid to present the product, and the video doesn't say so until the end.
+  * The creator was paid or is connected to the brand, and that isn't disclosed before the product is presented.
   * A link, thumbnail or preview looks like ordinary content but opens an ad, and nothing says so before the click.
-* **Do not surface:** a story or unrelated hook on its own. Opening with a story isn't the issue, even if the product comes up later.
+* **Do not surface:** a story or unrelated hook on its own. What matters is whether the relationship is disclosed before the product comes up.
 * **Ask, don't surface:** you can't tell whether the creator was paid or is connected to the brand.
 
 ---
