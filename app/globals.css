@@ -1188,3 +1188,8 @@ ol.bullet-list a:not([class]) {
 section[id] {
   scroll-margin-top: 64px;
 }
+
+.home-agent-prompt {
+  max-width: 720px;
+  margin-top: 28px;
+}

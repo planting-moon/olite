@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AgentPrompt } from "@/app/components/agent-prompt";
 import { SheetRules } from "@/app/components/sheet-rules";
 import { sheets } from "@/mcp/src/sheets";
 
@@ -138,7 +139,8 @@ export default function AppAgeSignalsPage() {
       </section>
 
       <section className="page-section">
-        <div className="container section-panel">
+        <div className="container split-grid">
+          <div className="section-panel">
           <p className="kicker">How to run it</p>
           <h2>This check comes with Olite for coding agents</h2>
           <ol className="bullet-list">
@@ -149,6 +151,8 @@ export default function AppAgeSignalsPage() {
             <li>Open your app&apos;s project and ask: &ldquo;Use Olite to check this app for age signal issues.&rdquo;</li>
             <li>Your agent lists what it found, with file names, line numbers and sources.</li>
           </ol>
+          </div>
+          <AgentPrompt />
         </div>
       </section>
 

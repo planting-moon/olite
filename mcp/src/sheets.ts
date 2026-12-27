@@ -7,7 +7,6 @@ export type Region = "us" | "us-ca" | "us-ny" | "eu" | "uk";
 export type SheetRule = { id: string; title: string; priority: string; text: string };
 export type Sheet = {
   id: string;
-  slug: string;
   title: string;
   platforms: Platform[];
   region: Region;
@@ -25,11 +24,11 @@ function clean(markdown: string): string {
     .trim();
 }
 
-function readSheet(markdown: string, info: Pick<Sheet, "slug" | "platforms" | "region">): Sheet {
+function readSheet(markdown: string, info: Pick<Sheet, "platforms" | "region">): Sheet {
   const text = clean(markdown);
   const id = /\*\*Skill ID:\*\*\s*`(\w+)`/.exec(text)?.[1];
   if (!id) {
-    throw new Error(`${info.slug} has no Skill ID.`);
+    throw new Error("A skill sheet has no Skill ID.");
   }
 
   const rules: SheetRule[] = [];
@@ -49,6 +48,6 @@ function readSheet(markdown: string, info: Pick<Sheet, "slug" | "platforms" | "r
 }
 
 export const sheets: Sheet[] = [
-  readSheet(ageSignals, { slug: "mobile-app-age-signals", platforms: ["ios", "android"], region: "us-ca" }),
-  readSheet(socialMedia, { slug: "social-media-disclosures", platforms: ["social"], region: "us" })
+  readSheet(ageSignals, { platforms: ["ios", "android"], region: "us-ca" }),
+  readSheet(socialMedia, { platforms: ["social"], region: "us" })
 ];

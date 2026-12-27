@@ -82,6 +82,14 @@ describe("the rules", () => {
     expect(text).not.toMatch(/Before release|Case study|FreeSurf/);
   });
 
+  it("gives every section of a sheet an id", async () => {
+    for (const id of ["MOBILE_AGE_SIGNALS_V1", "SOCIAL_NATIVE_V1"]) {
+      const { text } = await call("get_check", { id });
+      expect(text.match(/^## /gm)?.length).toBe(text.match(/^\* \*\*Rule ID:/gm)?.length);
+      expect(text).not.toContain("Before release");
+    }
+  });
+
   it("says so when a rule doesn't exist", async () => {
     expect((await call("get_check", { id: "nope" })).isError).toBe(true);
   });

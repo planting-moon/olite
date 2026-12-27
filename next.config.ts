@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
         permanent: true
       },
       {
+        source: "/skills/mobile-app-age-signals.md",
+        destination: "/tools/app-age-signals",
+        permanent: true
+      },
+      {
+        source: "/skills/social-media-disclosures.md",
+        destination: "/tools/social-media-disclosures",
+        permanent: true
+      },
+      {
         source: "/compliance-foundations",
         destination: "/what-olite-checks",
         permanent: true

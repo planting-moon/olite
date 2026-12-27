@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AgentPrompt } from "@/app/components/agent-prompt";
+
 const title = "Free Compliance MCP Server for Coding Agents";
 const description =
   "Connect Olite to Claude Code, Codex, Cursor or VS Code. One free MCP download gives your agent every Olite check for apps, websites and social posts.";
@@ -93,14 +95,7 @@ export default function McpPage() {
               </a>
             </div>
           </div>
-          <aside className="section-panel">
-            <p className="kicker">Let your agent do it</p>
-            <h2>Paste this to your agent</h2>
-            <pre className="code-block code-block-wrap">
-              <code>Read https://olite.dev/llms.txt and set up Olite for this project.</code>
-            </pre>
-            <p className="section-copy">It will find the setup steps, the list of checks, and how to report results.</p>
-          </aside>
+          <AgentPrompt />
         </div>
       </section>
 

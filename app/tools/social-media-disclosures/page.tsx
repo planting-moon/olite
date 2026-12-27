@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AgentPrompt } from "@/app/components/agent-prompt";
+import { SheetRules } from "@/app/components/sheet-rules";
+import { sheets } from "@/mcp/src/sheets";
+
+const rules = sheets.find((sheet) => sheet.id === "SOCIAL_NATIVE_V1")!.rules;
+
 const title = "Free Social Media Ad Disclosure Checker";
 const description =
   "Free tool to review TikTok, Reels and Shorts scripts and captions for missing #ad and AI disclosures, using the FTC's own guidance and New York's AI performer law.";
@@ -28,84 +34,60 @@ export default function SocialMediaDisclosuresPage() {
               <Link className="button" href="/mcp">
                 Connect Olite to your agent
               </Link>
-              <a className="button-secondary" href="/skills/social-media-disclosures.md">
-                Read the rules
+              <a className="button-secondary" href="#rules">
+                See what it checks
               </a>
             </div>
           </div>
-          <aside className="section-panel">
-            <p className="kicker">Nothing to install</p>
-            <h2>Or paste this into an AI chat</h2>
-            <pre className="code-block code-block-wrap">
-              <code>
-                Read https://olite.dev/skills/social-media-disclosures.md and use it to review this post for missing
-                disclosures:
-              </code>
-            </pre>
-            <p className="section-copy">
-              Add your script or caption after it. This works with AI chats that can open web pages.
-            </p>
-          </aside>
+          <AgentPrompt />
+        </div>
+      </section>
+
+      <section className="page-section" id="rules">
+        <div className="container">
+          <h2 className="section-title">What Olite looks for in a post</h2>
+          <p className="section-copy">
+            These are the rules your agent gets from Olite. Give it a script, a caption or a folder of posts, and it
+            shows you the line, the reason and the source.
+          </p>
+          <SheetRules rules={rules} />
+          <p className="section-copy">
+            We compared the quotes from federal rules, the Federal Register and New York law with their sources on
+            December 27, 2026. Quotes from the FTC&apos;s own guides were copied by hand, so open the linked page for
+            exact wording.
+          </p>
         </div>
       </section>
 
       <section className="page-section">
-        <div className="container">
-          <h2 className="section-title">What it looks for</h2>
-          <div className="steps-grid">
-            <article className="feature-card">
-              <h3>Disclosure only in the caption</h3>
-              <p className="muted">
-                The FTC says that for an endorsement in a video, &ldquo;the disclosure should be in the video and not
-                just in the description uploaded with the video.&rdquo;
-              </p>
-            </article>
-            <article className="feature-card">
-              <h3>Vague tags</h3>
-              <p className="muted">
-                Tags like #sp and #collab can confuse people. The FTC also calls &ldquo;partner&rdquo; on its own
-                &ldquo;ambiguous and confusing.&rdquo;
-              </p>
-            </article>
-            <article className="feature-card">
-              <h3>Relying on the platform&apos;s label</h3>
-              <p className="muted">
-                &ldquo;Don&apos;t assume that a platform&apos;s disclosure tool is good enough,&rdquo; the FTC says. It
-                suggests using one in addition to your own disclosure.
-              </p>
-            </article>
-            <article className="feature-card">
-              <h3>AI avatars with made-up experience</h3>
-              <p className="muted">
-                AI avatars aren&apos;t banned, but one that says &ldquo;I tried this for two weeks&rdquo; is worth a
-                close look.
-              </p>
-            </article>
-            <article className="feature-card">
-              <h3>AI performers in New York ads</h3>
-              <p className="muted">
-                New York law (GBL § 396-b) asks advertisers to clearly disclose AI-generated performers in ads.
-              </p>
-            </article>
-            <article className="feature-card">
-              <h3>Posts that don&apos;t need a label</h3>
-              <p className="muted">
-                Content that never promotes a product can be fine without #ad. The rules cover that too, to avoid false
-                alarms.
-              </p>
-            </article>
+        <div className="container split-grid">
+          <div className="section-panel">
+            <p className="kicker">Example</p>
+            <h2>What a finding looks like</h2>
+            <dl className="finding-example">
+              <dt>Pattern detected</dt>
+              <dd>
+                The script recommends the app at 0:12, and <code>#ad</code> appears only in the caption.
+              </dd>
+              <dt>Why it may matter</dt>
+              <dd>People watching without opening the caption may not know it was paid for.</dd>
+              <dt>Suggested next step</dt>
+              <dd>Add a disclosure on screen and in the audio before 0:12, or review it with your legal counsel.</dd>
+            </dl>
           </div>
-          <p className="section-copy">
-            Quotes are from the FTC&apos;s{" "}
-            <a href="https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers">
-              Disclosures 101 for Social Media Influencers
-            </a>{" "}
-            and{" "}
-            <a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking">
-              Endorsement Guides: What People Are Asking
-            </a>
-            .
-          </p>
+          <div className="section-panel">
+            <p className="kicker">Ready to try it?</p>
+            <h2>Check posts before they go out</h2>
+            <p className="section-copy">
+              Keep your scripts and captions in a folder or a codebase? Connect Olite once, and your agent can review
+              them all, along with your apps and websites.
+            </p>
+            <div className="hero-actions compact">
+              <Link className="button" href="/mcp">
+                Connect Olite to your agent
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

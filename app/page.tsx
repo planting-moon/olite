@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AgentPrompt } from "@/app/components/agent-prompt";
 import { HomeScannerSection } from "@/app/components/home-scanner-section";
 import { PricingSection } from "@/app/components/pricing-section";
 import { getCommerceConfig } from "@/lib/commerce";
@@ -96,9 +97,9 @@ export default function HomePage() {
             <Link className="button" href="/mcp">
               Set up Olite
             </Link>
-            <a className="button-secondary" href="/llms.txt">
-              Instructions for agents (llms.txt)
-            </a>
+          </div>
+          <div className="home-agent-prompt">
+            <AgentPrompt />
           </div>
         </div>
       </section>

@@ -84,10 +84,10 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <section aria-labelledby="fine-print" className="footer-disclosure">
+      <section aria-labelledby="disclosure" className="footer-disclosure">
         <div className="container">
-          <h2 className="footer-disclosure-title" id="fine-print">
-            Fine print
+          <h2 className="footer-disclosure-title" id="disclosure">
+            Disclosure
           </h2>
           <p className="muted footer-disclosure-copy">
             Olite is an automated scanning tool. It isn&apos;t a lawyer or a law firm, and nothing here is legal advice.

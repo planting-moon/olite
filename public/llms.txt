@@ -46,10 +46,10 @@ Ask your user before you download or connect anything.
 
 ## Without MCP
 
-Read these sheets directly and follow them:
+These pages show the same rules, with source quotes and links. Read the page and follow it:
 
-- [Mobile app age signals (California)](https://olite.dev/skills/mobile-app-age-signals.md)
-- [Social media and ad disclosures](https://olite.dev/skills/social-media-disclosures.md)
+- [App age signals, California](https://olite.dev/tools/app-age-signals)
+- [Social media and ad disclosures](https://olite.dev/tools/social-media-disclosures)
 
 ## More
 

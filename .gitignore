@@ -14,7 +14,6 @@ desktop/dist/
 cli/dist/
 # Built from mcp/ on every deploy
 /public/olite-mcp.cjs
-/public/skills/
 tmp/
 
 # Internal team docs — planning, ad operations, costs, store submissions, TODOs.
