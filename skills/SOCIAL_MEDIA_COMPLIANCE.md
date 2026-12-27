@@ -55,18 +55,21 @@ You are usually working from a script or caption. Say what you couldn't see, suc
 
 ---
 
-## Story First, Pitch Later
+## Deceptive Door Opener
 * **Rule ID:** `FTC_MISLEADING_DOOR_OPENER`
-* **Priority:** High
-* **Summary:** A hook that has nothing to do with the product, followed by a surprise pitch at the end. Naming the brand later may not fix how the viewer was drawn in.
+* **Priority:** Medium-High
+* **Summary:** The FTC's concern is people being led into an ad without knowing it's one, like clicking a link that looks like an ordinary article. For video, our reading is that a paid partnership is best disclosed up front, not saved for the end.
 * **Verbatim Quotes:**
+  * FTC Native Advertising Guide, about what people see before they click:
+    > "Under FTC law, advertisers cannot use 'deceptive door openers' to induce consumers to view advertising content. Thus, advertisers are responsible for ensuring that native ads are identifiable as advertising before consumers arrive at the main advertising page."
   * FTC Policy Statement, quoting its earlier Deception Policy Statement:
     > "when the first contact between the seller and a buyer occurs through a deceptive practice, the law may be violated, even if the truth is subsequently made known to the purchaser."
-  * FTC Native Advertising Guide:
-    > "Under FTC law, advertisers cannot use 'deceptive door openers' to induce consumers to view advertising content. Thus, advertisers are responsible for ensuring that native ads are identifiable as advertising before consumers arrive at the main advertising page."
 * **Primary Sources:** [FTC Policy Statement, Federal Register](https://www.federalregister.gov/documents/2016/04/18/2016-08813/enforcement-policy-statement-on-deceptively-formatted-advertisements), [FTC Native Advertising Guide](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses)
 * **When Olite Surfaces This:**
-  * The video opens as news, a story or advice, and the brand only appears at the end or at the bottom of the caption.
+  * The creator was paid to present the product, and the video doesn't say so until the end.
+  * A link, thumbnail or preview looks like ordinary content but opens an ad, and nothing says so before the click.
+* **Do not surface:** a story or unrelated hook on its own. Opening with a story isn't the issue, even if the product comes up later.
+* **Ask, don't surface:** you can't tell whether the creator was paid or is connected to the brand.
 
 ---
 
@@ -145,7 +148,7 @@ You are usually working from a script or caption. Say what you couldn't see, suc
   * FTC: What People Are Asking:
     > "The use of '#ambassador' or 'partner' is ambiguous and confusing. '#XYZ_Ambassador' or '#XYZ_Partner' will likely be more understandable (where XYZ is a brand name)."
   * FTC Native Advertising Guide:
-    > "Furthermore, depending on the context, consumers reasonably may interpret other terms, such as 'Presented by [X],' 'Brought to You by [X],' 'Promoted by [X],' or 'Sponsored by [X]' to mean that a sponsoring advertiser funded or 'underwrote' but did not create or influence the content." -> need to be more explicit; phrases like "Produced by the [Brand] team" or "Created by [Brand]"
+    > "Furthermore, depending on the context, consumers reasonably may interpret other terms, such as 'Presented by [X],' 'Brought to You by [X],' 'Promoted by [X],' or 'Sponsored by [X]' to mean that a sponsoring advertiser funded or 'underwrote' but did not create or influence the content."
 * **Primary Sources:** [FTC Disclosures 101](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers), [FTC: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking), [FTC Native Advertising Guide](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses)
 * **When Olite Surfaces This:**
   * `#partner`, `#collab`, `#sp`, `#spon`, `#gifted` or `#affiliate` stands alone, with no brand name or clear wording.
