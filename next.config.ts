@@ -9,6 +9,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Without this, http://olite.dev is a second copy of the whole site.
+      {
+        source: "/:path*",
+        has: [
+          { type: "host", value: "olite.dev" },
+          { type: "header", key: "x-forwarded-proto", value: "http" }
+        ],
+        destination: "https://olite.dev/:path*",
+        permanent: true
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.olite.dev" }],

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const accessibilityIssues = [
   "Missing page title",
@@ -51,11 +51,12 @@ const securityIssues = [
   "Forms submit to insecure HTTP targets"
 ];
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/what-olite-checks",
   title: "What Olite Checks",
   description:
     "A public list of the accessibility, privacy, consent, and security issues Olite currently isolates in website reviews."
-};
+});
 
 function IssueSection({
   kicker,

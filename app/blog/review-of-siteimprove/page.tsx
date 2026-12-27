@@ -1,14 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BlogArticleHero } from "@/components/blog-article-hero";
 import { BlogToc } from "@/components/blog-toc";
+import { ArticleInfo } from "@/app/components/article-info";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/review-of-siteimprove",
   title: "Review of Siteimprove",
   description:
-    "A practical review of Siteimprove for teams comparing accessibility and website-governance tools against a lighter product like Olite."
-};
+    "A practical review of Siteimprove for teams comparing accessibility and website-governance tools against a lighter product like Olite.",
+  article: { published: "2026-03-24", updated: "2026-03-29" }
+});
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -77,6 +80,7 @@ export default function ReviewOfSiteimprovePage() {
           </div>
         </div>
       </section>
+      <ArticleInfo href="/blog/review-of-siteimprove" />
     </>
   );
 }

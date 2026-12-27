@@ -1,19 +1,12 @@
-import type { Metadata } from "next";
-
 import { ToolPage } from "@/components/tool-page";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/tools/privacy",
   title: "Free Privacy Policy Checker for Websites",
   description:
-    "Free privacy policy checker. Enter a website to see which GDPR and CCPA topics its policy covers and what may be missing. No sign-up.",
-  alternates: { canonical: "https://olite.dev/tools/privacy" },
-  openGraph: {
-    title: "Free Privacy Policy Checker for Websites | Olite",
-    description:
-      "Enter a website to see which GDPR and CCPA topics its privacy policy covers and what may be missing.",
-    url: "https://olite.dev/tools/privacy"
-  }
-};
+    "Free privacy policy checker. Enter a website to see which GDPR and CCPA topics its policy covers and what may be missing. No sign-up."
+});
 
 export default function PrivacyToolPage() {
   return <ToolPage tool="privacy" />;

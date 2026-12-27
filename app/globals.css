@@ -1376,3 +1376,7 @@ section[id] {
   line-height: 1.5;
   vertical-align: top;
 }
+
+.article-dates {
+  padding-bottom: 48px;
+}

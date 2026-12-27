@@ -1,22 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AgentPrompt } from "@/app/components/agent-prompt";
 import { HomeScannerSection } from "@/app/components/home-scanner-section";
 import { PricingSection } from "@/app/components/pricing-section";
 import { getCommerceConfig } from "@/lib/commerce";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: "Compliance Scanner AI Agent for Apps and Websites | Olite" },
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Compliance Scanner AI Agent for Apps and Websites | Olite",
   description:
-    "Olite turns your AI coding agent into a compliance scanner. Free checks for privacy policies, cookies, accessibility, app age verification laws and social media ad disclosures.",
-  openGraph: {
-    title: "Compliance Scanner AI Agent for Apps and Websites | Olite",
-    description:
-      "Olite turns your AI coding agent into a compliance scanner. Free checks for privacy policies, cookies, accessibility, app age verification laws and social media ad disclosures.",
-    url: "https://olite.dev"
-  }
-};
+    "Olite turns your coding agent into a compliance scanner. Free checks for privacy policies, cookies, accessibility, app age laws and social media ads.",
+  absoluteTitle: true
+});
 
 // The Buy button depends on the Stripe keys, which exist on the server but not when the site is built.
 export const dynamic = "force-dynamic";

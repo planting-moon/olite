@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
 import { ToolPage } from "@/components/tool-page";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/tools/cookie-scanner",
   title: "Free Website Cookie Scanner",
   description:
-    "Scan a public page for cookie-policy visibility, banner cues, reject and manage controls, and obvious tracking signals before deeper consent verification.",
-  alternates: { canonical: "https://olite.dev/tools/cookie-scanner" },
-  openGraph: {
-    title: "Free Website Cookie Scanner | Olite",
-    description:
-      "Check a public page for cookie-policy links, cookie-banner controls, and obvious tracking signals with Olite's first cookie-audit prototype.",
-    url: "https://olite.dev/tools/cookie-scanner"
-  }
-};
+    "Scan a public page for cookie-policy visibility, banner cues, reject and manage controls, and obvious tracking signals before deeper consent verification."
+});
 
 export default function CookieScannerPage() {
   return <ToolPage tool="cookie" />;

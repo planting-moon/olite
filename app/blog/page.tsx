@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { blogPages } from "@/lib/blog-pages";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Blog",
+export const metadata = pageMetadata({
+  path: "/blog",
+  title: "Accessibility and Privacy Guides and Reviews",
   description:
-    "Olite blog pages covering competitor reviews, comparison articles, and best-of guides for accessibility and privacy tooling."
-};
+    "Guides, reviews and comparisons of website accessibility, cookie and privacy tools, from Olite's free compliance checker for coding agents."
+});
 
 export default function BlogIndexPage() {
   const groups = {

@@ -5,7 +5,7 @@ import { blogPages } from "@/lib/blog-pages";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://olite.dev";
 
-  return [
+  const pages = [
     "",
     "/mcp",
     "/blog",
@@ -15,11 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/privacy",
     "/tools/app-age-signals",
     "/tools/social-media-disclosures",
-    ...blogPages.map((page) => page.href)
-  ].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: new Date(),
-    changeFrequency: path === "" ? "daily" : "weekly",
-    priority: path === "" ? 1 : 0.8
-  }));
+    "/privacy",
+    "/terms"
+  ];
+
+  return [
+    ...pages.map((path) => ({ url: `${base}${path}` })),
+    ...blogPages.map((page) => ({ url: `${base}${page.href}`, lastModified: page.updated }))
+  ];
 }

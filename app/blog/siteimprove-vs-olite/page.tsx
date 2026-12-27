@@ -1,15 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BlogArticleHero } from "@/components/blog-article-hero";
 import { BlogToc } from "@/components/blog-toc";
 import { ComparisonTable } from "@/components/comparison-table";
+import { ArticleInfo } from "@/app/components/article-info";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/siteimprove-vs-olite",
   title: "Siteimprove vs Olite",
   description:
-    "Compare Siteimprove and Olite for accessibility and website compliance workflows, from enterprise governance to lighter local-first scanning."
-};
+    "Compare Siteimprove and Olite for accessibility and website compliance workflows, from enterprise governance to lighter local-first scanning.",
+  article: { published: "2026-03-24", updated: "2026-03-29" }
+});
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -96,6 +99,7 @@ export default function SiteimproveVsOlitePage() {
           </div>
         </div>
       </section>
+      <ArticleInfo href="/blog/siteimprove-vs-olite" />
     </>
   );
 }

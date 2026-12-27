@@ -1,14 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BlogArticleHero } from "@/components/blog-article-hero";
 import { BlogToc } from "@/components/blog-toc";
+import { ArticleInfo } from "@/app/components/article-info";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/best-accessibility-tools",
   title: "Best Accessibility Tools For Websites",
   description:
-    "A practical guide to accessibility tools for websites, including lightweight scanners, developer tools, and broader platform options."
-};
+    "A practical guide to accessibility tools for websites, including lightweight scanners, developer tools, and broader platform options.",
+  article: { published: "2026-03-24", updated: "2026-03-29" }
+});
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -74,6 +77,7 @@ export default function BestAccessibilityToolsPage() {
           </div>
         </div>
       </section>
+      <ArticleInfo href="/blog/best-accessibility-tools" />
     </>
   );
 }

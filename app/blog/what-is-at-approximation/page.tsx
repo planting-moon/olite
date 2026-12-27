@@ -1,21 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArticleSources } from "@/components/article-sources";
 import { BlogArticleHero } from "@/components/blog-article-hero";
 import { BlogToc } from "@/components/blog-toc";
+import { ArticleInfo } from "@/app/components/article-info";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/what-is-at-approximation",
   title: "What Is AT Approximation In Accessibility Testing?",
   description:
-    "A practical explanation of assistive-technology approximation, how browser accessibility signals relate to screen readers, and where automation still needs manual review.",
-  openGraph: {
-    title: "What Is AT Approximation In Accessibility Testing? | Olite",
-    description:
-      "Understand assistive-technology approximation, why accessibility tools inspect browser signals instead of pretending to be real screen readers, and where manual testing still matters.",
-    url: "https://olite.dev/blog/what-is-at-approximation"
-  }
-};
+    "What assistive technology approximation means, how browser accessibility signals relate to screen readers, and where you still need manual review.",
+  article: { published: "2026-04-03", updated: "2026-04-03" }
+});
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -265,6 +262,7 @@ export default function WhatIsAtApproximationPage() {
           </div>
         </div>
       </section>
+      <ArticleInfo href="/blog/what-is-at-approximation" />
     </>
   );
 }

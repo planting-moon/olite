@@ -1,14 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BlogArticleHero } from "@/components/blog-article-hero";
 import { BlogToc } from "@/components/blog-toc";
+import { ArticleInfo } from "@/app/components/article-info";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/review-of-cookiebot",
   title: "Review of Cookiebot",
   description:
-    "A practical review of Cookiebot for teams evaluating cookie-consent tooling versus a lighter privacy standards checker like Olite."
-};
+    "A practical review of Cookiebot for teams evaluating cookie-consent tooling versus a lighter privacy standards checker like Olite.",
+  article: { published: "2026-03-24", updated: "2026-03-29" }
+});
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -76,6 +79,7 @@ export default function ReviewOfCookiebotPage() {
           </div>
         </div>
       </section>
+      <ArticleInfo href="/blog/review-of-cookiebot" />
     </>
   );
 }

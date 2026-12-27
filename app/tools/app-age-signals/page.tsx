@@ -1,21 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AgentPrompt } from "@/app/components/agent-prompt";
 import { PageToc } from "@/app/components/page-toc";
 import { SheetRules, ruleToc } from "@/app/components/sheet-rules";
 import { sheets } from "@/mcp/src/sheets";
+import { pageMetadata } from "@/lib/page-metadata";
 
-const title = "Free Age Verification Law Checker for Mobile Apps";
-const description =
-  "Free tool for iOS and Android developers. Find where your app asks for a person's age range, and what to review for California's Digital Age Assurance Act (AB 1043).";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "https://olite.dev/tools/app-age-signals" },
-  openGraph: { title: `${title} | Olite`, description, url: "https://olite.dev/tools/app-age-signals" }
-};
+export const metadata = pageMetadata({
+  path: "/tools/app-age-signals",
+  title: "Free Age Verification Law Checker for Mobile Apps",
+  description:
+    "Free tool for iOS and Android developers. Find where your app asks for an age range, and what to review for California's Digital Age Assurance Act."
+});
 
 const LAW = "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856";
 const APPLE = "https://developer.apple.com/support/age-assurance/";
@@ -101,7 +97,36 @@ const questions = [
   }
 ];
 
+const ageGroups = [
+  {
+    answer: "Under 13",
+    check: "Is anything collected before a parent agrees? Look at accounts, analytics, ad IDs, location, push tokens and crash reports.",
+    href: "#ca-age-actual-knowledge"
+  },
+  {
+    answer: "13 to 15",
+    check: "Is personal information sold, including through ad SDKs, without the teen's own opt-in?",
+    href: "#ca-age-actual-knowledge"
+  },
+  {
+    answer: "16 to 17",
+    check: "Does the app treat this group as adults by mistake? List the features that should differ.",
+    href: "#ca-age-actual-knowledge"
+  },
+  {
+    answer: "18 and over",
+    check: "Is the age answer used for anything else, such as ads or profiles?",
+    href: "#age-signal-misuse"
+  },
+  {
+    answer: "No answer",
+    check: "What does the app do by default, and does tracking start anyway?",
+    href: "#ca-age-signal-request"
+  }
+];
+
 const contents = [
+  { id: "by-age", label: "What to check for each age group" },
   { id: "how-to-run", label: "How to run it" },
   { id: "sources", label: "What the law, Apple and Google say" },
   { id: "rules", label: "What Olite checks in your app", children: ruleToc(rules) },
@@ -139,6 +164,38 @@ export default function AppAgeSignalsPage() {
       <div className="container doc-layout">
         <PageToc items={contents} />
         <div className="doc-content">
+          <section id="by-age">
+            <h2>What to check for each age group</h2>
+            <p>
+              Your app gets back an age group, not a birthday. These are the questions to ask of your code for each
+              answer. It&apos;s an early draft, and we&apos;ll add more detail.
+            </p>
+            <div className="table-scroll" role="region" aria-label="Checks for each age group" tabIndex={0}>
+              <table className="rule-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Age answer</th>
+                    <th scope="col">What to check</th>
+                    <th scope="col">Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ageGroups.map((group) => (
+                    <tr key={group.answer}>
+                      <th scope="row">{group.answer}</th>
+                      <td>{group.check}</td>
+                      <td>
+                        <a href={group.href}>
+                          See the rule<span className="sr-only"> for {group.answer}</span>
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           <section id="how-to-run">
             <h2>How to run it</h2>
             <ol className="bullet-list">

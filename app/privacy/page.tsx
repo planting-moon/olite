@@ -1,10 +1,12 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
-  description: "Privacy Policy for Planting Moon LLC DBA Olite."
-};
+  description:
+    "How Olite handles the information you share when you scan a website, contact us or use our free compliance checks. Published by Planting Moon LLC."
+});
 
 export default function PrivacyPolicyPage() {
   return (

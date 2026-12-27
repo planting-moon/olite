@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { ArticleInfo } from "@/app/components/article-info";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/cookie-audit",
   title: "Cookie Audit Tool",
   description:
     "A public overview of Olite's cookie audit direction: banner detection, policy visibility, tracking signals, and later runtime consent verification.",
-  openGraph: {
-    title: "Cookie Audit Tool | Olite",
-    description:
-      "Explore Olite's cookie audit direction for public-page cookie signals, consent controls, and future runtime verification.",
-    url: "https://olite.dev/blog/cookie-audit"
-  }
-};
+  article: { published: "2026-03-31", updated: "2026-04-03" }
+});
 
 const currentChecks = [
   "Tracking signals and likely cookie-setting technologies detected on the page",
@@ -132,6 +129,7 @@ export default function CookieAuditPage() {
           </div>
         </div>
       </section>
+      <ArticleInfo href="/blog/cookie-audit" />
     </>
   );
 }

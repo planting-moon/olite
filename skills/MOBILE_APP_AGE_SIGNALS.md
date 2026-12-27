@@ -17,6 +17,20 @@
 4. "Is the app asking people it has no legal reason to ask?" -> See `CA_AGE_SIGNAL_COVERAGE`.
 5. "Where does the age answer go after the app receives it?" -> Anything other than age-appropriate features is worth surfacing.
 
+# Quick guide by age group (rough draft)
+
+Questions to ask of the code, not a statement of what the law requires. The rules below have the source wording.
+
+| Age answer | What to check | Rule |
+|---|---|---|
+| Under 13 | Is anything collected before a parent agrees? Look at accounts, analytics, ad IDs, location, push tokens and crash reports. | `CA_AGE_ACTUAL_KNOWLEDGE` |
+| 13 to 15 | Is personal information sold, including through ad SDKs, without the teen's own opt-in? | `CA_AGE_ACTUAL_KNOWLEDGE` |
+| 16 to 17 | Does the app treat this group as adults by mistake? List the features that should differ. | `CA_AGE_ACTUAL_KNOWLEDGE` |
+| 18 and over | Is the age answer used for anything else, such as ads or profiles? | `AGE_SIGNAL_MISUSE` |
+| No answer | What does the app do by default, and does tracking start anyway? | `CA_AGE_SIGNAL_REQUEST` |
+
+For each SDK or data call you find, note whether it starts before the age answer, and whether it can be turned off for one age group.
+
 # What to look for in the code
 
 | Look for | iOS | Android |

@@ -1,23 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AgentPrompt } from "@/app/components/agent-prompt";
 import { PageToc } from "@/app/components/page-toc";
 import { SheetRules, ruleToc } from "@/app/components/sheet-rules";
 import { sheets } from "@/mcp/src/sheets";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const rules = sheets.find((sheet) => sheet.id === "SOCIAL_NATIVE_V1")!.rules;
 
-const title = "Free Social Media Ad Disclosure Checker";
-const description =
-  "Free tool to review TikTok, Reels and Shorts scripts and captions for missing #ad and AI disclosures, using FTC guidance and AI ad laws in New York, California and Pennsylvania.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "https://olite.dev/tools/social-media-disclosures" },
-  openGraph: { title: `${title} | Olite`, description, url: "https://olite.dev/tools/social-media-disclosures" }
-};
+export const metadata = pageMetadata({
+  path: "/tools/social-media-disclosures",
+  title: "Free Social Media Ad Disclosure Checker",
+  description:
+    "Free tool to review TikTok, Reels and Shorts scripts for missing #ad and AI disclosures, using FTC guidance and New York, California and Pennsylvania law."
+});
 
 const aiRules = [
   {

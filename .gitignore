@@ -21,3 +21,4 @@ tmp/
 /docs/
 *.tsbuildinfo
 /mcp/dist/
+/.indexnow.json

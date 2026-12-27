@@ -1,10 +1,12 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/terms",
   title: "Terms and Conditions",
-  description: "Terms and Conditions for Planting Moon LLC DBA Olite."
-};
+  description:
+    "The terms for using Olite's free website scans and coding agent checks, including limits, acceptable use and no legal advice. By Planting Moon LLC."
+});
 
 export default function TermsPage() {
   return (

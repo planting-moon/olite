@@ -3,6 +3,9 @@ export type BlogPage = {
   shortTitle: string;
   title: string;
   description: string;
+  /** Dates as YYYY-MM-DD. Change "updated" when the article's text changes. */
+  published: string;
+  updated: string;
   category: "review" | "comparison" | "best-of" | "guide";
 };
 
@@ -13,6 +16,8 @@ export const blogPages: BlogPage[] = [
     title: "Review of Siteimprove",
     description:
       "A practical look at where Siteimprove appears strong, where it feels heavier, and how Olite can position against it.",
+    published: "2026-03-24",
+    updated: "2026-03-29",
     category: "review"
   },
   {
@@ -21,6 +26,8 @@ export const blogPages: BlogPage[] = [
     title: "Review of Cookiebot",
     description:
       "A practical look at Cookiebot as a privacy and cookie-consent tool and where Olite differs.",
+    published: "2026-03-24",
+    updated: "2026-03-29",
     category: "review"
   },
   {
@@ -29,6 +36,8 @@ export const blogPages: BlogPage[] = [
     title: "Siteimprove vs Olite",
     description:
       "A decision page comparing broader governance tooling with Olite's lighter accessibility and privacy scanning direction.",
+    published: "2026-03-24",
+    updated: "2026-03-29",
     category: "comparison"
   },
   {
@@ -37,6 +46,8 @@ export const blogPages: BlogPage[] = [
     title: "Cookiebot vs Olite",
     description:
       "A decision page comparing cookie-consent tooling with Olite's broader privacy standards entry point.",
+    published: "2026-03-24",
+    updated: "2026-03-29",
     category: "comparison"
   },
   {
@@ -45,6 +56,8 @@ export const blogPages: BlogPage[] = [
     title: "Best Accessibility Tools For Websites",
     description:
       "A practical guide to picking an accessibility tool based on whether you need quick scans, developer checks, or governance.",
+    published: "2026-03-24",
+    updated: "2026-03-29",
     category: "best-of"
   },
   {
@@ -53,6 +66,8 @@ export const blogPages: BlogPage[] = [
     title: "Best Privacy Compliance Tools For Websites",
     description:
       "A practical guide to privacy tooling for websites, from cookie-consent products to lighter signal scanners.",
+    published: "2026-03-24",
+    updated: "2026-03-29",
     category: "best-of"
   },
   {
@@ -61,6 +76,8 @@ export const blogPages: BlogPage[] = [
     title: "What Is Global Privacy Control?",
     description:
       "A practical explanation of Global Privacy Control, how privacy-oriented browsers send it, and why website teams may need to respond.",
+    published: "2026-03-29",
+    updated: "2026-03-29",
     category: "guide"
   },
   {
@@ -69,6 +86,8 @@ export const blogPages: BlogPage[] = [
     title: "Cookie Audit Tool",
     description:
       "A practical framing page for Olite's cookie-audit direction: what can be verified now, what runtime consent checks add, and why audit-first matters.",
+    published: "2026-03-31",
+    updated: "2026-04-03",
     category: "guide"
   },
   {
@@ -77,6 +96,8 @@ export const blogPages: BlogPage[] = [
     title: "What Is AT Approximation In Accessibility Testing?",
     description:
       "A practical explanation of assistive-technology approximation, how it relates to screen readers, and where automation stops.",
+    published: "2026-04-03",
+    updated: "2026-04-03",
     category: "guide"
   }
 ];

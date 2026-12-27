@@ -1,19 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AgentPrompt } from "@/app/components/agent-prompt";
 import { PageToc } from "@/app/components/page-toc";
+import { pageMetadata } from "@/lib/page-metadata";
 
-const title = "Free Compliance MCP Server for Coding Agents";
-const description =
-  "Connect Olite to Claude Code, Codex, Cursor or VS Code. One free MCP download gives your agent every Olite check for apps, websites and social posts.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "https://olite.dev/mcp" },
-  openGraph: { title: `${title} | Olite`, description, url: "https://olite.dev/mcp" }
-};
+export const metadata = pageMetadata({
+  path: "/mcp",
+  title: "Free Compliance MCP Server for Coding Agents",
+  description:
+    "Connect Olite to Claude Code, Codex, Cursor or VS Code. One free MCP download gives your agent every Olite check for apps, websites and social posts."
+});
 
 const agents = [
   { name: "Claude Code", where: "Run in a terminal", code: 'claude mcp add olite "--" npx -y olite-mcp@latest' },

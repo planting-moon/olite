@@ -1,15 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BlogArticleHero } from "@/components/blog-article-hero";
 import { BlogToc } from "@/components/blog-toc";
 import { ComparisonTable } from "@/components/comparison-table";
+import { ArticleInfo } from "@/app/components/article-info";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/cookiebot-vs-olite",
   title: "Cookiebot vs Olite",
   description:
-    "Compare Cookiebot and Olite for privacy standards checks, cookie-consent workflows, and broader website accessibility plus privacy positioning."
-};
+    "Compare Cookiebot and Olite for privacy standards checks, cookie-consent workflows, and broader website accessibility plus privacy positioning.",
+  article: { published: "2026-03-24", updated: "2026-03-29" }
+});
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -96,6 +99,7 @@ export default function CookiebotVsOlitePage() {
           </div>
         </div>
       </section>
+      <ArticleInfo href="/blog/cookiebot-vs-olite" />
     </>
   );
 }
