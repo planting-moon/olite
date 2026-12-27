@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   }
 };
 
+// The Buy button depends on the Stripe keys, which exist on the server but not when the site is built.
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   const commerce = getCommerceConfig();
   const downloadTitle = commerce.hasDesktopDownload

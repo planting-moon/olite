@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
+import { openPass, PRO_COOKIE, proCookieOptions, refreshPass, sealPass, type ProPass } from "@/lib/pro-access";
 import { runBasicScan, runHomepageScan } from "@/lib/scanner";
 import type { PrivacyRegion } from "@/lib/scan/types";
 import type { ToolType } from "@/lib/scanner-config";
@@ -20,6 +21,10 @@ type RateLimitEntry = {
 };
 
 const DAILY_SCAN_LIMIT = 2;
+// Far above normal use. Stops one subscription from being used to scan in bulk.
+const PRO_DAILY_SCAN_LIMIT = 500;
+
+type RateLimit = { allowed: boolean; limit: number; remaining: number };
 
 const rateLimitStore = getRateLimitStore();
 
@@ -58,16 +63,15 @@ function getClientIdentifier(request: Request): string {
   return `${ip}:${userAgent}`;
 }
 
-function buildRateLimitHeaders(remaining: number): HeadersInit {
+function buildRateLimitHeaders({ limit, remaining }: RateLimit): HeadersInit {
   return {
-    "X-RateLimit-Limit": String(DAILY_SCAN_LIMIT),
+    "X-RateLimit-Limit": String(limit),
     "X-RateLimit-Remaining": String(Math.max(0, remaining)),
     "X-RateLimit-Reset": getCurrentDayKey()
   };
 }
 
-function enforceDailyLimit(request: Request): { allowed: boolean; remaining: number } {
-  const clientIdentifier = getClientIdentifier(request);
+function enforceDailyLimit(clientIdentifier: string, limit: number): RateLimit {
   const currentDay = getCurrentDayKey();
 
   for (const [key, value] of rateLimitStore.entries()) {
@@ -76,29 +80,35 @@ function enforceDailyLimit(request: Request): { allowed: boolean; remaining: num
     }
   }
 
-  const existing = rateLimitStore.get(clientIdentifier);
+  const count = rateLimitStore.get(clientIdentifier)?.count ?? 0;
 
-  if (!existing || existing.day !== currentDay) {
-    rateLimitStore.set(clientIdentifier, { day: currentDay, count: 1 });
-    return { allowed: true, remaining: DAILY_SCAN_LIMIT - 1 };
+  if (count >= limit) {
+    return { allowed: false, limit, remaining: 0 };
   }
 
-  if (existing.count >= DAILY_SCAN_LIMIT) {
-    return { allowed: false, remaining: 0 };
-  }
-
-  existing.count += 1;
-  rateLimitStore.set(clientIdentifier, existing);
-
-  return {
-    allowed: true,
-    remaining: DAILY_SCAN_LIMIT - existing.count
-  };
+  rateLimitStore.set(clientIdentifier, { day: currentDay, count: count + 1 });
+  return { allowed: true, limit, remaining: limit - count - 1 };
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  const savedPass = openPass(request.cookies.get(PRO_COOKIE)?.value);
+  const pass = savedPass ? await refreshPass(savedPass) : null;
+  const response = await handleScan(request, pass);
+
+  if (savedPass && !pass) {
+    response.cookies.delete(PRO_COOKIE);
+  } else if (pass && pass !== savedPass) {
+    response.cookies.set(PRO_COOKIE, sealPass(pass), proCookieOptions(request.nextUrl));
+  }
+
+  return response;
+}
+
+async function handleScan(request: NextRequest, pass: ProPass | null): Promise<NextResponse> {
   try {
-    const rateLimit = enforceDailyLimit(request);
+    const rateLimit = pass
+      ? enforceDailyLimit(pass.subscription, PRO_DAILY_SCAN_LIMIT)
+      : enforceDailyLimit(getClientIdentifier(request), DAILY_SCAN_LIMIT);
 
     if (!rateLimit.allowed) {
       return NextResponse.json(
@@ -107,7 +117,7 @@ export async function POST(request: Request) {
         },
         {
           status: 429,
-          headers: buildRateLimitHeaders(rateLimit.remaining)
+          headers: buildRateLimitHeaders(rateLimit)
         }
       );
     }
@@ -117,7 +127,7 @@ export async function POST(request: Request) {
     if (!body.url) {
       return NextResponse.json(
         { error: "A valid URL is required." },
-        { status: 400, headers: buildRateLimitHeaders(rateLimit.remaining) }
+        { status: 400, headers: buildRateLimitHeaders(rateLimit) }
       );
     }
 
@@ -125,18 +135,18 @@ export async function POST(request: Request) {
 
     if (body.mode === "integrated") {
       const result = await runHomepageScan(body.url, privacyRegion);
-      return NextResponse.json(result, { headers: buildRateLimitHeaders(rateLimit.remaining) });
+      return NextResponse.json(result, { headers: buildRateLimitHeaders(rateLimit) });
     }
 
     if (!body.tool || !isTool(body.tool)) {
       return NextResponse.json(
         { error: "A valid tool and URL are required." },
-        { status: 400, headers: buildRateLimitHeaders(rateLimit.remaining) }
+        { status: 400, headers: buildRateLimitHeaders(rateLimit) }
       );
     }
 
     const result = await runBasicScan(body.tool, body.url, privacyRegion);
-    return NextResponse.json(result, { headers: buildRateLimitHeaders(rateLimit.remaining) });
+    return NextResponse.json(result, { headers: buildRateLimitHeaders(rateLimit) });
   } catch (error) {
     const message = error instanceof Error ? error.message : "The scan could not be completed.";
     return NextResponse.json({ error: message }, { status: 500 });

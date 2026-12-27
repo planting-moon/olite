@@ -34,12 +34,21 @@ function getPricingPlans(commerce: CommerceConfig): PricingPlan[] {
       name: "Pro",
       label: commerce.hasCheckout ? "Available now" : "Planned",
       price: "$20",
-      note: "Per user, per month, for the local-first desktop workflow",
-      features: [
-        "Broader local scans and repeatable workflows",
-        "Saved scan history and exportable reports",
-        "Add a seat for each person on your team"
-      ],
+      note: commerce.hasCheckout
+        ? "Per user, per month. Cancel any time."
+        : "Per user, per month, for the local-first desktop workflow",
+      // While checkout is on, list only what a subscriber gets today.
+      features: commerce.hasCheckout
+        ? [
+            "Unlimited hosted scans, within fair use",
+            "Accessibility and privacy checks on any public page",
+            "Add a seat for each person on your team"
+          ]
+        : [
+            "Broader local scans and repeatable workflows",
+            "Saved scan history and exportable reports",
+            "Add a seat for each person on your team"
+          ],
       href: commerce.earlyAccessUrl,
       cta: "Join early access",
       checkout: commerce.hasCheckout,
@@ -59,7 +68,7 @@ export function PricingSection({ commerce }: { commerce: CommerceConfig }) {
           <h2 className="section-title">Start free. Pay only when the workflow is worth it.</h2>
           <p className="section-copy pricing-section-copy">
             The hosted scanners are the fast way to test fit. The paid path only starts when you need more
-            than 2 free scans per day, broader local scans, or repeatable desktop workflows.
+            than 2 free scans per day{commerce.hasCheckout ? "." : ", broader local scans, or repeatable desktop workflows."}
           </p>
         </div>
         <div className="pricing-grid">
