@@ -19,7 +19,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="footer-column">
-          <h3 className="footer-heading">Product</h3>
+          <h3 className="footer-heading">Products</h3>
           <div className="footer-link-list">
             <Link className="footer-link" href="/mcp">
               Olite for Coding Agents
@@ -28,7 +28,7 @@ export function SiteFooter() {
               Free App Age Law Checker
             </Link>
             <Link className="footer-link" href="/tools/social-media-disclosures">
-              Free Ad Disclosure Checker
+              Free FTC Social Media Checker
             </Link>
             <Link className="footer-link" href="/tools/accessibility">
               Free Accessibility Scanner

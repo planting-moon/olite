@@ -1050,13 +1050,15 @@ select {
     gap: 8px;
     flex-wrap: nowrap;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transform: translateY(-10px);
-    transition: opacity 160ms ease, transform 160ms ease;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
   }
 
   .nav-links.is-open {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
   }
@@ -1192,4 +1194,81 @@ section[id] {
 .home-agent-prompt {
   max-width: 720px;
   margin-top: 28px;
+}
+
+.nav-group {
+  position: relative;
+}
+
+.nav-group-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-chevron {
+  transition: transform 160ms ease;
+}
+
+.nav-group-button[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 320px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fffcf7;
+  box-shadow: var(--shadow);
+  list-style: none;
+}
+
+.nav-menu[hidden] {
+  display: none;
+}
+
+.nav-menu-link {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.nav-menu-link:hover,
+.nav-menu-link:focus-visible {
+  background: rgba(198, 92, 44, 0.08);
+}
+
+.nav-menu-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 700px) {
+  .nav-group-button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .nav-menu {
+    position: static;
+    width: auto;
+    padding: 0 0 0 8px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
 }
