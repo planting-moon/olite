@@ -87,6 +87,8 @@ describe("the rules", () => {
       const { text } = await call("get_check", { id });
       expect(text.match(/^## /gm)?.length).toBe(text.match(/^\* \*\*Rule ID:/gm)?.length);
       expect(text).not.toContain("Before release");
+      // Each quote sits right under a link to the document it came from.
+      expect(text.match(/^ {2}\* \[[^\]]+\]\(https:[^)]+\).*:\n {4}> "/gm)?.length).toBe(text.match(/^ {4}> "/gm)?.length);
     }
   });
 

@@ -61,7 +61,7 @@ export default function SocialMediaDisclosuresPage() {
             </p>
             <SheetRules rules={rules} />
             <p>
-              We compared the quotes from federal rules, the Federal Register and New York law with their sources on
+              We compared the quotes from federal rules, the FTC Policy Statement and New York law with official text on
               December 27, 2026. Quotes from the FTC&apos;s own guides were copied by hand, so open the linked page for
               exact wording.
             </p>

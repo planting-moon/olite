@@ -67,7 +67,6 @@ export function SheetRules({ rules }: { rules: SheetRule[] }) {
     const fields = readFields(rule);
     const summary = fields.find((field) => field.label === "Summary");
     const quotes = fields.flatMap((field) => field.quotes);
-    const sources = fields.find((field) => field.label === "Primary Sources");
     const notes = fields.filter((field) => field.label in LABELS);
 
     return (
@@ -110,11 +109,6 @@ export function SheetRules({ rules }: { rules: SheetRule[] }) {
                 </figcaption>
               </figure>
             ))}
-            {sources ? (
-              <p className="source-links">
-                Sources: <Inline text={sources.text} />
-              </p>
-            ) : null}
           </details>
         ) : null}
       </article>
