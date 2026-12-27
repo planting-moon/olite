@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const title = "Compliance Checks for Your Coding Agent";
+const title = "Free Compliance MCP Server for Coding Agents";
 const description =
   "Connect Olite to Claude Code, Codex, Cursor or VS Code. One free MCP download gives your agent every Olite check for apps, websites and social posts.";
 
@@ -45,18 +45,21 @@ const checks = [
   {
     kicker: "Mobile apps",
     title: "California age signals",
+    href: "/tools/app-age-signals",
     copy: "Finds where an iOS or Android app asks for an age range, and what to review before the new law starts.",
     ask: "Use Olite to check this app for age signal issues."
   },
   {
     kicker: "Websites",
     title: "Accessibility, privacy and security",
+    href: "/what-olite-checks",
     copy: "Scans a live site, or one running on your computer, for issues visible in its HTML.",
     ask: "Use Olite to scan http://localhost:3000."
   },
   {
     kicker: "Social posts",
     title: "Ad and AI disclosures",
+    href: "/tools/social-media-disclosures",
     copy: "Gives your agent the FTC and New York disclosure rules, with quotes, to review a script or caption.",
     ask: "Use Olite to review this video script for missing disclosures."
   }
@@ -104,6 +107,9 @@ export default function McpPage() {
                 <h3>{check.title}</h3>
                 <p className="muted">{check.copy}</p>
                 <p>&ldquo;{check.ask}&rdquo;</p>
+                <Link className="button-secondary" href={check.href}>
+                  About this check
+                </Link>
               </article>
             ))}
           </div>

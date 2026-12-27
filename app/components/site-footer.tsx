@@ -32,7 +32,10 @@ export function SiteFooter() {
               Olite for Coding Agents
             </Link>
             <Link className="footer-link" href="/tools/app-age-signals">
-              Free App Age Signal Check
+              Free App Age Law Checker
+            </Link>
+            <Link className="footer-link" href="/tools/social-media-disclosures">
+              Free Ad Disclosure Checker
             </Link>
             <Link className="footer-link" href="/tools/accessibility">
               Free Accessibility Scanner

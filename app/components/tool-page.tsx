@@ -129,7 +129,10 @@ export function ToolPage({ tool }: { tool: ToolType }) {
           <div className="tool-link-row">
             <ul className="mini-list">
               <li>
-                <Link href="/tools/app-age-signals">California App Age Signal Checker</Link>
+                <Link href="/tools/app-age-signals">Free Age Verification Law Checker for Mobile Apps</Link>
+              </li>
+              <li>
+                <Link href="/tools/social-media-disclosures">Free Social Media Ad Disclosure Checker</Link>
               </li>
               {toolOrder
                 .filter((value) => value !== tool)

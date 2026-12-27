@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const title = "California App Age Signal Checker";
+const title = "Free Age Verification Law Checker for Mobile Apps";
 const description =
-  "Free check for iOS and Android apps: find where your code asks Apple or Google for an age range, before California's Digital Age Assurance Act starts on January 1, 2027.";
+  "Free tool for iOS and Android developers. Find where your app asks for a person's age range, and what to review for California's Digital Age Assurance Act (AB 1043).";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +21,8 @@ export default function AppAgeSignalsPage() {
             <p className="eyebrow">Free, for iOS and Android apps</p>
             <h1 className="tool-title">Check your app for California&apos;s age signal law</h1>
             <p className="tool-copy">
-              California&apos;s Digital Age Assurance Act starts on January 1, 2027. It asks app developers to
+              California&apos;s Digital Age Assurance Act (AB 1043), often called the app age
+              verification law, starts on January 1, 2027. It asks app developers to
               request a person&apos;s age range from Apple or Google. Olite helps your coding agent find where your
               app does that, and what to review.
             </p>

@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/cookie-scanner",
     "/tools/privacy",
     "/tools/app-age-signals",
+    "/tools/social-media-disclosures",
     ...blogPages.map((page) => page.href)
   ].map((path) => ({
     url: `${base}${path}`,
