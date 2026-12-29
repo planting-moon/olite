@@ -64,6 +64,9 @@ describe("the rules", () => {
     expect(california).toContain("CA_AGE_SIGNAL_REQUEST");
     expect(california).not.toContain("privacy.no-cookie-policy-link");
     expect(await ids({ platform: "ios", region: "eu" })).toEqual([]);
+    expect(california).toContain("COPPA_COLLECTION_BEFORE_CONSENT");
+    expect(california).not.toContain("PLAY_FAMILIES_ADS");
+    expect(await ids({ platform: "android", region: "us" })).toEqual(expect.arrayContaining(["PLAY_FAMILIES_ADS", "US_AGE_SIGNAL_OTHER_PLACES"]));
     expect(await ids({ platform: "social", region: "us-ny" })).toContain("NY_GBL_396B_SYNTHETIC_PERFORMER");
     expect(await ids({ platform: "social", region: "us-ca" })).toContain("CA_SB1050_SYNTHETIC_PERFORMER");
     expect(await ids({ platform: "social", region: "us-pa" })).toContain("PA_ACT99_SYNTHETIC_CONTENT");
@@ -78,14 +81,16 @@ describe("the rules", () => {
   });
 
   it("leaves our own notes out of the sheet", async () => {
-    const { text } = await call("get_check", { id: "MOBILE_AGE_SIGNALS_V1" });
-    expect(text).toContain("Not yet reviewed by a lawyer");
-    expect(text).toContain("How to word a finding");
-    expect(text).not.toMatch(/Before release|Case study|FreeSurf/);
+    for (const id of ["MOBILE_AGE_SIGNALS_V1", "MOBILE_APP_CHILDREN_V1"]) {
+      const { text } = await call("get_check", { id });
+      expect(text).toContain("Not yet reviewed by a lawyer");
+      expect(text).toContain("How to word a finding");
+      expect(text).not.toMatch(/Before release|Case study|FreeSurf/);
+    }
   });
 
   it("gives every section of a sheet an id", async () => {
-    for (const id of ["MOBILE_AGE_SIGNALS_V1", "SOCIAL_NATIVE_V1"]) {
+    for (const id of ["MOBILE_AGE_SIGNALS_V1", "MOBILE_APP_CHILDREN_V1", "SOCIAL_NATIVE_V1"]) {
       const { text } = await call("get_check", { id });
       expect(text.match(/^## /gm)?.length).toBe(text.match(/^\* \*\*Rule ID:/gm)?.length);
       expect(text).not.toContain("Before release");
@@ -135,6 +140,37 @@ describe("check_age_signals", () => {
     expect(report.startsCollecting).toEqual([]);
     expect(report.skippedRules).toEqual(["CA_AGE_SIGNAL_REQUEST"]);
     expect((await call("check_age_signals", { path: project("broken", { "olite.config.json": "{" }) })).isError).toBe(true);
+  });
+
+  it("groups personal data by kind and skips permissions the app removes", async () => {
+    const report = await checkApp("data", {
+      ...expoPackage,
+      "app.json": '{\n"permissions": ["android.permission.RECORD_AUDIO"],\n"blockedPermissions": [\n"android.permission.ACCESS_FINE_LOCATION"\n]\n}',
+      "AndroidManifest.xml": '<uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove"/>\n<uses-permission android:name="com.google.android.gms.permission.AD_ID"/>',
+      "api.ts": 'fetch(url, { headers: { "X-Device-Id": id } });\nconst { data } = await supabase.auth.signUp({ email });'
+    });
+    expect(report.dataTypes.map((entry: { kind: string }) => entry.kind)).toEqual(["advertising ID", "device or install ID", "microphone", "account or email"]);
+    expect(report.patterns.map((entry: { ruleId: string }) => entry.ruleId)).toContain("PLAY_FAMILIES_IDENTIFIERS");
+  });
+
+  it("notices an age screen that gives the answer away, but not a neutral one", async () => {
+    const hint = await checkApp("hint", { ...expoPackage, "Gate.tsx": "<Text>You must be 13 or older</Text>\n<Button title='I am over 18' />" });
+    expect(hint.ageScreen.hintsAtAge).toHaveLength(2);
+    expect(hint.patterns.map((entry: { ruleId: string }) => entry.ruleId)).toContain("APP_AGE_SCREEN_NEUTRAL");
+    const neutral = await checkApp("neutral", { ...expoPackage, "Gate.tsx": 'const title = "When were you born?";\nif (age < 13) return "under13";\nconst rows = "13 items";' });
+    expect(neutral.ageScreen.hintsAtAge).toEqual([]);
+    expect(neutral.ageScreen.asksBirthday).toHaveLength(1);
+  });
+
+  it("asks about reporting when an app talks to an AI service", async () => {
+    const ids = (report: { patterns: Array<{ ruleId: string }> }) => report.patterns.map((entry) => entry.ruleId);
+    const ai = 'fetch("https://api.openai.com/v1/chat/completions")';
+    expect(ids(await checkApp("ai", { ...expoPackage, "chat.ts": ai }))).toContain("PLAY_AI_CONTENT_REPORTING");
+    const speech = 'fetch("https://api.openai.com/v1/audio/speech");\nconst id = await getDeviceId();';
+    const reader = await checkApp("speech", { ...expoPackage, "read.ts": speech });
+    expect(ids(reader)).not.toContain("PLAY_AI_CONTENT_REPORTING");
+    expect(reader.dataTypes).toEqual([]);
+    expect(ids(await checkApp("ai-report", { ...expoPackage, "chat.ts": `${ai}\nawait reportReply(text);` }))).not.toContain("PLAY_AI_CONTENT_REPORTING");
   });
 
   it("gives an error for a folder that isn't there", async () => {

@@ -18,6 +18,7 @@ const server = new McpServer(
     instructions: [
       "Olite is a pre-flight check for compliance issues. It runs on this computer and only reads files.",
       "For a mobile app and California's age signal law: run check_age_signals, read MOBILE_AGE_SIGNALS_V1 with get_check, then follow the code yourself.",
+      "For a mobile app that children may use, a Google Play target audience rejection, or an app with an AI chat: run check_age_signals and read MOBILE_APP_CHILDREN_V1 with get_check.",
       "For a privacy policy: run check_privacy_policy, then compare the policy with what the code really does.",
       "For a website: run scan_site. To see everything available: list_checks.",
       "Report the pattern you saw, where it is, and the source's own words with a link. Never say a project violates or complies with a law, and never estimate fines.",
@@ -37,7 +38,7 @@ server.registerTool(
   {
     title: "Check app age signals",
     description:
-      "Search a mobile app's source code for how it asks Apple or Google for a person's age range (California Digital Age Assurance Act, from January 1, 2027). Lists files and lines to review. Works with Swift, Kotlin, Java, Expo and React Native.",
+      "Search a mobile app's source code for how it asks for a person's age (California Digital Age Assurance Act, from January 1, 2027, COPPA and Google Play's Families policies), what personal data it may collect, and whether AI replies can be reported. Lists files and lines to review. Works with Swift, Kotlin, Java, Expo and React Native.",
     inputSchema: { path: z.string().describe("Full path to the app's folder") },
     annotations: { ...readOnly, openWorldHint: false }
   },
@@ -106,7 +107,7 @@ server.registerTool(
   {
     title: "Read a check",
     description:
-      "Read one rule by id, or a full skill sheet: MOBILE_AGE_SIGNALS_V1 (app age signals) or SOCIAL_NATIVE_V1 (ads and disclosures on social media). Sheets include source quotes, links, and what to look for.",
+      "Read one rule by id, or a full skill sheet: MOBILE_AGE_SIGNALS_V1 (app age signals), MOBILE_APP_CHILDREN_V1 (apps children may use, Google Play Families, COPPA, AI chat) or SOCIAL_NATIVE_V1 (ads and disclosures on social media). Sheets include source quotes, links, and what to look for.",
     inputSchema: { id: z.string() },
     annotations: { ...readOnly, openWorldHint: false }
   },
@@ -117,6 +118,26 @@ server.registerTool(
     }
     return { content: [{ type: "text", text: `${text}\n\n${NOTICE}` }] };
   }
+);
+
+server.registerPrompt(
+  "children_check",
+  {
+    title: "Check this app for children's rules",
+    description: "Review a mobile app against Google Play's Families policies and the US children's privacy rule",
+    argsSchema: { path: z.string().optional().describe("App folder. Leave out for the current project.") }
+  },
+  ({ path }) => ({
+    messages: [
+      {
+        role: "user",
+        content: {
+          type: "text",
+          text: `Use Olite to review ${path ? `the app in ${path}` : "the mobile app in this project"} for children's rules. First ask me which age groups are ticked in Play Console and who the app is for. Then run check_age_signals, read MOBILE_APP_CHILDREN_V1 with get_check, and follow the code. Give me a table with each age group and what it can reach, then the findings in the sheet's format. Don't change any code yet.`
+        }
+      }
+    ]
+  })
 );
 
 server.registerPrompt(

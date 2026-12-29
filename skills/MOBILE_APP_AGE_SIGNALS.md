@@ -1,7 +1,7 @@
 # Olite Skill Sheet: Mobile App Age Signals (California)
 **Skill ID:** `MOBILE_AGE_SIGNALS_V1`
 **Status:** Draft. See "Before release" at the bottom.
-**Researched:** 2026-12-27
+**Researched:** 2026-12-27, other places added 2026-12-29
 **Scope:** iOS and Android apps available to people in California. Main source: the Digital Age Assurance Act, Civil Code §§ 1798.500 to 1798.504, created by AB 1043 (2025) and amended by AB 1856 (Chapter 184, Statutes of 2026, approved September 10, 2026). Operative January 1, 2027. A website on its own is out of scope, but a website that shares accounts with the app is not: see `CA_AGE_ACTUAL_KNOWLEDGE`.
 **Agent Philosophy:** Olite is a pre-flight check, not a lawyer. It reports a pattern it saw, passes along what the regulator or platform says in its own words, and suggests who should look. It never says an app "violates" or "complies with" a law, and never estimates someone's fines.
 
@@ -17,19 +17,19 @@
 4. "Is the app asking people it has no legal reason to ask?" -> See `CA_AGE_SIGNAL_COVERAGE`.
 5. "Where does the age answer go after the app receives it?" -> Anything other than age-appropriate features is worth surfacing.
 
-# Quick guide by age group (rough draft)
+# Quick guide by age group
 
 Questions to ask of the code, not a statement of what the law requires. The rules below have the source wording.
 
-| Age answer | What to check | Rule |
-|---|---|---|
-| Under 13 | Is anything collected before a parent agrees? Look at accounts, analytics, ad IDs, location, push tokens and crash reports. | `CA_AGE_ACTUAL_KNOWLEDGE` |
-| 13 to 15 | Is personal information sold, including through ad SDKs, without the teen's own opt-in? | `CA_AGE_ACTUAL_KNOWLEDGE` |
-| 16 to 17 | Does the app treat this group as adults by mistake? List the features that should differ. | `CA_AGE_ACTUAL_KNOWLEDGE` |
-| 18 and over | Is the age answer used for anything else, such as ads or profiles? | `AGE_SIGNAL_MISUSE` |
-| No answer | What does the app do by default, and does tracking start anyway? | `CA_AGE_SIGNAL_REQUEST` |
+| Age answer | Hold back at first | What to check | Rule |
+|---|---|---|---|
+| Under 13 | Accounts, chat, voice, camera, location, contacts, push tokens, install IDs, analytics, crash reports and ads | Is anything collected before a parent agrees? Is there a version of the app that works without it? | `CA_AGE_ACTUAL_KNOWLEDGE`, and `COPPA_COLLECTION_BEFORE_CONSENT` in `MOBILE_APP_CHILDREN_V1` |
+| 13 to 15 | Selling or sharing personal information, including through ad SDKs | Is there a clear opt-in from the teen before any of that starts? | `CA_AGE_ACTUAL_KNOWLEDGE` |
+| 16 to 17 | Nothing automatic from this sheet | Does the app treat this group as adults by mistake? List the features that should differ, and check each provider's own age terms. | `CA_AGE_ACTUAL_KNOWLEDGE` |
+| 18 and over | Nothing | Is the age answer used for anything else, such as ads or profiles? | `AGE_SIGNAL_MISUSE` |
+| No answer | Tracking that would start by default | What does the app do by default? Could it ask for a birthday in a neutral way? | `CA_AGE_SIGNAL_REQUEST` |
 
-For each SDK or data call you find, note whether it starts before the age answer, and whether it can be turned off for one age group.
+For each item under `dataTypes` in the tool's report, write down three things: does it start before the age answer, which groups can reach it, and what turns it off.
 
 # What to look for in the code
 
@@ -38,6 +38,8 @@ For each SDK or data call you find, note whether it starts before the age answer
 | Native call | `AgeRangeService`, `requestAgeRange` | `AgeSignalsManager`, `requestAgeSignalsAccess`, `checkAgeSignals` |
 | Expo | `expo-age-range`, `requestAgeRangeAsync` | the same, plus `requestAgeSignalsAccessAsync` |
 | Setup | entitlement `com.apple.developer.declared-age-range` | dependency `com.google.android.play:age-signals` |
+
+On Android the answer can be `SHARED`, `NOT_SHARED` or `VERIFICATION_REQUIRED`. Before iOS 26, the Expo package answers "18" without asking anyone, so check that the app doesn't treat that as an adult.
 
 Then trace the answer: who calls it and when, how long it is stored, and every place it is passed to (network calls, analytics, crash reports, ads).
 
@@ -107,14 +109,40 @@ Then trace the answer: who calls it and when, how long it is stored, and every p
     > "An operator is required to obtain verifiable parental consent before any collection, use, or disclosure of personal information"
   * [Federal COPPA Rule](https://www.law.cornell.edu/cfr/text/16/312.2), 16 CFR § 312.2, one of the things that counts as personal information:
     > "A persistent identifier that can be used to recognize a user over time and across different websites or online services."
-  * [California Attorney General](https://oag.ca.gov/privacy/ccpa), on selling data:
-    > "For children under the age of 13, that opt-in must come from the child's parent or guardian."
+  * [California Attorney General](https://oag.ca.gov/privacy/ccpa), on selling data, under 16:
+    > "Businesses can only sell the personal information of a child that they know to be under the age of 16 if they get affirmative authorization (“opt-in”) for the sale of the child’s personal information."
+  * [California Attorney General](https://oag.ca.gov/privacy/ccpa), on who opts in, under 13:
+    > "For children under the age of 13, that opt-in must come from the child’s parent or guardian."
+  * [California Attorney General](https://oag.ca.gov/privacy/ccpa), and from 13 to 15:
+    > "For children who are at least 13 years old but under the age of 16, the opt-in can come from the child."
 * **When Olite Surfaces This:**
   * The app asks for the age range, does nothing with it, and collects accounts, analytics, ad identifiers or location.
   * An "under 13" answer still leads to account creation or a newsletter, with no parental consent step found.
   * Analytics, ads or crash reporting start before the age answer arrives.
   * The app already stores a birthday or a child profile that disagrees with the signal, and only the signal is used.
 * **Case study:** FreeSurf Invoices 1.1 started crash reporting (Sentry) at launch, before the answer. Changed in `mobile/App.tsx` on 2026-12-26 to start only after it.
+
+---
+
+## Age Signals Outside California
+* **Rule ID:** `US_AGE_SIGNAL_OTHER_PLACES`
+* **Priority:** Medium-High
+* **Summary:** California isn't the first. Texas is live in both stores, others have dates that keep moving, and some want a parent to approve a big change to the app. Read the two pages below again before you rely on a date.
+* **Verbatim Quotes:**
+  * [Apple](https://developer.apple.com/support/age-assurance/), for Texas:
+    > "As of June 4, 2026, developers receive age categories automatically when requested for Apple Accounts created on or after that date."
+  * [Google](https://developer.android.com/distribute/age-appropriate-experiences/regional-protections), for Texas:
+    > "Google Play verifies the ages of eligible users and the Play Age Signals API returns age range and significant change approval status signals for eligible users."
+  * [Apple](https://developer.apple.com/support/age-assurance/), for Alabama:
+    > "Alabama HB161 takes effect on January 1, 2027, but rule-making is pending and may impact compliance obligations. As a result, Apple is pausing rollout of its compliance solution at this time."
+  * [Google](https://developer.android.com/distribute/age-appropriate-experiences/regional-protections), for Brazil:
+    > "[Starting January 2027] The Play Age Signals API returns age information for users, on a mandatory basis, in Brazil to help developers meet requirements under the Digital ECA."
+  * [Apple](https://developer.apple.com/support/age-assurance/), on big changes to an app:
+    > "You can use the Significant Change API to notify a child or teen to request parental consent and restrict access until consent is obtained."
+* **When Olite Surfaces This:**
+  * The app asks for an age range in California only, and is offered in Texas or Brazil.
+  * The app reads the age range and ignores the change approval status that comes with it.
+* **Ask, don't surface:** a missing date or state. On 2026-12-29 Apple listed Utah and Louisiana as "Coming soon", and Google's page didn't list them.
 
 ---
 

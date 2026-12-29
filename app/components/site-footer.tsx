@@ -27,6 +27,9 @@ export function SiteFooter() {
             <Link className="footer-link" href="/tools/app-age-signals">
               Free App Age Law Checker
             </Link>
+            <Link className="footer-link" href="/tools/google-play-target-audience">
+              Free Google Play Target Audience Checker
+            </Link>
             <Link className="footer-link" href="/tools/social-media-disclosures">
               Free FTC Social Media Checker
             </Link>

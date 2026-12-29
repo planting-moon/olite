@@ -17,7 +17,7 @@ const REGIONS_BY_LAW: Array<[RegExp, Region]> = [
   [/CCPA|CPRA/, "us-ca"]
 ];
 
-const STATE_PREFIXES: Record<string, Region> = { CA: "us-ca", NY: "us-ny", PA: "us-pa" };
+const STATE_PREFIXES: Record<string, Region> = { US: "us", CA: "us-ca", NY: "us-ny", PA: "us-pa" };
 
 const catalogRules = catalog.domains.flatMap((domain) => domain.rules);
 
@@ -31,10 +31,10 @@ export const allChecks: CheckSummary[] = [
     sheet.rules.map((rule): CheckSummary => ({
       id: rule.id,
       title: rule.title,
-      platforms: sheet.platforms,
+      platforms: rule.id.startsWith("PLAY_") ? ["android"] : sheet.platforms,
       regions: [STATE_PREFIXES[rule.id.split("_")[0]] ?? sheet.region],
       priority: rule.priority,
-      runBy: sheet.id === "MOBILE_AGE_SIGNALS_V1" ? "check_age_signals + agent" : "agent"
+      runBy: sheet.platforms.includes("ios") ? "check_age_signals + agent" : "agent"
     }))
   ),
   ...catalogRules.map((rule): CheckSummary => ({

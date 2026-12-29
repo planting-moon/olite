@@ -100,27 +100,32 @@ const questions = [
 const ageGroups = [
   {
     answer: "Under 13",
-    check: "Is anything collected before a parent agrees? Look at accounts, analytics, ad IDs, location, push tokens and crash reports.",
+    hold: "Accounts, chat, voice, camera, location, contacts, push tokens, install IDs, analytics, crash reports and ads",
+    check: "Is anything collected before a parent agrees? Does the app still work without it?",
     href: "#ca-age-actual-knowledge"
   },
   {
     answer: "13 to 15",
-    check: "Is personal information sold, including through ad SDKs, without the teen's own opt-in?",
+    hold: "Selling or sharing personal information, including through ad SDKs",
+    check: "Is there a clear opt-in from the teen before any of that starts?",
     href: "#ca-age-actual-knowledge"
   },
   {
     answer: "16 to 17",
-    check: "Does the app treat this group as adults by mistake? List the features that should differ.",
+    hold: "Nothing automatic from these rules",
+    check: "Does the app treat this group as adults by mistake? Do your providers set a higher age?",
     href: "#ca-age-actual-knowledge"
   },
   {
     answer: "18 and over",
+    hold: "Nothing",
     check: "Is the age answer used for anything else, such as ads or profiles?",
     href: "#age-signal-misuse"
   },
   {
     answer: "No answer",
-    check: "What does the app do by default, and does tracking start anyway?",
+    hold: "Tracking that would start by default",
+    check: "What does the app do by default? Could it ask for a birthday in a neutral way?",
     href: "#ca-age-signal-request"
   }
 ];
@@ -168,13 +173,18 @@ export default function AppAgeSignalsPage() {
             <h2>What to check for each age group</h2>
             <p>
               Your app gets back an age group, not a birthday. These are the questions to ask of your code for each
-              answer. It&apos;s an early draft, and we&apos;ll add more detail.
+              answer, not a statement of what the law requires.
+            </p>
+            <p>
+              If children may use your app, see the{" "}
+              <Link href="/tools/google-play-target-audience">Google Play target audience and COPPA checker</Link> too.
             </p>
             <div className="table-scroll" role="region" aria-label="Checks for each age group" tabIndex={0}>
               <table className="rule-table">
                 <thead>
                   <tr>
                     <th scope="col">Age answer</th>
+                    <th scope="col">Hold back at first</th>
                     <th scope="col">What to check</th>
                     <th scope="col">Source</th>
                   </tr>
@@ -183,6 +193,7 @@ export default function AppAgeSignalsPage() {
                   {ageGroups.map((group) => (
                     <tr key={group.answer}>
                       <th scope="row">{group.answer}</th>
+                      <td>{group.hold}</td>
                       <td>{group.check}</td>
                       <td>
                         <a href={group.href}>
@@ -226,7 +237,7 @@ export default function AppAgeSignalsPage() {
             ))}
             <p>
               Civil Code quotes are the text of AB 1856 (Chapter 184, Statutes of 2026), which amended AB 1043. We last
-              checked every quote on December 27, 2026, reading the law from a{" "}
+              checked them on December 27, 2026, reading the law from a{" "}
               <a href="https://www.govbuddy.com/california/bills/ab-1856/">public copy of the signed bill</a>. Use the
               official text linked above for exact wording.
             </p>
@@ -275,7 +286,8 @@ export default function AppAgeSignalsPage() {
             <p>
               Olite points to patterns and quotes its sources. It can miss things, and a result with no findings
               doesn&apos;t mean your app meets the law. The rules are a draft that a lawyer hasn&apos;t reviewed. It
-              doesn&apos;t cover other states&apos; age laws, your store forms, or where your app is sold.
+              covers California in detail and only points to other places. It can&apos;t see your store forms or where
+              your app is sold.
             </p>
           </section>
         </div>

@@ -13,15 +13,15 @@ Stick to what the source says. Mark our own reading as ours.
 
 ## 1. App age signals: make it more robust
 
-Current sheet: `MOBILE_APP_AGE_SIGNALS.md`. Finish this and try it on several apps before promoting it.
+Current sheets: `MOBILE_APP_AGE_SIGNALS.md` and `MOBILE_APP_CHILDREN.md`.
 
-- [ ] Source wording for each age group: under 13, 13 to 15, 16 to 17, 18 and over, and no answer
-- [ ] What needs a parent's or the teen's own opt-in before it starts
-- [ ] Signs of data collection to search for: analytics, crash reports, ad SDKs, ad IDs, location, contacts, push tokens, accounts
-- [ ] For each one: does it start before the age answer, and can it be turned off for one age group?
-- [ ] What to pause or switch off for each group, tied to a source
-- [ ] Test notes from real apps: what it missed and what it flagged wrongly
-- [ ] Other states' app store age laws
+- [x] Source wording for each age group: under 13, 13 to 15, 16 to 17, 18 and over, and no answer
+- [x] What needs a parent's or the teen's own opt-in before it starts
+- [x] Signs of data collection to search for: analytics, crash reports, ad SDKs, ad IDs, location, contacts, push tokens, accounts
+- [x] For each one, the agent is asked: does it start before the age answer, and can it be turned off for one age group?
+- [x] What to pause or switch off for each group, tied to a source
+- [x] Tried on seven of our apps, 2026-12-29. Fixed: an app's own `getDeviceId()` was read as a phone serial number, and text to speech counted as AI chat. Known miss: a server kept in another folder has to be checked separately.
+- [ ] Other states' app store age laws in detail (Texas, Alabama and Brazil have store quotes only)
 
 ## 2. Apple: App Store Connect and App Review
 
@@ -47,10 +47,11 @@ Sources to start from: [App Review Guidelines](https://developer.apple.com/app-s
 - [ ] Data safety form: does it match the code and SDKs?
 - [ ] Account deletion, in the app and on the web
 - [ ] Sensitive permissions, such as location, photos, SMS and call logs
-- [ ] Target audience, content rating and Families policy
+- [x] Target audience and Families policy (`MOBILE_APP_CHILDREN.md`)
+- [ ] Content rating
 - [ ] Payments and subscriptions
 - [ ] Target API level
-- [ ] AI-generated content
+- [x] AI-generated content: the report button
 
 Source to start from: [Google Play policy center](https://play.google/developer-content-policy/)
 

@@ -8,6 +8,7 @@ const products = [
   { href: "/tools/cookie-scanner", label: "Cookie Scanner", note: "Banners, choices and tracking tags" },
   { href: "/tools/accessibility", label: "Accessibility Checker", note: "Labels, alt text and page structure" },
   { href: "/tools/app-age-signals", label: "App Age Law Checker", note: "California's rules for iOS and Android" },
+  { href: "/tools/google-play-target-audience", label: "Google Play Target Audience", note: "Age groups, COPPA and AI chat rules" },
   { href: "/tools/social-media-disclosures", label: "FTC Social Media Checker", note: "Ad and AI disclosures in posts" }
 ];
 

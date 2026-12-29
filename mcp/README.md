@@ -38,7 +38,7 @@ Then open your project and ask: "Use Olite to check this app."
 
 | Tool | What it does |
 |---|---|
-| `check_age_signals` | Finds where an iOS or Android app asks for an age range, and what to review for California's law |
+| `check_age_signals` | Finds where an iOS or Android app asks for an age, what personal data it may collect, and what to review for California's law, COPPA and Google Play's Families rules |
 | `check_privacy_policy` | Lists the topics a privacy policy covers and which weren't found |
 | `scan_site` | Scans a website, including one on localhost, for accessibility, privacy and security issues |
 | `list_checks` | Lists the rules, by platform and region |

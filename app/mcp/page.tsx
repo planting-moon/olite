@@ -48,6 +48,12 @@ const checks = [
     ask: "Use Olite to check this app for age signal issues."
   },
   {
+    title: "Apps children may use",
+    href: "/tools/google-play-target-audience",
+    copy: "Covers Google Play's target audience and Families rules, COPPA, and reporting AI replies.",
+    ask: "Use Olite to check this app for Google Play's children rules."
+  },
+  {
     title: "Privacy policy review",
     href: "/tools/privacy",
     copy: "Lists what a policy covers and what may be missing. Your agent can then compare it with what your code collects.",

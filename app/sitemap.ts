@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/cookie-scanner",
     "/tools/privacy",
     "/tools/app-age-signals",
+    "/tools/google-play-target-audience",
     "/tools/social-media-disclosures",
     "/privacy",
     "/terms"

@@ -1,4 +1,5 @@
 import ageSignals from "../../skills/MOBILE_APP_AGE_SIGNALS.md";
+import children from "../../skills/MOBILE_APP_CHILDREN.md";
 import socialMedia from "../../skills/SOCIAL_MEDIA_COMPLIANCE.md";
 
 export type Platform = "ios" | "android" | "web" | "social";
@@ -49,5 +50,6 @@ function readSheet(markdown: string, info: Pick<Sheet, "platforms" | "region">):
 
 export const sheets: Sheet[] = [
   readSheet(ageSignals, { platforms: ["ios", "android"], region: "us-ca" }),
+  readSheet(children, { platforms: ["ios", "android"], region: "us" }),
   readSheet(socialMedia, { platforms: ["social"], region: "us" })
 ];
