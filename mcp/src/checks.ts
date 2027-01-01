@@ -8,7 +8,7 @@ export type CheckSummary = {
   regions: Region[] | "any";
   priority: string;
   /** Which tool runs it, or "agent" when the agent follows the written rule itself. */
-  runBy: "scan_site" | "check_age_signals + agent" | "agent";
+  runBy: "scan_site" | "check_age_signals + agent" | "check_privacy_policy + agent" | "agent";
 };
 
 const REGIONS_BY_LAW: Array<[RegExp, Region]> = [
@@ -34,7 +34,12 @@ export const allChecks: CheckSummary[] = [
       platforms: rule.id.startsWith("PLAY_") ? ["android"] : sheet.platforms,
       regions: [STATE_PREFIXES[rule.id.split("_")[0]] ?? sheet.region],
       priority: rule.priority,
-      runBy: sheet.platforms.includes("ios") ? "check_age_signals + agent" : "agent"
+      runBy:
+        sheet.id === "PRIVACY_CONSISTENCY_V1"
+          ? "check_privacy_policy + agent"
+          : sheet.platforms.includes("ios")
+            ? "check_age_signals + agent"
+            : "agent"
     }))
   ),
   ...catalogRules.map((rule): CheckSummary => ({

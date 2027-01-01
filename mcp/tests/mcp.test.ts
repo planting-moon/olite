@@ -67,6 +67,8 @@ describe("the rules", () => {
     expect(california).toContain("COPPA_COLLECTION_BEFORE_CONSENT");
     expect(california).not.toContain("PLAY_FAMILIES_ADS");
     expect(await ids({ platform: "android", region: "us" })).toEqual(expect.arrayContaining(["PLAY_FAMILIES_ADS", "US_AGE_SIGNAL_OTHER_PLACES"]));
+    expect(await ids({ platform: "web", region: "us" })).toContain("POLICY_TERMS_CONFLICT");
+    expect(await ids({ platform: "social", region: "us" })).not.toContain("POLICY_TERMS_CONFLICT");
     expect(await ids({ platform: "social", region: "us-ny" })).toContain("NY_GBL_396B_SYNTHETIC_PERFORMER");
     expect(await ids({ platform: "social", region: "us-ca" })).toContain("CA_SB1050_SYNTHETIC_PERFORMER");
     expect(await ids({ platform: "social", region: "us-pa" })).toContain("PA_ACT99_SYNTHETIC_CONTENT");
@@ -81,7 +83,7 @@ describe("the rules", () => {
   });
 
   it("leaves our own notes out of the sheet", async () => {
-    for (const id of ["MOBILE_AGE_SIGNALS_V1", "MOBILE_APP_CHILDREN_V1"]) {
+    for (const id of ["MOBILE_AGE_SIGNALS_V1", "MOBILE_APP_CHILDREN_V1", "PRIVACY_CONSISTENCY_V1"]) {
       const { text } = await call("get_check", { id });
       expect(text).toContain("Not yet reviewed by a lawyer");
       expect(text).toContain("How to word a finding");
@@ -90,7 +92,7 @@ describe("the rules", () => {
   });
 
   it("gives every section of a sheet an id", async () => {
-    for (const id of ["MOBILE_AGE_SIGNALS_V1", "MOBILE_APP_CHILDREN_V1", "SOCIAL_NATIVE_V1"]) {
+    for (const id of ["MOBILE_AGE_SIGNALS_V1", "MOBILE_APP_CHILDREN_V1", "PRIVACY_CONSISTENCY_V1", "SOCIAL_NATIVE_V1"]) {
       const { text } = await call("get_check", { id });
       expect(text.match(/^## /gm)?.length).toBe(text.match(/^\* \*\*Rule ID:/gm)?.length);
       expect(text).not.toContain("Before release");

@@ -19,7 +19,7 @@ const server = new McpServer(
       "Olite is a pre-flight check for compliance issues. It runs on this computer and only reads files.",
       "For a mobile app and California's age signal law: run check_age_signals, read MOBILE_AGE_SIGNALS_V1 with get_check, then follow the code yourself.",
       "For a mobile app that children may use, a Google Play target audience rejection, or an app with an AI chat: run check_age_signals and read MOBILE_APP_CHILDREN_V1 with get_check.",
-      "For a privacy policy: run check_privacy_policy, then compare the policy with what the code really does.",
+      "For a privacy policy or terms: run check_privacy_policy, then read PRIVACY_CONSISTENCY_V1 with get_check and compare the policy, the terms and what the code really does.",
       "For a website: run scan_site. To see everything available: list_checks.",
       "Report the pattern you saw, where it is, and the source's own words with a link. Never say a project violates or complies with a law, and never estimate fines.",
       "End every report with what was not checked and that it is not legal advice."
@@ -79,7 +79,7 @@ server.registerTool(
       throw new Error("Give either a url or a file.");
     }
     const nextStep =
-      "Matching is by wording. Read the policy yourself, confirm each topic, and compare it with what the code really collects and sends.";
+      "Matching is by wording. Read the policy yourself and confirm each topic. Then read PRIVACY_CONSISTENCY_V1 with get_check, and compare the policy with the terms and with what the code really collects and sends.";
     if (url) {
       return reply({ ...(await checkPrivacyPolicy(url, region)), nextStep });
     }
@@ -107,7 +107,7 @@ server.registerTool(
   {
     title: "Read a check",
     description:
-      "Read one rule by id, or a full skill sheet: MOBILE_AGE_SIGNALS_V1 (app age signals), MOBILE_APP_CHILDREN_V1 (apps children may use, Google Play Families, COPPA, AI chat) or SOCIAL_NATIVE_V1 (ads and disclosures on social media). Sheets include source quotes, links, and what to look for.",
+      "Read one rule by id, or a full skill sheet: MOBILE_AGE_SIGNALS_V1 (app age signals), MOBILE_APP_CHILDREN_V1 (apps children may use, Google Play Families, COPPA, AI chat), PRIVACY_CONSISTENCY_V1 (whether the privacy policy, terms and code agree) or SOCIAL_NATIVE_V1 (ads and disclosures on social media). Sheets include source quotes, links, and what to look for.",
     inputSchema: { id: z.string() },
     annotations: { ...readOnly, openWorldHint: false }
   },
@@ -154,6 +154,26 @@ server.registerPrompt(
         content: {
           type: "text",
           text: `Use Olite to review ${path ? `the app in ${path}` : "the mobile app in this project"} for age signal issues. Run check_age_signals, read MOBILE_AGE_SIGNALS_V1 with get_check, then open the files it lists and follow the code. Report what you find in the sheet's format. Don't change any code yet.`
+        }
+      }
+    ]
+  })
+);
+
+server.registerPrompt(
+  "privacy_consistency",
+  {
+    title: "Check that the policy, terms and code agree",
+    description: "Compare a privacy policy with the terms of use and with what the code really does",
+    argsSchema: { path: z.string().optional().describe("Project folder. Leave out for the current project.") }
+  },
+  ({ path }) => ({
+    messages: [
+      {
+        role: "user",
+        content: {
+          type: "text",
+          text: `Use Olite to check whether the privacy policy, the terms and the code agree in ${path ?? "this project"}. Read PRIVACY_CONSISTENCY_V1 with get_check and ask me its basic questions first. Then read the policy and terms in full, follow the code, and give me the comparison table and the findings in the sheet's format. Don't change any page or code yet.`
         }
       }
     ]

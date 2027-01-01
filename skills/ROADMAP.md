@@ -66,6 +66,7 @@ Current sheet: `SOCIAL_MEDIA_COMPLIANCE.md`.
 
 ## 5. Websites
 
+- [x] Whether the privacy policy, terms and code agree (`PRIVACY_CONSISTENCY.md`, also for apps)
 - [ ] Cookie scans in a real browser, to see banners and trackers that load with JavaScript
 - [ ] Email and text message marketing consent
 - [ ] Subscription sign-up and cancellation
